@@ -1,4 +1,4 @@
-# snookerai-web
+# snookerai.github.io
 
 Official website and project showcase for SnookerAI, served by GitHub Pages.
 
