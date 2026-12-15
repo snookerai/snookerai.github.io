@@ -69,6 +69,8 @@ body{margin:0;background:#f7f5ef}
 .t tr.grp th,.t tr.grp td{padding:22px 14px 8px;border-bottom:1px solid #e4e0d6;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a766c}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
 .t-models td,.t-models th{vertical-align:middle}
+.t-cam td{font-family:'IBM Plex Mono',monospace;font-size:13px;border-bottom-color:#f7f5ef}
+.t-cam tr.grp td{background:none}
 pre.code{margin:0;padding:22px 24px;background:#efece3;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;color:#2b2a26}
 .foot{background:#efece3;color:#6e6a61;font-size:13px;border-top:1px solid #dedad0}
 .foot a{color:#1a1a18;text-decoration:none}.foot a:hover{color:#1b5e2c}
@@ -95,7 +97,7 @@ img.ill{aspect-ratio:340/190;object-fit:cover}
 /* figure 1, rebuilt in HTML */
 .f1{margin:0;padding-bottom:72px}
 .f1-h{display:flex;align-items:baseline;gap:12px;font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#1a1a18}
-.f1-h b{font-weight:500}.f1-h i{font-weight:400}
+.f1-h b{font-weight:400}.f1-h i{font-style:normal;font-weight:400;color:#77736a}
 .f1-time{margin-left:auto;display:flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a766c}
 .f1-time svg{width:120px;height:10px}
 .f1-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
@@ -124,14 +126,14 @@ img.ill{aspect-ratio:340/190;object-fit:cover}
 .f1-box{border:1.5px solid var(--bd);border-radius:7px;background:#fcfbfd;padding:10px 8px;text-align:center;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:13.5px;line-height:1.35;color:#2b2a26}
 .f1-p.vlm .f1-box{background:#fbfcfd}
 .f1-eng{display:flex;align-items:center;gap:10px;padding:8px}
-.f1-eng span{flex:none;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);padding-left:4px}
+.f1-eng span{flex:none;font-size:14px;font-weight:600;line-height:1.25;color:var(--ink);padding-left:4px}
 .f1-eng img{flex:1;min-width:0;width:100%;height:auto;border-radius:4px;display:block}
 .f1-chain{display:flex;align-items:center;margin-top:10px;padding:0 4px}
 .f1-chain i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid #8f8a9c;background:#fff;box-sizing:border-box}
 .f1-chain i.on{background:var(--dot);border-color:var(--dot)}
 .f1-chain b{flex:1;height:1.5px;background:#a9a4b3}
 .f1-vlmbox{padding:8px 8px 10px}
-.f1-vlmbox>div:first-child{font-size:17px;color:var(--ink);font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-weight:500;letter-spacing:-.005em;margin-bottom:8px}
+.f1-vlmbox>div:first-child{font-size:14px;color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-weight:600;margin-bottom:8px}
 .f1-sub{display:grid;grid-template-columns:1fr 14px 1fr;align-items:center}
 .f1-sub>div{border:1px solid var(--bd);border-radius:6px;padding:7px 5px 6px;background:#fff;font-size:12.5px}
 .f1-sub>div:first-child{background:#f3f7f2;border-color:#c3d3c3;color:#1b5e2c}
@@ -139,7 +141,7 @@ img.ill{aspect-ratio:340/190;object-fit:cover}
 .f1-sub em{display:block;margin-top:5px;font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:#3b3a35;background:#fff;border-radius:999px;padding:2px 4px}
 .f1-sub .f1-arr{width:14px}
 .f1-ev{padding:12px 14px 6px;flex:1;display:flex;flex-direction:column}
-.f1-k{font-size:12.5px;font-weight:600;color:#3b5a46}
+.f1-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a766c}
 .f1-evt{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));column-gap:3px;align-items:center;font-size:9.5px;letter-spacing:-.01em;margin-top:8px}
 .f1-evt>*{text-align:center}
 .f1-evt .rl{text-align:left;font-size:11px;line-height:1.2;color:#3b3a35}
@@ -195,8 +197,8 @@ video{max-width:100%}
     code             GitHub repository              (hero button)
     model-point-sft  ModelScope: Point SFT          (Models table)
     model-direct-rl  ModelScope: Direct RL          (Models table)
-    dataset          ModelScope dataset             (Data release button)
-  Text placeholders in [square brackets]: Date, Authors, Affiliations, ID, Size, Licence, Contact email.
+    dataset          ModelScope evaluation set      (Data release button)
+  Text placeholders in [square brackets]: Date, Authors, Affiliations, ID, Size, Contact email.
 -->
 <body>
 <div class="pg">
@@ -397,8 +399,19 @@ video{max-width:100%}
 <div class="split" title="142 direct, 90 one-cushion, 24 multi-cushion"><i style="flex:142;background:#1b5e2c"></i><i style="flex:90;background:#8c8778"></i><i style="flex:24;background:#cfcabd"></i></div>
 <div class="split-l"><span><b style="background:#1b5e2c"></b>142 direct</span><span><b style="background:#8c8778"></b>90 one-cushion</span><span><b style="background:#cfcabd"></b>24 multi</span></div></div>
 <div class="stat"><div class="k">Replay</div><div class="n">100%</div><div class="l">of reference routes replay deterministically in our simulator</div></div>
-<div class="stat"><div class="k">Camera study</div><div class="n">1,073</div><div class="l">test segments, seven classes</div></div>
+<div class="stat"><div class="k"><a href="#camera" style="text-decoration:none">Camera study →</a></div><div class="n">1,073</div><div class="l">test segments, seven classes</div></div>
 </div>
+</section>
+
+<section id="camera" class="wrap" style="padding-top:120px">
+<div class="eyebrow">Camera study</div>
+<h2 class="h2" style="margin-top:14px">High accuracy, unreliable on subtle views</h2>
+<p class="body" style="margin-top:18px;max-width:720px">Can a VLM do the view filtering? Four models classify seven broadcast views on 1,073 human-annotated test segments from a separate single-match edit, each query giving five chronologically sampled frames and fourteen in-context examples. Overall accuracy reaches 88.5–96.1% and standard-overhead F1 is near perfect, yet middle-pocket and other views stay at 37.9–70.0% and 55.0–80.8% F1. Our pipeline therefore selects overhead views with a DINO filter: in a separate human-labeled audit, all 160 selected segments were correct, with one overhead segment missed.</p>
+<div style="margin-top:40px;overflow-x:auto">
+<div class="tscroll"><table class="t t-cam"><thead><tr><th scope="col" style="width:32%;text-align:left">Metric</th><th scope="col" style="width:17%;white-space:nowrap">Gemini 3.8 Flash</th><th scope="col" style="width:17%;white-space:nowrap">GPT-6.1 Sol</th><th scope="col" style="width:17%;white-space:nowrap">DeepSeek V4.1 Flash</th><th scope="col" style="width:17%;white-space:nowrap">Claude Sonnet 5.5</th></tr></thead>
+<tbody><tr class="grp"><th scope="row">Overall</th><td><br></td><td><br></td><td><br></td><td><br></td></tr><tr><th scope="row">Accuracy</th><td title="Gemini 3.8 Flash · Accuracy: 96.09%" style="background:#a4c6ac;font-weight:600;color:#123f1e">96.1</td><td title="GPT-6.1 Sol · Accuracy: 94.87%" style="background:#a6c7ae">94.9</td><td title="DeepSeek V4.1 Flash · Accuracy: 90.40%" style="background:#accab2">90.4</td><td title="Claude Sonnet 5.5 · Accuracy: 88.54%" style="background:#afccb5">88.5</td></tr><tr><th scope="row">Macro F1</th><td title="Gemini 3.8 Flash · Macro F1: 88.25%" style="background:#afccb5;font-weight:600;color:#123f1e">88.2</td><td title="GPT-6.1 Sol · Macro F1: 87.44%" style="background:#b0cdb6">87.4</td><td title="DeepSeek V4.1 Flash · Macro F1: 77.03%" style="background:#bed5c1">77.0</td><td title="Claude Sonnet 5.5 · Macro F1: 72.97%" style="background:#c4d8c6">73.0</td></tr><tr class="grp"><th scope="row">Class F1</th><td><br></td><td><br></td><td><br></td><td><br></td></tr><tr><th scope="row">Standard overhead</th><td title="Gemini 3.8 Flash · Standard overhead: 99.89%" style="background:#9fc3a8">99.9</td><td title="GPT-6.1 Sol · Standard overhead: 100.00%" style="background:#9fc3a8;font-weight:600;color:#123f1e">100.0</td><td title="DeepSeek V4.1 Flash · Standard overhead: 99.78%" style="background:#9fc3a8">99.8</td><td title="Claude Sonnet 5.5 · Standard overhead: 99.56%" style="background:#a0c3a8">99.6</td></tr><tr><th scope="row">Zoomed overhead</th><td title="Gemini 3.8 Flash · Zoomed overhead: 96.77%" style="background:#a3c5ac">96.8</td><td title="GPT-6.1 Sol · Zoomed overhead: 98.41%" style="background:#a1c4aa;font-weight:600;color:#123f1e">98.4</td><td title="DeepSeek V4.1 Flash · Zoomed overhead: 87.88%" style="background:#afccb5">87.9</td><td title="Claude Sonnet 5.5 · Zoomed overhead: 85.25%" style="background:#b3ceb8">85.2</td></tr><tr><th scope="row">Player close-up</th><td title="Gemini 3.8 Flash · Player close-up: 99.13%" style="background:#a0c4a9">99.1</td><td title="GPT-6.1 Sol · Player close-up: 98.79%" style="background:#a1c4a9">98.8</td><td title="DeepSeek V4.1 Flash · Player close-up: 99.31%" style="background:#a0c4a9;font-weight:600;color:#123f1e">99.3</td><td title="Claude Sonnet 5.5 · Player close-up: 98.42%" style="background:#a1c4aa">98.4</td></tr><tr><th scope="row">Left-corner view</th><td title="Gemini 3.8 Flash · Left-corner view: 92.31%" style="background:#a9c9b0;font-weight:600;color:#123f1e">92.3</td><td title="GPT-6.1 Sol · Left-corner view: 86.29%" style="background:#b2ceb7">86.3</td><td title="DeepSeek V4.1 Flash · Left-corner view: 73.41%" style="background:#c3d7c5">73.4</td><td title="Claude Sonnet 5.5 · Left-corner view: 70.83%" style="background:#c6d9c8">70.8</td></tr><tr><th scope="row">Right-corner view</th><td title="Gemini 3.8 Flash · Right-corner view: 91.08%" style="background:#abcab2;font-weight:600;color:#123f1e">91.1</td><td title="GPT-6.1 Sol · Right-corner view: 85.45%" style="background:#b3ceb8">85.5</td><td title="DeepSeek V4.1 Flash · Right-corner view: 65.00%" style="background:#cedece">65.0</td><td title="Claude Sonnet 5.5 · Right-corner view: 63.85%" style="background:#d0dfcf">63.9</td></tr><tr><th scope="row">Middle-pocket</th><td title="Gemini 3.8 Flash · Middle-pocket: 57.78%" style="background:#d8e3d6">57.8</td><td title="GPT-6.1 Sol · Middle-pocket: 70.00%" style="background:#c8dac9;font-weight:600;color:#123f1e">70.0</td><td title="DeepSeek V4.1 Flash · Middle-pocket: 52.63%" style="background:#dfe7dc">52.6</td><td title="Claude Sonnet 5.5 · Middle-pocket: 37.93%" style="background:#f3f3ec">37.9</td></tr><tr><th scope="row">Other view</th><td title="Gemini 3.8 Flash · Other view: 80.77%" style="background:#b9d2bd;font-weight:600;color:#123f1e">80.8</td><td title="GPT-6.1 Sol · Other view: 73.12%" style="background:#c3d8c5">73.1</td><td title="DeepSeek V4.1 Flash · Other view: 61.18%" style="background:#d4e1d2">61.2</td><td title="Claude Sonnet 5.5 · Other view: 54.95%" style="background:#dce6d9">55.0</td></tr></tbody></table></div>
+</div>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;max-width:900px">Percentages on the 1,073 test segments. Darker cells are higher; the best model in each row is bold. Middle-pocket and Other are the hardest classes for every model.</p>
 </section>
 
 <section id="models" class="wrap" style="padding-top:120px">
@@ -414,20 +427,19 @@ video{max-width:100%}
 </tbody>
 </table></div>
 </div>
-<p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6e6a61">Results from the paper's trained-model table. Cond. Pass is shown as passing strokes over each model's first-contact-aligned subset.</p>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6e6a61">Results from the paper's trained-model table. Cond. Pass is shown as passing strokes over each model's first-contact-aligned subset. Weights are released under CC BY-NC 4.0; use of the Qwen3.8-27B base also follows its own licence.</p>
 </section>
 
 <section id="release" class="wrap" style="padding-top:120px">
 <div class="eyebrow">Data release</div>
-<h2 class="h2" style="margin-top:14px">Routes and rationales, not footage</h2>
-<p class="body" style="margin-top:18px;max-width:720px">We release the complete data-processing pipeline and evaluation code. Due to copyright restrictions, original match videos and frames are not redistributed; download them from the original sources and rebuild the frames with the pipeline.</p>
+<h2 class="h2" style="margin-top:14px">Evaluation annotations, not footage</h2>
+<p class="body" style="margin-top:18px;max-width:720px">We release the complete data-processing pipeline, the evaluation code and the annotations for the 256 evaluation strokes; the training data are not released. Due to copyright restrictions, original match videos and frames are not redistributed: download them from the original sources and rebuild the pre-strike frames with the pipeline.</p>
 <div class="steps" style="margin-top:44px">
-<div class="step"><h3 class="h3">Reference routes</h3><p>Event-annotated cue-ball routes for 6,398 training and 256 evaluation strokes, in pixels and 0–1000 units, with route type and provenance flags for unresolved intervals.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<div class="step"><h3 class="h3">Reference routes</h3><p>Event-annotated cue-ball routes for the 256 evaluation strokes, in pixels and 0–1000 units, with route type and provenance flags for unresolved intervals.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
 <div class="step"><h3 class="h3">Scoring contexts</h3><p>Per stroke: the image-to-table homography, detected pre-strike balls and legal balls, used by the physical-validation engine.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
-<div class="step"><h3 class="h3">Expert-guided CoT</h3><p>Coaching rationales for 3,283 training strokes, generated by Gemini 4 Argon under expert guidance and reviewed by three human experts.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
-<div class="step"><h3 class="h3">Source references</h3><p>Match, game, visit, stroke and source times for every stroke, so each pre-strike frame can be located in the original broadcast.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<div class="step"><h3 class="h3">Source references</h3><p>Match, game, visit, stroke and source times for each evaluation stroke, so its pre-strike frame can be located in the original broadcast and rebuilt.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
 </div>
-<div class="btns" style="margin-top:40px;align-items:center"><a class="btn btn-ink" data-link="dataset" href="https://www.modelscope.cn/organization/snookerai"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Dataset on ModelScope</a><span class="muted" style="font-size:14px;margin-left:8px">Licence: [Licence]</span></div>
+<div class="btns" style="margin-top:40px;align-items:center"><a class="btn btn-ink" data-link="dataset" href="https://www.modelscope.cn/organization/snookerai"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Evaluation set on ModelScope</a><span class="muted" style="font-size:14px;margin-left:8px">Annotations: CC BY-NC 4.0 · Code: MIT</span></div>
 </section>
 
 <section id="cite" class="wrap" style="padding-top:120px;padding-bottom:120px">
