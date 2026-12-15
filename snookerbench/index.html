@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnookerBench: From Visual Perception to Physical Prediction</title>
+<meta name="description" content="SnookerBench turns snooker broadcasts into pre-strike observations and event-annotated cue-ball routes, and evaluates vision-language models on planning and physical prediction.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SnookerBench: From Visual Perception to Physical Prediction">
+<meta property="og:description" content="SnookerBench turns snooker broadcasts into pre-strike observations and event-annotated cue-ball routes, and evaluates vision-language models on planning and physical prediction.">
+<meta property="og:url" content="https://snookerai.github.io/snookerbench/">
+<meta property="og:image" content="https://snookerai.github.io/snookerbench/assets/figure1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f5ef}
+.pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans','Noto Sans SC','PingFang SC',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.pg a{color:inherit}
+.serif{font-family:Newsreader,'Noto Serif SC','Songti SC',Georgia,serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.col{max-width:760px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.night{background:#f7f5ef;color:#1a1a18;border-bottom:1px solid #dedad0}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
+.nav .links{display:flex;flex-wrap:wrap;gap:28px;font-size:14px}
+.nav .links a{color:#55534c;text-decoration:none}.nav .links a:hover{color:#1a1a18}
+.eyebrow{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#7a766c}
+.display{font-family:Newsreader,'Noto Serif SC',Georgia,serif;font-weight:400;font-size:clamp(52px,6.6vw,96px);line-height:1.02;letter-spacing:-.022em;margin:0}
+.lede{font-family:Newsreader,'Noto Serif SC',Georgia,serif;font-weight:400;font-size:30px;line-height:1.36;letter-spacing:-.01em;margin:0}
+.h2{font-family:Newsreader,'Noto Serif SC',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-.016em;margin:0}
+.h3{font-family:Newsreader,'Noto Serif SC',Georgia,serif;font-weight:500;font-size:24px;line-height:1.25;letter-spacing:-.008em;margin:0}
+.body{font-size:17px;line-height:1.65;color:#3b3a35;margin:0}
+.muted{color:#77736a}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;border:1px solid transparent}
+.btn-ink{background:#1a1a18;color:#f7f5ef !important}.btn-ink:hover{background:#3b3a35}
+.btn-ghost{border-color:rgba(26,26,24,.3);color:#1a1a18 !important}.btn-ghost:hover{border-color:#1a1a18}
+.rule{border:0;border-top:1px solid #dedad0;margin:0}
+.card{background:#fbfaf6;border:1px solid #e2ded3;padding:28px 28px 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:32px}
+.stat .n{font-family:Newsreader,Georgia,serif;font-size:48px;line-height:1;letter-spacing:-.02em}
+.stat .l{margin-top:10px;font-size:14px;line-height:1.45;color:#6e6a61}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px}
+.step{border-top:1px solid #1a1a18;padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.step p{margin:0;font-size:15px;line-height:1.6;color:#4a4842}
+/* bar charts */
+.bars{position:relative;display:flex;flex-direction:column;gap:6px;margin-top:20px}
+.bar-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;font-size:13.5px;padding:3px 0}
+.bar-row:hover{background:#f1eee5}
+.bar-name{color:#3b3a35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-name b{font-weight:600;color:#1a1a18}
+.track{position:relative;height:18px}
+.fill{position:absolute;left:0;top:2px;height:14px;background:#cfcabd;border-radius:0 3px 3px 0}
+.fill.best{background:#1b5e2c}
+.fill.ours{background:#8c8778}
+.val{position:absolute;top:0;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:18px;color:#3b3a35;padding-left:8px;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed #1a1a18;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:12.5px;color:#6e6a61}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.legend .dash{width:0;height:12px;border-left:1.5px dashed #1a1a18;margin-right:8px;vertical-align:-2px}
+/* tables */
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #e4e0d6;text-align:right;vertical-align:top}
+.t thead th{font-weight:500;font-size:13px;line-height:1.3;color:#1a1a18;border-bottom:1px solid #1a1a18;vertical-align:bottom}
+.t th[scope=row]{text-align:left;font-weight:500}
+.t .sub{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#86827a}
+.t tr.grp th,.t tr.grp td{padding:22px 14px 8px;border-bottom:1px solid #e4e0d6;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a766c}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t-models td,.t-models th{vertical-align:middle}
+pre.code{margin:0;padding:22px 24px;background:#efece3;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.65;color:#2b2a26}
+.foot{background:#efece3;color:#6e6a61;font-size:13px;border-top:1px solid #dedad0}
+.foot a{color:#1a1a18;text-decoration:none}.foot a:hover{color:#1b5e2c}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;line-height:1.3;white-space:nowrap}
+.tag-open{color:#1b5e2c}.tag-closed{color:#77736a}.tag-tbd{color:#a39e92;border-style:dashed}
+
+.btn{display:inline-flex;align-items:center;gap:9px}
+.ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+a .ic{margin-right:0}
+.tlink{display:inline-flex;align-items:center;gap:7px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+video{max-width:100%}
+@media (max-width:900px){
+  .wrap,.col{padding:0 22px}
+  .g2{grid-template-columns:minmax(0,1fr) !important;gap:36px !important}
+  .nav .links{gap:16px;font-size:13px}
+  .h2{font-size:34px !important}
+  .bar-row{grid-template-columns:120px minmax(0,1fr)}
+  .card{padding:20px 16px 18px !important}
+  .tscroll table{min-width:680px}
+}
+</style>
+</head>
+<!--
+  Links to fill in before launch. Each link carries data-link="<name>"; search for it.
+    paper            arXiv abstract page            (hero button, citation)
+    code             GitHub repository              (hero button)
+    model-point-sft  ModelScope: Point SFT          (Models table)
+    model-direct-rl  ModelScope: Direct RL          (Models table)
+    dataset          ModelScope dataset             (Data release button)
+  Text placeholders in [square brackets]: Date, Authors, Affiliations, ID, Size, Licence, Contact email.
+-->
+<body>
+<div class="pg">
+
+<header class="night">
+<div class="wrap">
+<nav class="nav" aria-label="SnookerBench">
+<a href="../" style="display:flex;align-items:center;gap:14px;text-decoration:none"><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;display:block"></a>
+<div class="links"><a href="#results">Results</a><a href="#task">Task</a><a href="#pipeline">Data</a><a href="#models">Models</a><a href="#release">Release</a><a href="#cite">Cite</a><a href="https://github.com/snookerai/snookerbench">GitHub</a></div>
+</nav>
+<div style="padding:104px 0 72px;text-align:center;display:flex;flex-direction:column;align-items:center">
+<div class="eyebrow">Benchmark · [Date]</div>
+<h1 style="margin:28px 0 0;line-height:0"><img src="assets/snookerbench-logo.png" alt="SnookerBench" style="width:min(640px,80vw);height:auto;display:block"></h1>
+<p class="serif" style="margin:28px 0 0;font-size:34px;line-height:1.25;letter-spacing:-.012em;color:#1a1a18">From visual perception to physical prediction</p>
+<p style="margin:18px 0 0;font-size:14px;color:#77736a">[Authors] · [Affiliations]</p>
+<div class="btns" style="margin-top:36px;justify-content:center">
+<a class="btn btn-ink" data-link="paper" href="https://arxiv.org/abs/[ID]"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/><path d="M6.5 8.5h4M6.5 11h4"/></svg>Paper</a>
+<a class="btn btn-ghost" data-link="code" href="https://github.com/snookerai/snookerbench"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Code</a>
+<a class="btn btn-ghost" href="#models"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>Models</a>
+<a class="btn btn-ghost" href="#release"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Data</a>
+</div>
+</div>
+<figure style="margin:0;padding-bottom:72px">
+<img src="assets/figure1.jpg" alt="Overview of SnookerBench: broadcast segments around one stroke, the reference-construction branch, the model branch that sees only the pre-strike image, and the evaluation" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e4e0d6">
+<figcaption style="margin-top:14px;font-size:13px;line-height:1.55;color:#77736a;max-width:900px"><b style="color:#1a1a18;font-weight:500">Overview of SnookerBench.</b> Top: broadcast view changes and a replay around one stroke. Center: reference construction organizes aligned broadcast evidence into reference routes, while the model receives only a pre-strike image and task context. Right: evaluation separates start grounding and planning agreement from route prediction and physics checks.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="col" style="padding-top:104px">
+<p class="lede">Broadcast sports footage links visual observations to action outcomes, but camera cuts and occlusions complicate stroke-level supervision.</p>
+<p class="body" style="margin-top:28px">SnookerBench converts snooker broadcasts into pre-strike observations and event-annotated reference routes through camera recognition, stroke alignment and trajectory reconstruction. The stroke data contain 6,398 training and 256 evaluation examples, accompanied by a single-match camera-classification study. The benchmark distinguishes planning target and position choices from predicting motion paths and physical consistency, while diagnosing models through joint route responses.</p>
+</section>
+
+<section id="results" class="wrap" style="padding-top:104px">
+<div class="eyebrow">Results</div>
+<div class="g2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:64px;align-items:center;margin-top:14px"><div><h2 class="h2" style="margin:0">Precise start localization, substantial stopping error</h2>
+<p class="body" style="margin-top:18px;max-width:600px">Leading models localize the visible cue ball at 0.75 px MAE, yet the best model's stopping MAE remains 118.2 px, against 89.1 px for the human expert aggregate. Model Prediction Pass reaches at most 48.4% on contact-eligible strokes. All results are on the 256 evaluation strokes from 17 games; errors are in pixels on the 1920 × 1080 frame.</p></div>
+<figure class="card" style="margin:0;padding:24px 24px 20px"><div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><h3 class="h3" style="font-size:20px">Rates at a glance</h3><span class="muted" style="font-size:13px">% · higher is better</span></div><div class="legend" style="margin-top:12px"><span><i style="background:#1b5e2c"></i>Gemini 4 Argon</span><span><i style="background:#8c8778"></i>Ours · CoT SFT</span><span><i class="dash"></i>Human (3 experts)</span></div><div style="margin-top:18px"><svg viewBox="0 0 460 392" role="img" aria-label="Radar of six rate metrics for the human expert aggregate, Gemini 4 Argon and our CoT SFT model. All three are near 100 at P1@20; Stop@80 and Condition Pass fall furthest below the human." style="width:100%;height:auto;display:block;overflow:visible"><polygon points="230.0,164.0 257.7,180.0 257.7,212.0 230.0,228.0 202.3,212.0 202.3,180.0" fill="none" stroke="#dedad0" stroke-width="1"></polygon><polygon points="230.0,132.0 285.4,164.0 285.4,228.0 230.0,260.0 174.6,228.0 174.6,164.0" fill="none" stroke="#dedad0" stroke-width="1"></polygon><polygon points="230.0,100.0 313.1,148.0 313.1,244.0 230.0,292.0 146.9,244.0 146.9,148.0" fill="none" stroke="#dedad0" stroke-width="1"></polygon><polygon points="230.0,68.0 340.9,132.0 340.9,260.0 230.0,324.0 119.1,260.0 119.1,132.0" fill="#f3f1ea" stroke="#dedad0" stroke-width="1"></polygon><line x1="230" y1="196" x2="230.0" y2="68.0" stroke="#dedad0" stroke-width="1"></line><line x1="230" y1="196" x2="340.9" y2="132.0" stroke="#dedad0" stroke-width="1"></line><line x1="230" y1="196" x2="340.9" y2="260.0" stroke="#dedad0" stroke-width="1"></line><line x1="230" y1="196" x2="230.0" y2="324.0" stroke="#dedad0" stroke-width="1"></line><line x1="230" y1="196" x2="119.1" y2="260.0" stroke="#dedad0" stroke-width="1"></line><line x1="230" y1="196" x2="119.1" y2="132.0" stroke="#dedad0" stroke-width="1"></line><text x="235.0" y="168.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a39e92">25</text><text x="235.0" y="136.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a39e92">50</text><text x="235.0" y="104.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a39e92">75</text><text x="235.0" y="72.0" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a39e92">100</text><polygon points="230.0,68.0 322.7,142.5 256.8,211.5 230.0,234.9 130.3,253.5 139.7,143.8" fill="#1b5e2c" fill-opacity="0.1" stroke="#1b5e2c" stroke-width="2.2" stroke-linejoin="round"></polygon><circle cx="230.0" cy="68.0" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · P₁ @20: 100.0%</title></circle><circle cx="322.7" cy="142.5" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · P₂ @20: 83.6%</title></circle><circle cx="256.8" cy="211.5" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · Stop @80: 24.2%</title></circle><circle cx="230.0" cy="234.9" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · Condition Pass: 30.4%</title></circle><circle cx="130.3" cy="253.5" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · Contact: 89.9%</title></circle><circle cx="139.7" cy="143.8" r="3.2" fill="#1b5e2c" stroke="#1b5e2c" stroke-width="0"><title>Gemini 4 Argon · Cushion: 81.5%</title></circle><polygon points="230.0,68.5 304.9,152.7 243.0,203.5 230.0,218.9 171.7,229.7 145.9,147.4" fill="none" fill-opacity="0" stroke="#8c8778" stroke-width="2.2" stroke-linejoin="round"></polygon><circle cx="230.0" cy="68.5" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · P₁ @20: 99.6%</title></circle><circle cx="304.9" cy="152.7" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · P₂ @20: 67.6%</title></circle><circle cx="243.0" cy="203.5" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · Stop @80: 11.7%</title></circle><circle cx="230.0" cy="218.9" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · Condition Pass: 17.9%</title></circle><circle cx="171.7" cy="229.7" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · Contact: 52.6%</title></circle><circle cx="145.9" cy="147.4" r="3.2" fill="#8c8778" stroke="#8c8778" stroke-width="0"><title>Ours · CoT SFT · Cushion: 75.9%</title></circle><polygon points="230.0,68.0 325.7,140.8 278.9,224.2 230.0,246.4 161.4,235.6 133.4,140.3" fill="none" fill-opacity="0" stroke="#1a1a18" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"></polygon><circle cx="230.0" cy="68.0" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · P₁ @20: 100.0%</title></circle><circle cx="325.7" cy="140.8" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · P₂ @20: 86.3%</title></circle><circle cx="278.9" cy="224.2" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · Stop @80: 44.1%</title></circle><circle cx="230.0" cy="246.4" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · Condition Pass: 39.4%</title></circle><circle cx="161.4" cy="235.6" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · Contact: 61.9%</title></circle><circle cx="133.4" cy="140.3" r="2.6" fill="#fbfaf6" stroke="#1a1a18" stroke-width="1.4"><title>Human (3 experts) · Cushion: 87.1%</title></circle><text x="230.0" y="44.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">P₁ @20</text><text x="358.2" y="126.0" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">P₂ @20</text><text x="358.2" y="274.0" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">Stop @80</text><text x="230.0" y="358.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">Condition Pass</text><text x="101.8" y="274.0" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">Contact</text><text x="101.8" y="126.0" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1a1a18">Cushion</text></svg></div><figcaption class="muted" style="margin-top:14px;font-size:12.5px;line-height:1.55">Everyone finds the cue ball; the gap opens at the stop. @20 and @80 are endpoint-error thresholds in pixels. Contact and Cushion use assessable subsets; Condition Pass conditions on P<sub>2</sub> within 20 px.</figcaption></figure></div>
+<div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px">
+<figure class="card" style="margin:0">
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><h3 class="h3" style="font-size:20px">Stop MAE</h3><span class="muted" style="font-size:13px">px · lower is better</span></div>
+<div class="bars">
+<div class="bar-row" title="Gemini 4 Argon: 118.2 px"><span class="bar-name"><b>Gemini 4 Argon</b></span><span class="track"><span class="fill best" style="width:56.28%"></span><span class="val" style="left:56.28%">118.2</span></span></div>
+<div class="bar-row" title="GPT-6 Astra: 125.0 px"><span class="bar-name">GPT-6 Astra</span><span class="track"><span class="fill " style="width:59.52%"></span><span class="val" style="left:59.52%">125.0</span></span></div>
+<div class="bar-row" title="Claude Opus 5.5: 126.9 px"><span class="bar-name">Claude Opus 5.5</span><span class="track"><span class="fill " style="width:60.44%"></span><span class="val" style="left:60.44%">126.9</span></span></div>
+<div class="bar-row" title="Gemini 3.8 Flash: 128.6 px"><span class="bar-name">Gemini 3.8 Flash</span><span class="track"><span class="fill " style="width:61.23%"></span><span class="val" style="left:61.23%">128.6</span></span></div>
+<div class="bar-row" title="GPT-6.1 Sol: 132.2 px"><span class="bar-name">GPT-6.1 Sol</span><span class="track"><span class="fill " style="width:62.96%"></span><span class="val" style="left:62.96%">132.2</span></span></div>
+<div class="bar-row" title="Qwen4 Max: 139.2 px"><span class="bar-name">Qwen4 Max</span><span class="track"><span class="fill " style="width:66.27%"></span><span class="val" style="left:66.27%">139.2</span></span></div>
+<div class="bar-row" title="DeepSeek V4.1 Flash: 140.8 px"><span class="bar-name">DeepSeek V4.1 Flash</span><span class="track"><span class="fill " style="width:67.03%"></span><span class="val" style="left:67.03%">140.8</span></span></div>
+<div class="bar-row" title="Qwen3.8-27B base: 159.3 px"><span class="bar-name">Qwen3.8-27B base</span><span class="track"><span class="fill " style="width:75.86%"></span><span class="val" style="left:75.86%">159.3</span></span></div>
+<div class="bar-row" title="Qwen3.8-27B-expert: 162.1 px"><span class="bar-name"><b>Qwen3.8-27B-expert</b></span><span class="track"><span class="fill ours" style="width:77.18%"></span><span class="val" style="left:77.18%">162.1</span></span></div>
+<div class="bar-row" title="Claude Sonnet 5.5: 163.6 px"><span class="bar-name">Claude Sonnet 5.5</span><span class="track"><span class="fill " style="width:77.91%"></span><span class="val" style="left:77.91%">163.6</span></span></div>
+<div class="bar-row" title="Qwen3.5-9B base: 197.6 px"><span class="bar-name">Qwen3.5-9B base</span><span class="track"><span class="fill " style="width:94.09%"></span><span class="val" style="left:94.09%">197.6</span></span></div>
+<span class="ref" style="left:calc(186px + (100% - 186px) * 0.4245)" aria-hidden="true"></span>
+</div>
+<div class="legend"><span><i style="background:#1b5e2c"></i>Best model</span><span><i style="background:#8c8778"></i>Our CoT SFT (27B)</span><span><i style="background:#cfcabd"></i>Other models</span><span><i class="dash"></i>Human expert aggregate, 89.1 px</span></div>
+</figure>
+<figure class="card" style="margin:0">
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><h3 class="h3" style="font-size:20px">Condition Pass</h3><span class="muted" style="font-size:13px">% · higher is better</span></div>
+<div class="bars">
+<div class="bar-row" title="GPT-6.1 Sol: 33.5 %"><span class="bar-name"><b>GPT-6.1 Sol</b></span><span class="track"><span class="fill best" style="width:79.76%"></span><span class="val" style="left:79.76%">33.5</span></span></div>
+<div class="bar-row" title="Gemini 4 Argon: 30.4 %"><span class="bar-name">Gemini 4 Argon</span><span class="track"><span class="fill " style="width:72.38%"></span><span class="val" style="left:72.38%">30.4</span></span></div>
+<div class="bar-row" title="Claude Opus 5.5: 30.0 %"><span class="bar-name">Claude Opus 5.5</span><span class="track"><span class="fill " style="width:71.43%"></span><span class="val" style="left:71.43%">30.0</span></span></div>
+<div class="bar-row" title="GPT-6 Astra: 29.5 %"><span class="bar-name">GPT-6 Astra</span><span class="track"><span class="fill " style="width:70.24%"></span><span class="val" style="left:70.24%">29.5</span></span></div>
+<div class="bar-row" title="Gemini 3.8 Flash: 26.1 %"><span class="bar-name">Gemini 3.8 Flash</span><span class="track"><span class="fill " style="width:62.14%"></span><span class="val" style="left:62.14%">26.1</span></span></div>
+<div class="bar-row" title="Qwen4 Max: 20.9 %"><span class="bar-name">Qwen4 Max</span><span class="track"><span class="fill " style="width:49.76%"></span><span class="val" style="left:49.76%">20.9</span></span></div>
+<div class="bar-row" title="Qwen3.8-27B-expert: 17.9 %"><span class="bar-name"><b>Qwen3.8-27B-expert</b></span><span class="track"><span class="fill ours" style="width:42.62%"></span><span class="val" style="left:42.62%">17.9</span></span></div>
+<div class="bar-row" title="DeepSeek V4.1 Flash: 16.7 %"><span class="bar-name">DeepSeek V4.1 Flash</span><span class="track"><span class="fill " style="width:39.76%"></span><span class="val" style="left:39.76%">16.7</span></span></div>
+<div class="bar-row" title="Qwen3.8-27B base: 11.7 %"><span class="bar-name">Qwen3.8-27B base</span><span class="track"><span class="fill " style="width:27.86%"></span><span class="val" style="left:27.86%">11.7</span></span></div>
+<div class="bar-row" title="Claude Sonnet 5.5: 8.2 %"><span class="bar-name">Claude Sonnet 5.5</span><span class="track"><span class="fill " style="width:19.52%"></span><span class="val" style="left:19.52%">8.2</span></span></div>
+<div class="bar-row" title="Qwen3.5-9B base: 0.0 %"><span class="bar-name">Qwen3.5-9B base</span><span class="track"><span class="fill " style="width:0.40%"></span><span class="val" style="left:0.40%">0.0</span></span></div>
+<span class="ref" style="left:calc(186px + (100% - 186px) * 0.9381)" aria-hidden="true"></span>
+</div>
+<div class="legend"><span><i style="background:#1b5e2c"></i>Best model</span><span><i style="background:#8c8778"></i>Our CoT SFT (27B)</span><span><i style="background:#cfcabd"></i>Other models</span><span><i class="dash"></i>Human expert aggregate, 39.4%</span></div>
+</figure>
+</div>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;max-width:900px">Condition Pass is scored on each model's first-contact-aligned subset (predicted P2 within 20 px of the reference). A stroke passes when its route passes the physical checks and the reference-agreement screens: start error ≤ 10 px, stop RMSE ≤ 200 px, departure error ≤ 60°, and the event conditions.</p>
+
+<div style="margin-top:72px;overflow-x:auto">
+<div class="tscroll"><table class="t"><thead><tr><th scope="col" style="width:22%;text-align:left">Metric</th><th scope="col" style="width:13%;white-space:nowrap">Gemini 4 Argon<span class="sub">Flagship</span></th><th scope="col" style="width:13%;white-space:nowrap">GPT-6.1 Sol<span class="sub">Flash / efficient</span></th><th scope="col" style="width:13%;white-space:nowrap">Claude Opus 5.5<span class="sub">Flagship</span></th><th scope="col" style="width:13%;white-space:nowrap">GPT-6 Astra<span class="sub">Flagship</span></th><th scope="col" style="width:13%;white-space:nowrap">Qwen3.8-27B-expert<span class="sub">Ours · CoT SFT</span></th><th scope="col" style="width:13%;border-left:1px solid #e4e0d6">Human<span class="sub">3 experts</span></th></tr></thead><tbody>
+<tr class="grp"><th scope="row">State</th><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td style="border-left:1px solid #e4e0d6"><br></td></tr>
+<tr><th scope="row">P1 MAE <span class="muted" style="font-weight:400">↓</span><span class="sub">Initial cue-ball centre, px</span></th><td style="">1.40</td><td style="">1.37</td><td style="">0.88</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">0.75</td><td style="background:#f0ede4">1.15</td><td style="color:#86827a;border-left:1px solid #e4e0d6">2.65</td></tr>
+<tr class="grp"><th scope="row">Planning</th><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td style="border-left:1px solid #e4e0d6"><br></td></tr>
+<tr><th scope="row">P2 MAE <span class="muted" style="font-weight:400">↓</span><span class="sub">Cue-ball centre at first contact, px</span></th><td style="">19.62</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">18.57</td><td style="">23.09</td><td style="">23.29</td><td style="background:#f0ede4">37.75</td><td style="color:#86827a;border-left:1px solid #e4e0d6">12.79</td></tr>
+<tr><th scope="row">Stop MAE <span class="muted" style="font-weight:400">↓</span><span class="sub">Final stopping position, px</span></th><td style="background:#e4ebe1;font-weight:600;color:#123f1e">118.19</td><td style="">132.21</td><td style="">126.93</td><td style="">124.99</td><td style="background:#f0ede4">162.07</td><td style="color:#86827a;border-left:1px solid #e4e0d6">89.14</td></tr>
+<tr class="grp"><th scope="row">Prediction · trajectory</th><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td style="border-left:1px solid #e4e0d6"><br></td></tr>
+<tr><th scope="row">Chamfer <span class="muted" style="font-weight:400">↓</span><span class="sub">Spatial proximity of the route, px</span></th><td style="">48.44</td><td style="">50.71</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">48.18</td><td style="">48.97</td><td style="background:#f0ede4">72.60</td><td style="color:#86827a;border-left:1px solid #e4e0d6">35.36</td></tr>
+<tr><th scope="row">Fréchet <span class="muted" style="font-weight:400">↓</span><span class="sub">Ordering and worst-case deviation, px</span></th><td style="background:#e4ebe1;font-weight:600;color:#123f1e">226.04</td><td style="">251.03</td><td style="">235.24</td><td style="">240.96</td><td style="background:#f0ede4">305.08</td><td style="color:#86827a;border-left:1px solid #e4e0d6">173.80</td></tr>
+<tr class="grp"><th scope="row">Prediction · physics</th><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td style="border-left:1px solid #e4e0d6"><br></td></tr>
+<tr><th scope="row">Contact <span class="muted" style="font-weight:400">↑</span><span class="sub">First-contact geometry passes, %</span></th><td style="background:#e4ebe1;font-weight:600;color:#123f1e">89.9</td><td style="">81.0</td><td style="">80.6</td><td style="">78.9</td><td style="background:#f0ede4">52.6</td><td style="color:#86827a;border-left:1px solid #e4e0d6">61.9</td></tr>
+<tr><th scope="row">Cushion <span class="muted" style="font-weight:400">↑</span><span class="sub">Declared cushion rebounds pass, %</span></th><td style="">81.5</td><td style="">90.5</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">93.3</td><td style="">80.0</td><td style="background:#f0ede4">75.9</td><td style="color:#86827a;border-left:1px solid #e4e0d6">87.1</td></tr>
+<tr><th scope="row">Physical Fail <span class="muted" style="font-weight:400">↓</span><span class="sub">Routes with an explicit violation, %</span></th><td style="background:#e4ebe1;font-weight:600;color:#123f1e">14.1</td><td style="">19.1</td><td style="">18.5</td><td style="">21.9</td><td style="background:#f0ede4">49.0</td><td style="color:#86827a;border-left:1px solid #e4e0d6">41.0</td></tr>
+<tr><th scope="row">Pred. Pass <span class="muted" style="font-weight:400">↑</span><span class="sub">Physical geometry, P2-aligned strokes, %</span></th><td style="">45.3</td><td style="">47.7</td><td style="">39.0</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">48.4</td><td style="background:#f0ede4">23.7</td><td style="color:#86827a;border-left:1px solid #e4e0d6">40.7</td></tr>
+<tr class="grp"><th scope="row">Condition</th><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td style="border-left:1px solid #e4e0d6"><br></td></tr>
+<tr><th scope="row">Pass <span class="muted" style="font-weight:400">↑</span><span class="sub">Physics and reference agreement, P2-aligned, %</span></th><td style="">30.4</td><td style="background:#e4ebe1;font-weight:600;color:#123f1e">33.5</td><td style="">30.0</td><td style="">29.5</td><td style="background:#f0ede4">17.9</td><td style="color:#86827a;border-left:1px solid #e4e0d6">39.4</td></tr>
+</tbody></table></div>
+</div>
+<p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;max-width:900px">The best of the five models in each row is shaded. Human is the aggregate of three experts on the same strokes. Contact and Cushion report passes over assessable checks; undecidable checks are neither passes nor failures. Results for all eleven models, coverage and denominators are in the paper.</p>
+
+<div class="col" style="padding:0;margin:72px 0 0;max-width:720px">
+<h3 class="h3">Fine-tuning helps contact, not the whole route</h3>
+<p class="body" style="margin-top:14px">Thinking-enabled CoT SFT of a 27B model reduces first-contact MAE from 44.5 to 37.7 px and raises Prediction Pass from 21.9% to 23.7%, while stopping MAE rises from 159.3 to 162.1 px. These configuration-level results support assessing first-contact agreement and whole-route physical prediction separately; they do not isolate the causal effect of reasoning mode or pretraining data.</p>
+</div>
+</section>
+
+<section id="task" class="wrap" style="padding-top:120px">
+<div class="eyebrow">Shot planning and prediction</div>
+<h2 class="h2" style="margin-top:14px">One image in, one event-typed route out</h2>
+<p class="body" style="margin-top:18px;max-width:720px">Planning selects a target ball and a desired cue-ball destination; prediction estimates the connecting motion and its physical consistency. Given a pre-strike image and the legally-on ball colour, the model returns one route. P<sub>1</sub> is the initial cue-ball centre, P<sub>2</sub> its centre at first contact (not the object-ball centre), intermediate vertices mark cushions or secondary contacts, and P<sub>n</sub> is the final stop. Coordinates map from [0, 1000] to the 1920 × 1080 image. Speed and spin are not given, so agreeing with the recording does not imply a unique or optimal shot.</p>
+<pre class="code" style="margin-top:32px">&lt;answer&gt;{"points": [[x1, y1], ..., [xn, yn]],
+         "point_types": ["start", "first_contact", ..., "stop"]}&lt;/answer&gt;</pre>
+<div class="steps" style="margin-top:48px">
+<div class="step"><span class="mono muted" style="font-size:13px">01</span><h3 class="h3">Endpoint grounding</h3><p>MAE and threshold accuracy at P<sub>1</sub>, P<sub>2</sub> and the stop. P<sub>1</sub> measures perception; P<sub>2</sub> and the stop measure planning agreement.</p></div>
+<div class="step"><span class="mono muted" style="font-size:13px">02</span><h3 class="h3">Route prediction</h3><p>Both routes resampled to 64 points. Chamfer measures spatial proximity; discrete Fréchet penalizes ordering mismatch and worst-case deviation.</p></div>
+<div class="step"><span class="mono muted" style="font-size:13px">03</span><h3 class="h3">Physical validation</h3><p>On a 1000 × 2000 canonical table, our engine checks containment, first-contact geometry and declared cushion rebounds.</p></div>
+<div class="step"><span class="mono muted" style="font-size:13px">04</span><h3 class="h3">Conditional success</h3><p>Prediction Pass and Condition Pass on strokes whose first contact aligns within 20 px, separating target choice from post-contact error.</p></div>
+</div>
+<div style="margin-top:96px">
+<div class="g2" style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:end">
+<div>
+<div class="eyebrow">Expert-guided CoT</div>
+<h3 class="serif" style="margin:14px 0 0;font-size:34px;font-weight:400;line-height:1.2;letter-spacing:-.01em">A coach explains the choice</h3>
+</div>
+<p class="body" style="margin:0">For 3,283 training strokes, a coaching rationale says which ball to play, where the cue ball should finish and why, before the route is given. The rationales were generated by Gemini 4 Argon under expert guidance and reviewed by three human experts. The video walks through one evaluation stroke the same way: three places the cue ball could stop, and what each leaves for the next red.</p>
+</div>
+<figure style="margin:36px 0 0">
+<video src="assets/why-p3.mp4" poster="assets/why-p3-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Coach walkthrough: why the cue ball goes to the P3 zone" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f7f5ef;border:1px solid #e4e0d6"></video>
+<figcaption style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:#77736a"><span>Blue into the middle, then three candidate stops. Short at A and long at C leave no easy red; the P3 zone leaves reds 1, 2 and 5 at easy angles.</span><span>Illustrative: straight-line geometry, no speed or spin.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="pipeline" class="wrap" style="padding-top:120px">
+<div class="eyebrow">Data construction</div>
+<h2 class="h2" style="margin-top:14px">From match broadcasts to stroke records</h2>
+<div class="steps" style="margin-top:44px">
+<div class="step"><span class="mono muted" style="font-size:13px">01 · Preparation</span><h3 class="h3">Source videos</h3><p>175 recordings of the 2026 World Championship from the WST website, covering qualifying and main-draw play: 538.43 hours. Media integrity is checked, and source identities and original timestamps are retained.</p></div>
+<div class="step"><span class="mono muted" style="font-size:13px">02 · Segmentation</span><h3 class="h3">Videos to stroke clips</h3><p>Games are split and intermissions removed. Camera boundaries, scoreboard OCR and static–moving–static cue-ball intervals align camera shots with strokes; replays stay off the live timeline. A DINO filter selects standard overhead views.</p></div>
+<div class="step"><span class="mono muted" style="font-size:13px">03 · Reconstruction</span><h3 class="h3">Balls and routes</h3><p>A snooker-specific YOLO detector and table keypoints localize balls; TAPNext++ tracks the cue ball. Gaps across camera cuts are back-solved from table geometry and completed with our physics engine. Observed, reconstructed and unresolved portions stay distinct.</p></div>
+</div>
+<div class="stats" style="margin-top:72px;padding-top:40px;border-top:1px solid #dedad0">
+<div class="stat"><div class="n">538.43 h</div><div class="l">from 175 broadcast recordings</div></div>
+<div class="stat"><div class="n">6,398</div><div class="l">training strokes from 397 games</div></div>
+<div class="stat"><div class="n">256</div><div class="l">evaluation strokes from 17 games: 142 direct, 90 one-cushion, 24 multi-cushion</div></div>
+<div class="stat"><div class="n">100%</div><div class="l">of reference routes replay deterministically in our simulator</div></div>
+<div class="stat"><div class="n">1,073</div><div class="l">test segments in the seven-class camera study</div></div>
+</div>
+</section>
+
+<section id="models" class="wrap" style="padding-top:120px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div><div class="eyebrow">Released models</div><h2 class="h2" style="margin-top:14px">Two open checkpoints</h2></div>
+<p class="body" style="max-width:440px;font-size:15px">Both fine-tuned from Qwen3.8-27B. Each comes with its resolved training config, prompt and inference settings; training recipes are in snooker-vlm.</p>
+</div>
+<div style="margin-top:40px;overflow-x:auto">
+<div class="tscroll"><table class="t t-models">
+<thead><tr><th scope="col" style="width:20%;text-align:left">Checkpoint</th><th scope="col" style="width:28%;text-align:left">Recipe</th><th scope="col" style="width:14%;text-align:left">Weights</th><th scope="col" style="width:8%">P2 MAE</th><th scope="col" style="width:8%">Fréchet</th><th scope="col" style="width:9%">Cond. Pass</th><th scope="col" style="width:11%"><br></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span style="font-size:15px">Point SFT</span><span class="sub mono">sft-trajectory-v2-step398</span></th><td style="text-align:left;color:#4a4842">Supervises coordinates and event answers on all 6,398 training strokes; thinking off in training, on at evaluation.</td><td style="text-align:left;color:#4a4842">LoRA adapter for Qwen3.8-27B</td><td>30.4</td><td>278.9</td><td>59 / 196</td><td><a class="tlink" data-link="model-point-sft" href="https://www.modelscope.cn/organization/snookerai" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
+<tr><th scope="row"><span style="font-size:15px">Direct RL</span><span class="sub mono">rl-qwen38-27b-direct-step300</span></th><td style="text-align:left;color:#4a4842">Reinforcement learning from the Qwen3.8-27B base, without SFT.</td><td style="text-align:left;color:#4a4842">Full weights, fp32</td><td>27.9</td><td>260.9</td><td>33 / 189</td><td><a class="tlink" data-link="model-direct-rl" href="https://www.modelscope.cn/organization/snookerai" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
+</tbody>
+</table></div>
+</div>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6e6a61">Results from the paper's trained-model table. Cond. Pass is shown as passing strokes over each model's first-contact-aligned subset.</p>
+</section>
+
+<section id="release" class="wrap" style="padding-top:120px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div><div class="eyebrow">Data release</div><h2 class="h2" style="margin-top:14px">Routes and rationales, not footage</h2></div>
+<p class="body" style="max-width:460px;font-size:15px">We release the complete data-processing pipeline and evaluation code. Due to copyright restrictions, original match videos and frames are not redistributed; download them from the original sources and rebuild the frames with the pipeline.</p>
+</div>
+<div class="steps" style="margin-top:44px">
+<div class="step"><h3 class="h3">Reference routes</h3><p>Event-annotated cue-ball routes for 6,398 training and 256 evaluation strokes, in pixels and 0–1000 units, with route type and provenance flags for unresolved intervals.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<div class="step"><h3 class="h3">Scoring contexts</h3><p>Per stroke: the image-to-table homography, detected pre-strike balls and legal balls, used by the physical-validation engine.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<div class="step"><h3 class="h3">Expert-guided CoT</h3><p>Coaching rationales for 3,283 training strokes, generated by Gemini 4 Argon under expert guidance and reviewed by three human experts.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<div class="step"><h3 class="h3">Source references</h3><p>Match, game, visit, stroke and source times for every stroke, so each pre-strike frame can be located in the original broadcast.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+</div>
+<div class="btns" style="margin-top:40px;align-items:center"><a class="btn btn-ink" data-link="dataset" href="https://www.modelscope.cn/organization/snookerai"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Dataset on ModelScope</a><span class="muted" style="font-size:14px;margin-left:8px">Licence: [Licence]</span></div>
+</section>
+
+<section id="cite" class="wrap" style="padding-top:120px;padding-bottom:120px">
+<div class="eyebrow" style="display:flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6.5 4 4.5 6.5 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3 1-5 3.5-6"/></svg>Citation</div>
+<pre class="code" style="margin-top:20px">@article{snookerbench2026,
+  title   = {SnookerBench: From Visual Perception to Physical Prediction},
+  author  = {[Authors]},
+  journal = {arXiv preprint arXiv:[ID]},
+  year    = {2026}
+}</pre>
+</section>
+<footer class="foot">
+<div class="wrap" style="padding-top:56px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;max-width:260px;line-height:1.55">Research code, data and models for understanding snooker.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Open</span><a href="./">SnookerBench</a><a href="https://github.com/snookerai">snooker-vlm</a><a href="https://www.modelscope.cn/organization/snookerai">ModelScope</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Contact</span><a href="https://github.com/snookerai">github.com/snookerai</a><span>[Contact email]</span></div>
+</div>
+<div class="wrap" style="padding-bottom:36px"><div style="border-top:1px solid #dcd8cc;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px"><span>© 2026 SnookerAI</span><span>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</span></div></div>
+</footer>
+
+</div>
+</body>
+</html>
