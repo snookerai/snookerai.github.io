@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CueDynamic: coming soon</title>
+<meta name="description" content="CueDynamic is the physics engine of SnookerAI, fitted to real strokes. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CueDynamic: coming soon">
+<meta property="og:description" content="CueDynamic is the physics engine of SnookerAI, fitted to real strokes. Coming soon.">
+<meta property="og:url" content="https://snookerai.github.io/cuedynamic/">
+<meta property="og:image" content="https://snookerai.github.io/assets/real2sim-still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#091510}
+.pg{background:#091510;color:#f2efe6;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.pg a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box;width:100%}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.nav .links{display:flex;flex-wrap:wrap;gap:26px;font-size:14px}
+.nav .links a{color:#55534c;text-decoration:none}.nav .links a:hover{color:#1a1a18}
+.hero{flex:1;position:relative;overflow:hidden;padding:96px 0 110px}
+.hero::before{content:'';position:absolute;left:50%;top:-20%;width:1300px;height:900px;margin-left:-650px;background:radial-gradient(closest-side,rgba(60,150,190,.18),transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.kick{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;color:#7bdcff;margin:0}
+.h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.98;letter-spacing:-.03em;margin:18px 0 0}
+.soon{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:15px;font-weight:500;color:#dff6ff;border:1px solid #2e5a6b;background:#0e2029;border-radius:24px;padding:8px 18px}
+.soon i{width:8px;height:8px;border-radius:50%;background:#7bdcff;box-shadow:0 0 0 0 rgba(123,220,255,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(123,220,255,.6)}100%{box-shadow:0 0 0 12px rgba(123,220,255,0)}}
+.lede{font-size:19px;line-height:1.6;color:#c9d3c7;margin:30px 0 0;max-width:680px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px;border-top:1px solid #22382d;padding-top:26px}
+.facts b{display:block;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
+.facts p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#a9b8ad}
+.back{display:flex;flex-wrap:wrap;gap:12px;margin-top:52px}
+.pg .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:6px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #3d5a4b;color:#f2efe6;transition:border-color .2s}
+.pg .btn:hover{border-color:#8fdaa3}
+.pg .btn.p{background:#8fdaa3;color:#0d2016;border-color:#8fdaa3}
+.foot{border-top:1px solid #1d3127;color:#8a9c90;font-size:13px}
+.foot a{color:#d2dad3;text-decoration:none}.foot a:hover{color:#8fdaa3}
+@media (max-width:760px){.wrap{padding:0 20px}.facts{grid-template-columns:minmax(0,1fr)}.nav .links{gap:16px}.hero{padding:64px 0 80px}}
+@media (prefers-reduced-motion:reduce){.soon i{animation:none}}
+
+img,video,svg{max-width:100%}
+</style>
+</head>
+<body>
+<div class="pg">
+
+<header style="background:#f7f5ef;border-bottom:1px solid #dedad0">
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+<a href="../"><img src="../assets/snookerai-logo.png" alt="SnookerAI" style="height:34px;width:auto;display:block"></a>
+<div class="links"><a href="../">Home</a><a href="../real2sim/">Real2Sim</a><a href="./" style="color:#1a1a18">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<p class="kick">02 · PHYSICS</p>
+<h1 class="h1">CueDynamic</h1>
+<span class="soon"><i aria-hidden="true"></i>Coming soon</span>
+<p class="lede">The physics engine of SnookerAI, fitted to real strokes. For any layout it returns every route the table allows: what a planner may choose from, and what a reconstruction has to agree with.</p>
+
+<div class="facts">
+<div><b>Start from physics</b><p>Ball–cloth friction, spin decay, cushion and ball–ball contact, from first principles.</p></div>
+<div><b>Fit to real strokes</b><p>Strokes from Real2Sim narrow each parameter range without breaking the physics.</p></div>
+<div><b>Every route, not one</b><p>As many feasible solutions as the real table allows, not a single best fit.</p></div>
+</div>
+
+<div class="back">
+<a class="btn p" href="../">Back to SnookerAI</a>
+<a class="btn" href="../real2sim/">See Real2Sim</a>
+<a class="btn" href="https://github.com/snookerai">Watch on GitHub</a>
+</div>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap" style="padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+<span>SnookerAI · zongzedu@zju.edu.cn</span>
+<span><a href="../">Home</a> · <a href="../cuemind/">CueMind</a> · <a href="../snookerbench/">SnookerBench</a></span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real2Sim: a whole break, rebuilt</title>
+<meta name="claude:search" content="Real2Sim demo page from SnookerAI: an interactive viewer that replays all 32 scoring shots of one 110 snooker break, with the broadcast frame and reconstructed ball paths on the left and a metric top-down table on the right. Step through shots with arrows or the break ribbon, scrub each shot, and see which parts of every path were detected and which were filled in by a physics fit. Also explains the video-to-geometry pipeline.">
+<meta name="description" content="Real2Sim turns snooker broadcasts into metric table geometry. Step through every shot of a 110 break: detected paths, filled-in gaps and physics fits.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1511;--bg2:#0e1d17;--panel:#11241c;--line:#22382d;--ink:#f2efe6;--soft:#d2d9d3;--mute:#93a69b;--acc:#8fdaa3;--hit:#ffd166;--cush:#7bdcff;--pot:#ff8a7a;--phys:#b8acff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.serif{font-family:Newsreader,Georgia,serif}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* nav: cream strip, same as the homepage */
+.top{background:#f7f5ef;border-bottom:1px solid #dedad0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.top img{height:32px;display:block}
+.top nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+.top nav a{color:#55534c;text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:#1a1a18}
+
+/* hero */
+.hero{padding:52px 0 34px}
+.kick{font-size:14px;color:var(--acc);font-weight:500;margin:0 0 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kick .tag{font-size:12px;color:var(--mute);border:1px dashed #3d5a4b;padding:2px 8px;border-radius:3px;font-weight:400}
+h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0;max-width:980px}
+.lede{font-size:18px;line-height:1.65;color:var(--soft);max-width:760px;margin:26px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.figs b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.figs b em{font-style:normal;color:var(--acc)}
+.figs span{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--mute)}
+
+/* viewer band */
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0 40px}
+.rib{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 12px;scrollbar-width:thin}
+.chip{flex:1 0 33px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px 0 4px;border-radius:8px;font:inherit}
+.chip i{width:20px;height:20px;border-radius:50%;display:block;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.25);transition:transform .2s}
+.chip small{font-size:11px;line-height:1}
+.chip:hover i{transform:scale(1.15)}
+.chip.on{background:#1b3226;color:var(--ink)}
+.chip.on i{transform:scale(1.25);outline:2px solid var(--acc);outline-offset:3px}
+.chip:focus-visible{outline:2px solid var(--acc)}
+.ribhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.ribhead h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:28px;margin:0;letter-spacing:-.01em}
+.ribhead p{margin:0;color:var(--mute);font-size:14px}
+.score{font-size:15px;color:var(--soft)}
+.score b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;color:var(--ink);margin-left:6px}
+
+.stagewrap{position:relative;margin-top:12px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pane{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050a08;border:1px solid var(--line)}
+.pane video,.pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pane .lab{position:absolute;left:12px;top:10px;font-size:12px;color:#dfe6e0;background:rgba(5,12,9,.62);padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.off{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;color:#ffe2b8;opacity:0;transition:opacity .25s;pointer-events:none}
+.off.show{opacity:1}
+.stage.swap-n .pane{animation:inR .45s cubic-bezier(.2,.7,.2,1)}
+.stage.swap-p .pane{animation:inL .45s cubic-bezier(.2,.7,.2,1)}
+.stage.swap-n .pane+.pane,.stage.swap-p .pane+.pane{animation-delay:.05s;animation-fill-mode:backwards}
+@keyframes inR{from{opacity:0;transform:translateX(40px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px) scale(.985)}to{opacity:1;transform:none}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid #3a5547;background:rgba(10,21,17,.85);color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:2;transition:background .2s,border-color .2s}
+.arrow:hover{background:#1b3226;border-color:var(--acc)}
+.arrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.arrow.prev{left:-70px}.arrow.next{right:-70px}
+.arrow svg{width:22px;height:22px}
+
+.ctl{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #33503f;background:#132a20;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.btn.on{background:#1f4230;border-color:var(--acc)}
+.seg{display:inline-flex;border:1px solid #33503f;border-radius:8px;overflow:hidden}
+.seg button{height:44px;min-width:46px;border:0;background:#132a20;color:var(--soft);font:inherit;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid #33503f}
+.seg button.on{background:#1f4230;color:var(--ink)}
+.scrub{flex:1 1 320px;position:relative;height:44px;display:flex;align-items:center}
+.track{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#22382d}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc)}
+.mk{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;transform:rotate(45deg);border:1px solid rgba(0,0,0,.5);pointer-events:none}
+.scrub input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}
+.scrub input:focus-visible+.track{outline:2px solid var(--acc);outline-offset:6px}
+.knob{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(143,218,163,.25);pointer-events:none}
+.tm{font-size:13px;color:var(--soft);white-space:nowrap;width:112px;text-align:right}
+.layers{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-left:auto}
+.layers label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px}
+.layers input{width:18px;height:18px;accent-color:#8fdaa3}
+.keys{font-size:13px;color:var(--mute);margin-top:6px}
+
+.info{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1.4fr;gap:28px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.info h3{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.info .big{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.info p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
+.bar{height:10px;border-radius:5px;background:#263d31;overflow:hidden;margin:8px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.two{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.ok{color:var(--acc)}.bad{color:var(--pot)}
+.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:184px;overflow:auto}
+.ev button{width:100%;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:6px 6px;border-radius:6px;cursor:pointer;min-height:36px}
+.ev button:hover{background:#163126}
+.ev button.past{color:var(--ink)}
+.ev .d{width:10px;height:10px;transform:rotate(45deg);display:block;margin-left:2px}
+.ev .num{font-size:12px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13.5px;color:var(--soft);margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .ln{width:26px;height:0;border-top:3px solid var(--ink)}
+.legend .ln.d{border-top-style:dashed}
+.legend .dm{width:10px;height:10px;transform:rotate(45deg)}
+
+/* sections */
+.sec{padding:96px 0 0}
+.sec h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0;max-width:820px}
+.sec .sub{font-size:17px;line-height:1.65;color:var(--soft);max-width:720px;margin:18px 0 0}
+.flow{margin-top:56px}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rail::before{content:'';position:absolute;left:10%;right:10%;top:27px;height:2px;background:linear-gradient(90deg,#2c5a41,#8fdaa3 62%,#a596ff)}
+.rail::after{content:'';position:absolute;top:24px;left:10%;width:8px;height:8px;border-radius:50%;background:#effff3;box-shadow:0 0 14px 3px rgba(143,218,163,.7);animation:travel 6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes travel{0%{left:10%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(90% - 8px);opacity:0}}
+.stp{position:relative;padding:0 12px;text-align:center}
+.node{position:relative;z-index:1;width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#0f2219;border:1.5px solid #3d6b52;color:#8fdaa3;box-shadow:0 0 0 7px var(--bg);transition:transform .25s,border-color .25s}
+.node svg{width:26px;height:26px}
+.stp:hover .node{transform:translateY(-3px);border-color:#8fdaa3}
+.stp.ph .node{border-color:#a596ff;color:#d6cfff;background:#191a36;box-shadow:0 0 0 7px var(--bg),0 0 28px rgba(165,150,255,.5)}
+.stp .n{display:block;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute)}
+.stp b{display:block;margin-top:2px;font-size:16.5px;font-weight:500;color:var(--ink)}
+.stp p{margin:8px auto 0;max-width:210px;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.branch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.read{grid-column:1/4;align-self:end;padding:0 40px 34px 12px}
+.read h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
+.read p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:520px}
+.read svg{display:block;width:100%;height:auto;margin-top:14px}
+.rhs{grid-column:4/6;position:relative}
+.wire{display:block;width:100%;height:64px}
+.q{position:absolute;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--ink);background:#13261d;border:1px solid #3d6b52;border-radius:20px;padding:4px 13px}
+.oc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.o{border-radius:12px;padding:16px 18px 18px;background:linear-gradient(180deg,#171a33,#10142a);border:1px solid #3c3770}
+.o.no{background:linear-gradient(180deg,#2a1d12,#1a140d);border-color:#6b4a26}
+.o .k{font-size:12.5px;color:#c9c1ff}.o.no .k{color:#ffcf99}
+.o strong{display:block;margin-top:4px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:34px;line-height:1.05}
+.o strong small{font-size:15px;color:var(--mute);font-family:'IBM Plex Sans',sans-serif;margin-left:6px}
+.o b{display:block;margin-top:8px;font-size:15px;font-weight:500}
+.o p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--soft)}
+.wire2{display:block;width:100%;height:34px}
+.out{position:relative;border-radius:14px;padding:22px 24px;background:#10251b;border:1px solid #3d6b52;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.out::before{content:'';position:absolute;inset:-1px;border-radius:14px;padding:1px;background:linear-gradient(90deg,#2c5a41,#8fdaa3,#a596ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.out > b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
+.out > span{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.chips i{font-style:normal;font-size:13.5px;color:var(--soft);background:#0c1c15;border:1px solid #2c4a3a;border-radius:20px;padding:5px 12px;display:inline-flex;align-items:center;gap:8px}
+.chips i::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+.cols h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;margin:0}
+.cols p{margin:10px 0 0;color:var(--soft);font-size:15.5px;line-height:1.6}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.src > div{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg2)}
+.src h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:8px 0 0}
+.src p{margin:10px 0 0;color:var(--soft);font-size:15px}
+.st-now{font-size:12.5px;color:var(--acc)}.st-next{font-size:12.5px;color:var(--mute)}
+
+footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 46px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
+
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;background:#050a08}
+
+@media (max-width:1400px){.arrow.prev{left:-12px}.arrow.next{right:-12px}.arrow{width:46px;height:46px}}
+@media (max-width:980px){
+  .wrap{padding:0 18px}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .arrow{top:auto;bottom:-62px;transform:none}
+  .arrow.prev{left:0}.arrow.next{left:56px;right:auto}
+  .stagewrap{padding-bottom:62px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rail{grid-template-columns:minmax(0,1fr);gap:26px}
+  .rail::before{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,#2c5a41,#8fdaa3 62%,#a596ff)}
+  .rail::after{display:none}
+  .stp{text-align:left;padding:0 0 0 80px;min-height:56px}
+  .node{position:absolute;left:0;top:0;margin:0}
+  .stp .n{margin-top:0}
+  .stp p{margin-left:0}
+  .branch{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}
+  .read,.rhs{grid-column:auto;padding:0}
+  .read{order:2}
+  .wire,.wire2{display:none}
+  .q{position:static;transform:none;display:inline-block;margin-bottom:12px;white-space:normal}
+  .oc{grid-template-columns:minmax(0,1fr)}
+  .out{margin-top:28px}
+  .chips{margin-left:0}
+  .cols,.src{grid-template-columns:minmax(0,1fr)}
+  .layers{margin-left:0}
+}
+@media (max-width:560px){.info{grid-template-columns:minmax(0,1fr)}.figs b{font-size:38px}.tm{width:auto}}
+@media (prefers-reduced-motion:reduce){.rail::after{animation:none;display:none}.node{transition:none}.stage.swap-n .pane,.stage.swap-p .pane{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="../" aria-label="SnookerAI home"><img src="assets/snookerai-logo.png" alt="SnookerAI"></a>
+<nav aria-label="Main"><a href="../">Home</a><a href="./" aria-current="page">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<p class="kick">Real2Sim · the data pipeline <span class="tag">Open source · coming</span></p>
+<h1>Every shot of a 110 break, rebuilt from the broadcast.</h1>
+<p class="lede">Real2Sim turns match video into geometry on a metric table: where every ball went, what it touched and when, and which pocket it found. What the camera saw is kept as the truth. When the director cuts away, a physics fit draws the missing stretch and joins it to the detections on both sides. Step through the whole break below, or let it play.</p>
+</div></section>
+
+<section class="band" id="viewer" aria-label="Break viewer"><div class="wrap">
+<div class="ribhead">
+<h2>The break, shot by shot</h2>
+<div class="score">Break <b class="num" id="score">0</b></div>
+</div>
+<div class="rib" id="rib" role="tablist" aria-label="Scoring shots"></div>
+
+<div class="stagewrap">
+<button class="arrow prev" id="prev" aria-label="Previous shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="stage" id="stage">
+<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">Broadcast + reconstruction</span><div class="off" id="off">Main camera is off the table here: this stretch is filled in.</div><div class="load" id="load">Loading the break…</div></div>
+<div class="pane" id="pt"><canvas id="ct"></canvas><span class="lab">Metric table, top down</span></div>
+</div>
+<button class="arrow next" id="next" aria-label="Next shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="ctl">
+<button class="btn" id="play" aria-label="Play"><svg id="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+<div class="scrub" id="scrub"><input type="range" id="tl" min="0" max="1000" value="0" aria-label="Time in shot"><div class="track" id="track"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div></div>
+<span class="tm num" id="tm">0.00 s</span>
+<div class="seg" role="group" aria-label="Speed"><button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button></div>
+<button class="btn" id="auto" aria-pressed="false">Play the whole break</button>
+</div>
+<div class="ctl" style="margin-top:4px">
+<div class="layers" style="margin-left:0">
+<label><input type="checkbox" id="o-path" checked>Paths</label>
+<label><input type="checkbox" id="o-det" checked>Detections</label>
+<label><input type="checkbox" id="o-ev" checked>Events</label>
+</div>
+<span class="keys">Keys: ← → shot · space play · , . step</span>
+</div>
+
+<div class="info">
+<div><h3>Shot</h3><div class="big" id="i-title">Shot 1</div><p id="i-sub"></p></div>
+<div><h3>On camera</h3><div class="bar"><i id="i-bar" style="width:0"></i></div><div class="two"><span id="i-seen"></span><span id="i-fill"></span></div><p id="i-seennote"></p></div>
+<div><h3>Physics fit</h3><div id="i-phys" style="font-size:15px;font-weight:500"></div><p id="i-physx"></p></div>
+<div><h3>Events</h3><ul class="ev" id="i-ev"></ul></div>
+</div>
+<div class="legend">
+<span><i class="ln"></i>detected path</span>
+<span><i class="ln d"></i>filled in (physics, or geometry when physics fails)</span>
+<span><i class="dm" style="background:var(--hit)"></i>ball contact</span>
+<span><i class="dm" style="background:var(--cush)"></i>cushion</span>
+<span><i class="dm" style="background:var(--pot)"></i>pot</span>
+<span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="#f2efe6" stroke-width="1.5"/></svg>detection in this frame</span>
+</div>
+</div></section>
+
+<section class="sec" style="padding-top:64px"><div class="wrap">
+<h2>The break in numbers</h2>
+<div class="figs" id="figs">
+<div><b class="num" id="f-shots">32</b><span>scoring shots, Kyren Wilson v Stan Moody, Moody's 110 break</span></div>
+<div><b id="f-seen">59<em>%</em></b><span>of all ball motion was on the main camera; the rest is filled in</span></div>
+<div><b id="f-phys">31</b><span>shots the physics fit can explain, with the strike it found</span></div>
+<div><b id="f-flag">1</b><span>shot flagged: physics could not explain it, so the detected geometry is kept</span></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>From video to table, in five steps</h2>
+<p class="sub">Each step hands the next one something checkable. Detection and calibration put the balls on a table measured in metres; tracking and shot splitting give each ball a path; the physics fit is the last word only where nothing was seen.</p>
+<div class="flow">
+<div class="rail">
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" stroke-dasharray="2 1.6"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="n">01</span><b>Detect</b><p>Balls, table keypoints and the scoreboard, in every broadcast frame.</p></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l4 14H3z"/><path d="M12 5v14M5 12h14"/></svg></span><span class="n">02</span><b>Calibrate</b><p>Pixels become metres on the cloth, for every camera angle.</p></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r=".6"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="9.5" r=".6"/><circle cx="19" cy="7" r="2.4"/></svg></span><span class="n">03</span><b>Track</b><p>Frame-by-frame detections are joined into one path per ball.</p></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 6l7 14 7-14"/><path d="M12 17.5l1.2 1.2-1.2 1.2-1.2-1.2z" fill="currentColor"/></svg></span><span class="n">04</span><b>Segment</b><p>The strike, each contact and cushion, the pots, and where everything stops.</p></div>
+<div class="stp ph"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M19.5 8.5A8.5 8.5 0 0 0 5 6.4"/><path d="M5 3.5v3h3"/><path d="M4.5 15.5A8.5 8.5 0 0 0 19 17.6"/><path d="M19 20.5v-3h-3"/></svg></span><span class="n">05</span><b>Fit physics</b><p>A GPU search over angle, speed, side and top or draw until the simulation matches.</p></div>
+</div>
+<div class="branch">
+<div class="read">
+<h3>Seen is solid, filled is dashed</h3>
+<p>When the director cuts away, the path keeps going in the data: the gap is filled and joined to the detections on both sides, with no jump in position or speed.</p>
+<svg viewBox="0 0 560 120" role="img" aria-label="A cue-ball path: solid while on camera, dashed during a camera cut, solid again after it, bouncing once off a cushion">
+<rect x="1" y="1" width="558" height="118" rx="10" fill="#123a26" stroke="#2c4a3a"/>
+<line x1="1" y1="112" x2="559" y2="112" stroke="#3d2817" stroke-width="10"/>
+<rect x="210" y="8" width="150" height="98" rx="6" fill="rgba(0,0,0,.28)"/>
+<text x="285" y="26" fill="#ffcf99" font-size="12" text-anchor="middle" font-family="IBM Plex Sans,sans-serif">camera cut away</text>
+<path d="M40 30 L210 72" stroke="#f2efe6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M210 72 L290 104 L360 82" stroke="#f2efe6" stroke-width="3" fill="none" stroke-dasharray="8 7" stroke-linecap="round"/>
+<path d="M360 82 L510 40" stroke="#f2efe6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M290 98 l6 6 -6 6 -6 -6z" fill="#7bdcff"/>
+<circle cx="40" cy="30" r="8" fill="#fff"/><circle cx="510" cy="40" r="8" fill="#fff" opacity=".85"/>
+<circle cx="210" cy="72" r="4" fill="#8fdaa3"/><circle cx="360" cy="82" r="4" fill="#8fdaa3"/>
+</svg>
+</div>
+<div class="rhs">
+<svg class="wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M75 0V30M25 30H75M25 30V64M75 30V64" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<span class="q">Does one strike explain what the camera saw?</span>
+<div class="oc">
+<div class="o"><span class="k">Yes · accepted</span><strong>31<small>of 32 shots</small></strong><b>Physics fills the gaps</b><p>Detections lead. The fitted strike draws only the stretches nobody saw.</p></div>
+<div class="o no"><span class="k">No · flagged</span><strong>1<small>of 32 shots</small></strong><b>Geometry fills the gaps</b><p>Contact points, cushion reflections and steady slowing. The shot is marked.</p></div>
+</div>
+<svg class="wire2" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V34M75 0V34" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+</div>
+</div>
+<div class="out"><b>Stroke record</b><span>one per shot</span><div class="chips"><i>a full path for every ball that moved</i><i>typed events: contact, cushion, pot</i><i>a flag on every unseen stretch</i></div></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>What we promise about the data</h2>
+<div class="cols">
+<div><h3>What was seen is the truth</h3><p>A detected position is never moved to make the physics look better. The engine works around the detections, not the other way round.</p></div>
+<div><h3>Physics only fills gaps</h3><p>Cuts to a close-up, a replay or a player walking in front of the camera leave holes. The fitted strike fills them and joins both ends to what was seen.</p></div>
+<div><h3>Misfits are flagged</h3><p>If no strike explains the detections, Real2Sim says so: it keeps the geometry, marks the shot, and does not invent a smoother story.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Two kinds of real play</h2>
+<div class="src">
+<div><span class="st-now">Running now</span><h3>Match broadcasts</h3><p>Professional matches from many tournaments, with every camera angle, cut and replay that comes with television. This page is one break from that stream.</p></div>
+<div><span class="st-next">Next</span><h3>Trick shots and exhibitions</h3><p>Offline video of unusual, high-skill strokes that a match rarely shows: massé, swerve, long-range spin. They stretch the physics where broadcasts do not.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div>SnookerAI · Real2Sim · zongzedu@zju.edu.cn<br>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</div>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../cuedynamic/">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const COL = {cue:'#ffffff',red:'#e0283c',yellow:'#f4c21b',green:'#22b04f',brown:'#9a6030',blue:'#2f74e0',pink:'#f7a1c4',black:'#141414'};
+const EVC = {ball_ball:'#ffd166',cushion:'#7bdcff',pot:'#ff8a7a'};
+const EVN = {ball_ball:'contact',cushion:'cushion',pot:'pot'};
+const col = c => COL[c] || COL[String(c).split('_')[0]] || '#e0283c';
+const trail = c => String(c).startsWith('black') ? '#d8d8d8' : col(c);
+const nice = b => b === 'cue' ? 'cue ball' : String(b).split('_')[0];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let D = null, cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
+const vid = $('vid'), cb = $('cb'), ct = $('ct'), bx = cb.getContext('2d'), tx = ct.getContext('2d');
+const S = () => D.shots[cur];
+const tEnd = s => s.t0 + (s.n - 1) * s.dt;
+const opt = id => $(id).checked;
+
+function startT(s) {
+  const first = s.strike != null ? s.strike : (s.events.length ? s.events[0].t : s.t0);
+  return Math.max(s.t0, first - 0.8);
+}
+function stopT(s) {
+  let e = s.t0;
+  for (const tr of s.tracks) e = Math.max(e, tr.t[tr.t.length - 1]);
+  return Math.min(tEnd(s), e + 1.0);
+}
+
+function size(cv) {
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  const w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  return [w, h, d];
+}
+function interp(tr, key, tt) {
+  const ts = tr.t; if (tt <= ts[0]) return tr[key][0];
+  if (tt >= ts[ts.length - 1]) return tr[key][ts.length - 1];
+  let lo = 0, hi = ts.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tt) lo = m; else hi = m; }
+  const a = tr[key][lo], b = tr[key][hi]; if (!a || !b) return a || b;
+  const f = (tt - ts[lo]) / (ts[hi] - ts[lo]);
+  return a.map((v, i) => v + (b[i] - v) * f);
+}
+function diamond(c, x, y, r, fill) {
+  c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath();
+  c.fillStyle = fill; c.fill(); c.lineWidth = Math.max(1, r / 5); c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+}
+function paths(c, s, tt, P, lw, dash) {
+  for (const tr of s.tracks) {
+    c.strokeStyle = trail(tr.id); c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round';
+    let run = null;
+    const flush = () => { if (run && run.pts.length > 1) { c.setLineDash(run.ob ? [] : dash); c.globalAlpha = run.ob ? 1 : .9; c.beginPath(); run.pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); } };
+    for (let i = 1; i < tr.t.length && tr.t[i] <= tt + 1e-6; i++) {
+      const a = P(tr, i - 1), b = P(tr, i);
+      if (!a || !b) { flush(); run = null; continue; }
+      const ob = !!(tr.obs[i] && tr.obs[i - 1]);
+      if (!run || run.ob !== ob) { flush(); run = {ob, pts: [a]}; }
+      run.pts.push(b);
+    }
+    flush(); c.setLineDash([]); c.globalAlpha = 1;
+  }
+}
+
+function drawBroadcast() {
+  const s = S(), [w, h, d] = size(cb); bx.clearRect(0, 0, w, h);
+  const k = Math.max(0, Math.min(s.n - 1, Math.round((t - s.t0) / s.dt)));
+  const main = s.main[k];
+  $('off').classList.toggle('show', !main);
+  if (!main) return;
+  const q = w / D.img[0];
+  const P = (tr, i) => { const uv = tr.uv[i]; return uv ? [uv[0] * q, uv[1] * q] : null; };
+  if (opt('o-path')) paths(bx, s, t, P, 2.6 * d, [7 * d, 6 * d]);
+  if (opt('o-det') && Math.abs(t - (s.t0 + k * s.dt)) < s.dt * 0.6) {
+    for (const b of s.det[k]) { bx.beginPath(); bx.arc(b[1] * q, b[2] * q, Math.max(b[3] * q, 4 * d), 0, 7); bx.strokeStyle = b[0] === 'black' ? '#cfcfcf' : col(b[0]); bx.lineWidth = 1.4 * d; bx.globalAlpha = .85; bx.stroke(); bx.globalAlpha = 1; }
+  }
+  for (const tr of s.tracks) {
+    if (t < tr.t[0] || t > tr.t[tr.t.length - 1] + 0.05) continue;
+    const uv = interp(tr, 'uv', t); if (!uv) continue;
+    bx.beginPath(); bx.arc(uv[0] * q, uv[1] * q, Math.max(uv[2] * q, 5 * d) + 2.5 * d, 0, 7);
+    bx.strokeStyle = trail(tr.id); bx.lineWidth = 2.2 * d; bx.stroke();
+  }
+  if (opt('o-ev')) for (const e of s.events) if (e.t <= t && e.uv && EVC[e.k]) diamond(bx, e.uv[0] * q, e.uv[1] * q, 5.5 * d, EVC[e.k]);
+}
+
+function drawTable() {
+  const s = S(), [w, h, d] = size(ct), c = tx;
+  const pad = 0.16, sc = Math.min(w / (D.L + 2 * pad), h / (D.W + 2 * pad));
+  const ox = w / 2, oy = h / 2, X = x => ox + x * sc, Y = y => oy - y * sc;
+  c.clearRect(0, 0, w, h);
+  const g = c.createRadialGradient(ox, oy, 0, ox, oy, w * .6); g.addColorStop(0, '#0f2219'); g.addColorStop(1, '#060d0a');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const rim = 0.075 * sc, x0 = X(-D.L / 2), y0 = Y(D.W / 2), tw = D.L * sc, th = D.W * sc;
+  c.fillStyle = '#3d2817'; c.beginPath(); c.roundRect(x0 - rim, y0 - rim, tw + 2 * rim, th + 2 * rim, 10 * d); c.fill();
+  const cg = c.createRadialGradient(ox, oy, 0, ox, oy, tw * .62); cg.addColorStop(0, '#1d7a45'); cg.addColorStop(1, '#125a32');
+  c.fillStyle = cg; c.fillRect(x0, y0, tw, th);
+  c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 1 * d;
+  const bxl = -D.L / 2 + 0.737; c.beginPath(); c.moveTo(X(bxl), y0); c.lineTo(X(bxl), y0 + th); c.stroke();
+  c.beginPath(); c.arc(X(bxl), Y(0), 0.292 * sc, Math.PI / 2, 1.5 * Math.PI); c.stroke();
+  c.fillStyle = '#020403'; for (const p of D.pockets) { c.beginPath(); c.arc(X(p[0]), Y(p[1]), 0.047 * sc, 0, 7); c.fill(); }
+  const R = D.R * sc;
+  const firsts = s.tracks.map(tr => tr.xy.find(Boolean)).filter(Boolean);
+  const ball = (x, y, cc, a = 1) => {
+    c.globalAlpha = a; c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = cc; c.fill();
+    c.lineWidth = Math.max(1, .7 * d); c.strokeStyle = cc === COL.black ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.6)'; c.stroke();
+    c.beginPath(); c.arc(x - R * .35, y - R * .35, R * .32, 0, 7); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(); c.globalAlpha = 1;
+  };
+  for (const b of s.pre) { if (firsts.some(m => Math.hypot(b[1] - m[0], b[2] - m[1]) < 0.06)) continue; ball(X(b[1]), Y(b[2]), col(b[0])); }
+  if (opt('o-path')) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 4 * d; paths(c, s, t, (tr, i) => tr.xy[i] ? [X(tr.xy[i][0]), Y(tr.xy[i][1])] : null, 2.2 * d, [6 * d, 5 * d]); c.shadowBlur = 0; }
+  if (opt('o-ev')) for (const e of s.events) if (e.t <= t && EVC[e.k]) diamond(c, X(e.pos[0]), Y(e.pos[1]), 4.5 * d, EVC[e.k]);
+  for (const tr of s.tracks) {
+    const end = tr.t[tr.t.length - 1]; let a = 1;
+    if (tr.potted && t > end) { a = Math.max(0, 1 - (t - end) / 0.35); if (!a) continue; }
+    const p = interp(tr, 'xy', t); if (!p) continue;
+    ball(X(p[0]), Y(p[1]), col(tr.id), a);
+  }
+}
+
+function draw() {
+  if (!D) return;
+  const s = S(), a = startT(s) - 0.4, b = tEnd(s);
+  const f = Math.max(0, Math.min(1, (t - s.t0) / (b - s.t0)));
+  $('fill').style.width = (f * 100) + '%'; $('knob').style.left = (f * 100) + '%';
+  $('tl').value = Math.round(f * 1000);
+  $('tm').textContent = (t - startT(s) >= 0 ? '+' : '−') + Math.abs(t - startT(s)).toFixed(2) + ' s';
+  drawBroadcast(); drawTable();
+  for (const [i, li] of [...$('i-ev').children].entries()) li.firstChild.classList.toggle('past', s.events[i].t <= t);
+}
+
+function seekVideo(tt) {
+  const s = S(), vt = Math.max(0, Math.min(tt - s.t0, vid.duration || 1e9));
+  if (Math.abs(vid.currentTime - vt) > 0.02) vid.currentTime = vt;
+}
+function setT(tt, seek = true) { const s = S(); t = Math.max(s.t0, Math.min(tEnd(s), tt)); if (seek) seekVideo(t); draw(); }
+
+function info() {
+  const s = S(), n = D.shots.length, i = cur;
+  $('i-title').textContent = `Shot ${i + 1} of ${n}`;
+  $('i-sub').textContent = `${s.ball[0].toUpperCase() + s.ball.slice(1)} potted, ${s.pts} point${s.pts > 1 ? 's' : ''}. Break ${s.score - s.pts} → ${s.score}.`;
+  const sf = s.seen == null ? 1 : s.seen;
+  $('i-bar').style.width = (sf * 100).toFixed(0) + '%';
+  $('i-seen').textContent = `${(sf * 100).toFixed(0)}% detected`;
+  $('i-fill').textContent = `${(100 - sf * 100).toFixed(0)}% filled in`;
+  $('i-seennote').textContent = sf < 0.35 ? 'The director was elsewhere for most of this shot.' : sf < 0.8 ? 'Part of the motion happened off the main camera.' : 'Almost everything was seen.';
+  const F = s.phys;
+  if (F && F.ok && F.x) {
+    const [th, V, aa, bb] = F.x;
+    $('i-phys').innerHTML = '<span class="ok">Accepted</span>';
+    $('i-physx').textContent = `Ball speed ${V.toFixed(2)} m/s, ${aa >= 0 ? 'right' : 'left'} side ${Math.abs(aa).toFixed(2)} R, ${bb >= 0 ? 'top' : 'draw'} ${Math.abs(bb).toFixed(2)} R. It fills only the unseen stretches.`;
+  } else if (F) {
+    $('i-phys').innerHTML = '<span class="bad">Rejected, shot flagged</span>';
+    $('i-physx').textContent = 'No strike explains these detections well enough, so the detected geometry is kept and gaps are filled by geometry.';
+  } else { $('i-phys').textContent = 'Not run'; $('i-physx').textContent = ''; }
+  const ul = $('i-ev'); ul.replaceChildren();
+  s.events.forEach(e => {
+    const li = document.createElement('li'), bt = document.createElement('button');
+    const dm = document.createElement('i'); dm.className = 'd'; dm.style.background = EVC[e.k] || '#bbb';
+    const tx2 = document.createElement('span');
+    tx2.textContent = (EVN[e.k] || e.k) + ': ' + e.b.map(nice).join(' and ') + (e.k === 'pot' && e.pocket ? ` (${e.pocket.replace('_', ' ')})` : '');
+    const tm = document.createElement('span'); tm.className = 'num'; tm.textContent = (e.t - startT(s)).toFixed(2) + ' s';
+    bt.append(dm, tx2, tm); bt.onclick = () => { pause(); setT(e.t - 0.3); };
+    li.append(bt); ul.append(li);
+  });
+  const tr = $('track'); tr.querySelectorAll('.mk').forEach(m => m.remove());
+  const b = tEnd(s);
+  for (const e of s.events) { if (!EVC[e.k]) continue; const m = document.createElement('i'); m.className = 'mk'; m.style.left = ((e.t - s.t0) / (b - s.t0) * 100) + '%'; m.style.background = EVC[e.k]; tr.append(m); }
+  [...$('rib').children].forEach((c, j) => { c.classList.toggle('on', j === i); c.setAttribute('aria-selected', j === i); });
+  const on = $('rib').children[i]; on && on.scrollIntoView({block: 'nearest', inline: 'center', behavior: reduce.matches ? 'auto' : 'smooth'});
+  countTo(s.score);
+}
+let shown = 0, raf2 = 0;
+function countTo(v) {
+  cancelAnimationFrame(raf2);
+  if (reduce.matches) { shown = v; $('score').textContent = v; return; }
+  const from = shown, t0 = performance.now();
+  const step = now => { const f = Math.min(1, (now - t0) / 500); shown = Math.round(from + (v - from) * (1 - (1 - f) ** 3)); $('score').textContent = shown; if (f < 1) raf2 = requestAnimationFrame(step); };
+  raf2 = requestAnimationFrame(step);
+}
+
+function select(i, dir = 0, keepPlaying = false) {
+  if (!D) return;
+  i = (i + D.shots.length) % D.shots.length; cur = i;
+  const st = $('stage'); st.classList.remove('swap-n', 'swap-p'); void st.offsetWidth;
+  if (dir) st.classList.add(dir > 0 ? 'swap-n' : 'swap-p');
+  const s = S();
+  vid.src = `shots/${s.id}.mp4`; vid.playbackRate = speed;
+  t = startT(s);
+  vid.onloadedmetadata = () => { vid.currentTime = Math.max(0, t - s.t0); if (keepPlaying || playing) play(); draw(); };
+  info(); draw();
+  if (location.hash !== '#shot-' + (i + 1)) history.replaceState(null, '', '#shot-' + (i + 1));
+  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `shots/${nx.id}.mp4`; document.head.append(pre);
+}
+
+function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? 'Pause' : 'Play'); }
+function play() {
+  const s = S(); if (t >= stopT(s) - 0.05) setT(startT(s));
+  playing = true; setIcon(true); vid.playbackRate = speed; if (vid.readyState >= 1) seekVideo(t); const p = vid.play(); if (p) p.catch(() => {});
+  lastNow = performance.now(); requestAnimationFrame(loop);
+}
+function pause() { playing = false; setIcon(false); vid.pause(); }
+function loop(now) {
+  if (!playing) return;
+  const s = S();
+  if (!vid.paused && vid.readyState >= 2) t = s.t0 + vid.currentTime;
+  else t += (now - lastNow) / 1000 * speed;
+  lastNow = now;
+  if (t >= stopT(s)) {
+    t = stopT(s); vid.pause(); draw();
+    if (auto) { if (!holdUntil) holdUntil = now + 900; if (now >= holdUntil) { holdUntil = 0; select(cur + 1, 1, true); return; } }
+    else { pause(); return; }
+  }
+  draw(); requestAnimationFrame(loop);
+}
+
+$('play').onclick = () => playing ? pause() : play();
+$('prev').onclick = () => select(cur - 1, -1, playing);
+$('next').onclick = () => select(cur + 1, 1, playing);
+$('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); $('auto').setAttribute('aria-pressed', auto); if (auto && !playing) play(); };
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { speed = +b.dataset.s; vid.playbackRate = speed; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); });
+$('tl').oninput = e => { const s = S(); pause(); setT(s.t0 + (+e.target.value / 1000) * (tEnd(s) - s.t0)); };
+['o-path', 'o-det', 'o-ev'].forEach(id => $(id).onchange = draw);
+document.addEventListener('keydown', e => {
+  if (!D || e.target.closest('input[type=text],textarea')) return;
+  const inView = $('viewer').getBoundingClientRect(); if (inView.bottom < 0 || inView.top > innerHeight) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); $('next').click(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); $('prev').click(); }
+  else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('play').click(); }
+  else if (e.key === '.') { pause(); setT(t + 0.04); }
+  else if (e.key === ',') { pause(); setT(t - 0.04); }
+});
+vid.onseeked = () => draw();
+const ro = new ResizeObserver(() => draw()); ro.observe($('stage'));
+window.addEventListener('hashchange', () => { const m = /^#shot-(\d+)$/.exec(location.hash); if (m && D && +m[1] - 1 !== cur) select(+m[1] - 1); });
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d; $('load').remove();
+  const rib = $('rib');
+  D.shots.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Shot ${i + 1}: ${s.ball}, break ${s.score}`);
+    const dot = document.createElement('i'); dot.style.background = col(s.ball);
+    const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
+    b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
+  });
+  const seen = D.shots.filter(s => s.seen != null).map(s => s.seen);
+  $('f-shots').textContent = D.shots.length;
+  $('f-seen').innerHTML = Math.round(seen.reduce((a, b) => a + b, 0) / seen.length * 100) + '<em>%</em>';
+  const ok = D.shots.filter(s => s.phys && s.phys.ok).length;
+  $('f-phys').textContent = ok; $('f-flag').textContent = D.shots.length - ok;
+  const m = /^#shot-(\d+)$/.exec(location.hash);
+  select(m ? Math.min(D.shots.length, +m[1]) - 1 : 14);
+}).catch(() => { $('load').textContent = 'Could not load the break data.'; });
+}
+</script>
+</body>
+</html>

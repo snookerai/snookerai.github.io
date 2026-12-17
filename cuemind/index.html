@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CueMind: which shot, how to play it, and why</title>
+<meta name="description" content="CueMind reads a snooker position, asks the physics engine every way the cue ball can go, and picks the plans a professional would choose, each with its cue action.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CueMind: which shot, how to play it, and why">
+<meta property="og:description" content="CueMind reads a snooker position, asks the physics engine every way the cue ball can go, and picks the plans a professional would choose, each with its cue action.">
+<meta property="og:url" content="https://snookerai.github.io/cuemind/">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-demo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f5ef}
+.pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.pg a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.nav .links{display:flex;flex-wrap:wrap;gap:26px;font-size:14px}
+.nav .links a{color:#55534c;text-decoration:none}.nav .links a:hover{color:#1a1a18}
+.serif{font-family:Newsreader,Georgia,serif}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:1.03;letter-spacing:-.022em;margin:0}
+.h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-.016em;margin:0}
+.h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.25;margin:0}
+.lede{font-size:19px;line-height:1.6;margin:0;max-width:700px}
+.body{font-size:16.5px;line-height:1.65;color:#3b3a35;margin:0}
+.kick{font-size:14px;font-weight:500;color:#1b5e2c;margin:0}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border:1px solid currentColor;border-radius:3px;line-height:1.3;white-space:nowrap}
+
+.hero{background:#091510;color:#f2efe6;padding:64px 0 72px}
+.hero .lede{color:#c9d3c7}
+.hero .kick{color:#8fdaa3}
+.vid{margin-top:48px;border-radius:12px;overflow:hidden;border:1px solid #22382d;background:#08121a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.vcap{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px;font-size:14px;color:#a9b8ad;align-items:center}
+.vcap span{display:inline-flex;align-items:center;gap:9px}
+.vcap i{display:inline-block;width:26px;height:4px;border-radius:2px}
+
+.sec{padding:104px 0 0}
+.routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.rt{background:#fbfaf6;border:1px solid #e2ded3;border-radius:12px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.rt:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(26,26,24,.08)}
+.rt .sw{height:6px;border-radius:3px;width:56px}
+.rt .who{font-size:13px;color:#77736a;display:flex;justify-content:space-between;gap:8px}
+.rt .act{font-size:14px;color:#3b3a35;display:flex;flex-wrap:wrap;gap:6px}
+.rt .act b{font-weight:500;background:#efece3;border-radius:4px;padding:2px 7px}
+.rt p{margin:2px 0 0;font-size:15px;line-height:1.6;color:#3b3a35}
+.rt.gt{background:#0f2219;border-color:#0f2219;color:#f2efe6}
+.rt.gt .who{color:#9fb5a4}.rt.gt p{color:#d2dad3}.rt.gt .act{color:#d2dad3}.rt.gt .act b{background:#1d3a2c}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid #1a1a18}
+.step{padding:26px 28px 0 0;display:flex;flex-direction:column;gap:12px}
+.step .n{font-family:Newsreader,Georgia,serif;font-size:56px;line-height:1;color:#1b5e2c}
+.step p{margin:0;font-size:15.5px;line-height:1.65;color:#3b3a35}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:48px;background:#0f2219;color:#f2efe6;border-radius:14px;padding:30px}
+.flow .b{text-align:center}
+.flow .b .v{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1;letter-spacing:-.02em}
+.flow .b .l{margin-top:8px;font-size:13.5px;line-height:1.45;color:#b5c3b8}
+.flow .ar{color:#8fdaa3;font-size:22px}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.flow .ar{animation:pulse 2.4s ease-in-out infinite}
+.flow .ar.d2{animation-delay:.6s}
+
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:40px}
+.uses p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3b3a35}
+
+.foot{background:#efece3;color:#6e6a61;font-size:13px;border-top:1px solid #dedad0;margin-top:120px}
+.foot a{color:#1a1a18;text-decoration:none}.foot a:hover{color:#1b5e2c}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}}
+@media (max-width:1000px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .h2{font-size:34px}
+  .routes,.steps,.uses{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr);text-align:center}
+  .flow .ar{transform:rotate(90deg)}
+  .nav .links{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.rv,.flow .ar{animation:none}.rt{transition:none}}
+
+img,video,svg{max-width:100%}
+</style>
+</head>
+<body>
+<div class="pg">
+
+<header style="background:#f7f5ef;border-bottom:1px solid #dedad0">
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+<a href="../"><img src="../assets/snookerai-logo.png" alt="SnookerAI" style="height:34px;width:auto;display:block"></a>
+<div class="links"><a href="../">Home</a><a href="../real2sim/">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="./" style="color:#1a1a18">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap">
+<img src="../cuemind/assets/cuemind-logo.png" alt="CueMind" style="height:76px;width:auto;display:block">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px">
+<p class="kick">The decision part of SnookerAI</p><span class="tag" style="color:#b9c4bc">In-house</span>
+</div>
+<h1 class="h1" style="margin-top:16px;max-width:900px">Which shot, how to play it, and why.</h1>
+<p class="lede" style="margin-top:26px">CueMind reads a position, asks the physics engine every way the cue ball can go, and picks the plans a professional would choose, each with the cue action behind it.</p>
+
+<div class="vid">
+<video src="../cuemind/assets/cuemind-demo.mp4" poster="../cuemind/assets/cuemind-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="CueMind demo: one shot, the route that was played and three AI plans" style="width:100%;height:auto;display:block;aspect-ratio:16/9"></video>
+</div>
+<div class="vcap">
+<span style="color:#f2efe6">One shot, black to red. Ronnie O'Sullivan, maximum break, Saudi Arabia 2025.</span>
+<span><i style="background:#36e8fd"></i>Played (ground truth)</span>
+<span><i style="background:#f7af0a"></i>Plan 01</span>
+<span><i style="background:#f55bcc"></i>Plan 02</span>
+<span><i style="background:#9cf75a"></i>Plan 03</span>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<p class="kick">How to read the demo</p>
+<h2 class="h2" style="margin-top:14px;max-width:860px">Same position, four routes for the cue ball.</h2>
+<p class="body" style="margin-top:18px;max-width:720px">Black to red, with the pack still tight. The blue route is what was actually played. The other three are the plans CueMind ranks highest. Each is a different cue action, so each leaves a different next shot.</p>
+<div class="routes">
+<div class="rt gt rv"><i class="sw" style="background:#36e8fd"></i><div class="who"><span>Played</span><span class="num">0:02</span></div><span class="h3">Ground truth</span><p>What Ronnie played: the black goes in, and the cue ball runs right and stops by the side cushion, next to the reds. Reconstructed from the broadcast.</p></div>
+<div class="rt rv"><i class="sw" style="background:#f7af0a"></i><div class="who"><span>Plan 01</span><span class="num">0:18</span></div><span class="h3">Stun with left side</span><div class="act"><b class="num">5.09 m/s</b><b>tip a touch low</b><b>a touch of left</b></div><p>A firm stun. The cue ball comes back off the side cushion into the loose red there and moves it into open space: a controlled cannon that sets up the next reds.</p></div>
+<div class="rt rv"><i class="sw" style="background:#f55bcc"></i><div class="who"><span>Plan 02</span><span class="num">0:26</span></div><span class="h3">Draw</span><div class="act"><b class="num">1.50 m/s</b><b>tip low</b><b>no side</b></div><p>A soft screw off one cushion. Nothing else on the table moves: the cue ball settles near the bottom cushion with a red to go at. The quiet, low-risk choice.</p></div>
+<div class="rt rv"><i class="sw" style="background:#9cf75a"></i><div class="who"><span>Plan 03</span><span class="num">0:34</span></div><span class="h3">Stun</span><div class="act"><b class="num">3.99 m/s</b><b>centre ball</b><b>no side</b></div><p>A plain stun. The cue ball comes off the side cushion and back across the lower reds, splitting one away from the pack to open a different line of play.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<p class="kick">Why it is more than a guess</p>
+<h2 class="h2" style="margin-top:14px;max-width:880px">Physics says what is possible. Professionals teach what is good.</h2>
+<p class="body" style="margin-top:18px;max-width:740px">CueMind is not a black box that outputs a route. It plans backwards from what the table allows, describes every option the way a player would, and learns from real matches how much each quality is worth.</p>
+<div class="steps">
+<div class="step rv"><span class="n">1</span><span class="h3">Ask the physics</span><p>For one position the engine plays out 1,210 strokes: 22 speeds, 11 levels of top and draw, 5 of side (3,630 when it also varies the aim). It keeps only the ones that pot the ball without a foul, grouped by where the cue ball stops. That is the set of places it can really reach.</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">Describe each stop like a player</span><p>Every reachable stop is scored with written-down snooker knowledge: how open the pockets are for the next ball, how hard that pot is from that distance and angle, whether the cue ball is on a cushion or behind a ball, and what is left after the next shot too.</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">Learn the taste from professionals</span><p>A small model, a few dozen weights, learns how professionals trade those qualities off, from shots reconstructed out of real matches. Its scores become probabilities over the stops; the plans shown are the best ones that need different cue actions.</p></div>
+</div>
+<div class="flow rv">
+<div class="b"><div class="v num">1,210+</div><div class="l">strokes simulated per position, up to 3,630</div></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="b"><div class="v">every stop</div><div class="l">scored by pot chance, position and what comes next</div></div>
+<span class="ar d2" aria-hidden="true">→</span>
+<div class="b"><div class="v">3 plans</div><div class="l">each a real stroke, ranked the way a professional would</div></div>
+</div>
+<p class="body" style="margin-top:22px;max-width:760px">Because every number in the score has a name, CueMind can say why it prefers a plan: a wider pocket for the next red, an easier angle, less risk of the cue ball going in-off.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<p class="kick">Where it goes</p>
+<h2 class="h2" style="margin-top:14px">On the broadcast, and at the practice table.</h2>
+<div class="uses">
+<div class="rv"><span class="h3">Live broadcast</span><p>Before the player strikes, show viewers the likely shot, the route the cue ball will take and where it should finish. After the shot, compare it with what the player chose.</p></div>
+<div class="rv"><span class="h3">Coaching</span><p>Film a practice session and get each shot back with the plan a stronger player would choose, the cue action it needs and the reason it is better.</p></div>
+</div>
+<p class="body" style="margin-top:40px;max-width:760px">CueMind is the one part of SnookerAI we keep in-house. It stands on Real2Sim for data and CueDynamic for physics, which are being opened, and on SnookerBench, which is public.</p>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;align-self:flex-start"><span>Seeing, simulating and coaching snooker. zongzedu@zju.edu.cn</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start"><a href="../">Home</a><a href="../real2sim/">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
