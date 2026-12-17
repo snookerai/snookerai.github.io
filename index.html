@@ -24,7 +24,6 @@ body{margin:0;background:#f7f5ef}
 .display{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(44px,6.2vw,84px);line-height:1.0;letter-spacing:-.025em;margin:0}
 .h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:46px;line-height:1.08;letter-spacing:-.016em;margin:0}
 .h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.25;margin:0}
-.body{font-size:16.5px;line-height:1.65;color:#3b3a35;margin:0}
 .tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:3px;line-height:1.3;white-space:nowrap}
 .t-open{background:#1b5e2c;color:#f7f5ef}
 .t-soon{border:1px dashed #8a867b;color:#5a574f}
@@ -44,44 +43,74 @@ body{margin:0;background:#f7f5ef}
 .nav .links{display:flex;flex-wrap:wrap;gap:26px;font-size:14px}
 .nav .links a{color:#55534c;text-decoration:none}.nav .links a:hover{color:#1a1a18}
 
-.hero{background:#091510;color:#f2efe6;padding:76px 0 84px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;left:50%;top:-30%;width:1400px;height:900px;margin-left:-700px;background:radial-gradient(closest-side,rgba(40,120,70,.28),transparent);pointer-events:none}
+/* hero: one line of words, then the picture */
+.hero{background:#091510;color:#f2efe6;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;left:50%;top:-20%;width:1400px;height:900px;margin-left:-700px;background:radial-gradient(closest-side,rgba(40,120,70,.26),transparent);pointer-events:none}
 .hero .wrap{position:relative}
 .hero .kick{color:#8fdaa3}
-.hero .lede{font-size:19px;line-height:1.6;color:#c9d3c7;margin:28px 0 0;max-width:720px}
-.hdia{margin-top:64px}
-.hdia svg{display:block;width:100%;height:auto;overflow:visible}
-.hdia text{font-family:'IBM Plex Sans',system-ui,sans-serif}
-.hdia .nm{font-family:Newsreader,Georgia,serif;font-size:29px;fill:#f2efe6;letter-spacing:-.01em}
-.hdia .mo{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em}
-.hdia .rl{font-size:14px;fill:#c9d3c7}
-.hdia .sb{font-size:12.5px;fill:#8ea197}
-.hdia .pl{font-size:14px;fill:#f2efe6;font-weight:500}
-.fl{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 10;animation:fl 1.1s linear infinite}
-.fl.back{animation-duration:2.6s}
-@keyframes fl{to{stroke-dashoffset:-12}}
-.nd .box{transition:stroke-width .2s,fill .2s}
-.nd:hover .box{stroke-width:2.4;fill:#132a20}
+.htop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
+.reel{position:relative;margin:36px 0 0;border-radius:12px;overflow:hidden;background:#07080a;aspect-ratio:16/9}
+.reel video,.reel img{display:block;width:100%;height:100%;object-fit:cover}
+.reel .chip{position:absolute;left:20px;top:18px;display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#f2efe6;background:rgba(7,8,10,.6);border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:20px;backdrop-filter:blur(6px)}
+.reel .chip i{width:8px;height:8px;border-radius:50%;background:#7bdcff;box-shadow:0 0 0 0 rgba(123,220,255,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(123,220,255,0)}100%{box-shadow:0 0 0 0 rgba(123,220,255,0)}}
+.reel .cap{position:absolute;left:20px;bottom:16px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#c9d3c7;background:rgba(7,8,10,.55);padding:6px 11px;border-radius:6px;backdrop-filter:blur(6px)}
+.map{margin-top:56px}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map text{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.map .nm{font-family:Newsreader,Georgia,serif;font-size:30px;fill:#f2efe6;letter-spacing:-.01em}
+.map .mo{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em}
+.map .rl{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:#a9bcb0}
+.map .ch{font-size:11.5px}
+.map .pl{font-size:14px;fill:#f2efe6;font-weight:500}
+.map .sb{font-size:12px;fill:#7f968a}
+.map .pill rect{fill:#0b1b14;stroke:#24463a}
+.map .nd .box{transition:stroke-opacity .25s,fill .25s}
+.map .nd:hover .box{stroke-opacity:1;fill:#102a1e}
 .hlist{display:none}
-.sec{padding:112px 0 0}
-.part{padding-top:72px;margin-top:72px;border-top:1px solid #dedad0}
-.part.first{border-top:0;margin-top:0;padding-top:56px}
-.phead{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.pnum{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#77736a}
+.key i.dash{height:0;background:none;border-top:3px dashed #7bdcff}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #1f3a2c;background:#0b1a13}
+.chain a{display:flex;align-items:baseline;gap:12px;padding:22px 24px;text-decoration:none;color:#f2efe6;border-left:1px solid #1f3a2c;position:relative;transition:background .2s}
+.chain a:first-child{border-left:0}
+.chain a:hover{background:#10241a}
+.chain small{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--c)}
+.chain b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;letter-spacing:-.01em}
+.chain span{font-size:14px;color:#8ea197;margin-left:auto}
+.chain a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.chain a:hover::after{transform:scaleX(1)}
+
+/* parts: a name, one line, a picture */
+.sec{padding:120px 0 0}
+.part + .part{margin-top:128px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.pnum{display:block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#77736a}
+.pname{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:-.022em;margin:10px 0 0}
+.pline{font-size:20px;line-height:1.45;color:#3b3a35;margin:16px 0 0}
+.pg .more{display:inline-flex;font-size:15px;font-weight:500;color:#1b5e2c;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
+.pg .more:hover{color:#1a1a18}
+.ph .more{justify-self:start;align-self:end}
 .media{margin-top:36px;border-radius:12px;overflow:hidden;display:block;position:relative;background:#0d2016;text-decoration:none}
 .media img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.media:hover img{transform:scale(1.015)}
+a.media:hover img{transform:scale(1.015)}
 .media .go{position:absolute;right:18px;bottom:16px;background:rgba(9,21,16,.82);color:#f2efe6;font-size:14px;padding:8px 14px;border-radius:20px;backdrop-filter:blur(6px);transition:background .2s}
-.media:hover .go{background:#1b5e2c}
-.pg .more{display:inline-flex;margin-top:20px;font-size:15px;font-weight:500;color:#1b5e2c;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-.pg .more:hover{color:#1a1a18}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:30px}
-.facts p{margin:6px 0 0;font-size:15px;line-height:1.6;color:#3b3a35}
-.facts b{font-weight:600;font-size:15px}
+a.media:hover .go{background:#1b5e2c}
+.nums{display:flex;flex-wrap:wrap;gap:12px 56px;margin-top:26px}
+.nums div{display:flex;align-items:baseline;gap:10px}
+.nums b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:36px;line-height:1;letter-spacing:-.02em}
+.nums span{font-size:14px;color:#5a574f}
 
-.dyn{background:#0d2016;border-radius:12px;margin-top:36px;padding:8px}
+/* the trajectory figure: labels sit on the render */
+.fig{position:relative}
+.fig .lb{position:absolute;transform:translate(-50%,-50%);font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1;white-space:nowrap;color:#f2efe6;background:rgba(7,12,9,.72);border:1px solid rgba(255,255,255,.16);padding:5px 8px;border-radius:5px;pointer-events:none}
+.fig .lb.l{transform:translate(calc(-100% - 14px),-50%)}
+.fig .lb.r{transform:translate(14px,-50%)}
+.fig .lb.u{transform:translate(-50%,calc(-100% - 14px))}
+.fig .lb em{font-style:normal;color:#7bdcff}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-size:14px;color:#5a574f}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:26px;height:4px;border-radius:2px}
 
-.sb{background:#efece3;margin-top:120px;padding:96px 0}
+.sb{background:#efece3;margin-top:136px;padding:96px 0}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px;border-top:1px solid #1a1a18;padding-top:24px}
 .stats b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:52px;line-height:1;letter-spacing:-.02em}
 .stats span{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:#5a574f}
@@ -107,29 +136,39 @@ body{margin:0;background:#f7f5ef}
 
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-@media (max-width:900px){
-  .hdia{display:none}
-  .hlist{display:flex;flex-direction:column;gap:0;margin-top:44px}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .h2{font-size:34px}
+  .pname{font-size:46px}
+  .pline{font-size:17px}
+  .ph{grid-template-columns:minmax(0,1fr)}
+  .reel{border-radius:10px}
+  .map{display:none}
+  .hlist{display:flex;flex-direction:column;margin-top:40px}
   .hl-ends{font-size:14px;color:#a9b8ad;padding:12px 16px;border:1px dashed #2c4a3a;border-radius:12px}
   .hl-ends b{color:#f2efe6;font-weight:500}
-  .hl-ar{height:26px;width:2px;background:#3d6b52;margin-left:26px}
+  .hl-ar{height:24px;width:2px;background:#3d6b52;margin-left:26px}
   .hl-n{display:block;text-decoration:none;color:#f2efe6;background:#0f2219;border:1px solid #2c4a3a;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px}
   .hl-n small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--c)}
   .hl-n strong{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
   .hl-n span{font-size:14px;color:#a9b8ad}
-  .hl-back{margin-top:14px;font-size:14px;color:#8fdaa3}
-}
-@media (max-width:860px){
-  .wrap{padding:0 20px}
-  .h2{font-size:34px}
-  .facts,.stats,.fcols{grid-template-columns:minmax(0,1fr)}
+  .hl-back{margin:14px 0 0;font-size:14px;color:#8fdaa3}
+  .reel .cap{display:none}
+  .chain{grid-template-columns:minmax(0,1fr)}
+  .chain a{border-left:0;border-top:1px solid #1f3a2c;padding:16px 20px}
+  .chain a:first-child{border-top:0}
+  .fig .lb{font-size:10px;padding:3px 5px}
+  .fig .lb.x{display:none}
+  .nums{gap:10px 28px}
+  .nums b{font-size:28px}
+  .stats,.fcols{grid-template-columns:minmax(0,1fr)}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
   .os .r{grid-template-columns:minmax(0,1fr);gap:6px}
   .cmp .row{grid-template-columns:110px minmax(0,1fr) 50px}
   .nav .links{gap:16px}
   .media .go{right:10px;bottom:10px;font-size:12.5px;padding:6px 10px}
 }
-@media (prefers-reduced-motion:reduce){.fl{animation:none}.nd .box{transition:none}.rv{animation:none}.media img,.btn,.play{transition:none}}
+@media (prefers-reduced-motion:reduce){.rv{animation:none}.reel .chip i{animation:none}.media img,.btn,.chain a::after{transition:none}}
 
 img,video,svg{max-width:100%}
 </style>
@@ -141,199 +180,216 @@ img,video,svg{max-width:100%}
 <div class="wrap">
 <nav class="nav" aria-label="Main">
 <a href="./"><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:34px;width:auto;display:block"></a>
-<div class="links"><a href="#parts">Parts</a><a href="real2sim/">Real2Sim</a><a href="cuedynamic/">CueDynamic</a><a href="cuemind/">CueMind</a><a href="snookerbench/">SnookerBench</a><a href="#team">Team</a><a href="https://github.com/snookerai">GitHub</a></div>
+<div class="links"><a href="real2sim/">Real2Sim</a><a href="cuedynamic/">CueDynamic</a><a href="cuemind/">CueMind</a><a href="snookerbench/">SnookerBench</a><a href="#team">Team</a><a href="https://github.com/snookerai">GitHub</a></div>
 </nav>
 </div>
 </header>
 
 <section class="hero" id="top">
 <div class="wrap">
-<p class="kick">SnookerAI · research</p>
+<p class="kick">SnookerAI</p>
 <h1 class="display" style="margin-top:18px;max-width:1000px">An AI that sees, simulates and coaches snooker.</h1>
-<p class="lede">Real2Sim turns match video into data, CueDynamic turns that data into physics, and CueMind turns physics into shot choices with the cue action behind them: for live broadcasts and the practice table.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">
-<a class="btn btn-p" href="#parts">See the three parts</a>
-<a class="btn btn-g" href="snookerbench/">SnookerBench</a>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+<a class="btn btn-p" href="real2sim/">Watch a whole break</a>
+<a class="btn btn-g" href="https://github.com/snookerai">GitHub</a>
 </div>
-<div class="hdia">
-<svg viewBox="0 0 1104 360" role="img" aria-label="How SnookerAI fits together: match broadcasts and trick-shot videos feed Real2Sim, which feeds CueDynamic, which feeds CueMind, which serves live broadcast and coaching; those bring new footage and questions back to the start. Real2Sim's first release is SnookerBench.">
+<div class="map">
+<svg viewBox="0 0 1104 430" role="img" aria-label="How SnookerAI fits together: match broadcasts and trick-shot videos feed Real2Sim, which feeds CueDynamic, which feeds CueMind, which serves live broadcast and coaching; those bring new footage and questions back to the start. Real2Sim's first release is SnookerBench.">
 <defs>
-<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
-<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f8f75"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2a4a39"/></pattern>
+<radialGradient id="fade" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="fm"><rect width="1104" height="430" fill="url(#fade)"/></mask>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdaa3" stop-opacity=".16"/><stop offset=".55" stop-color="#8fdaa3" stop-opacity="0"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7bdcff" stop-opacity=".16"/><stop offset=".55" stop-color="#7bdcff" stop-opacity="0"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8acff" stop-opacity=".16"/><stop offset=".55" stop-color="#b8acff" stop-opacity="0"/></linearGradient>
+<linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fdaa3" stop-opacity="0"/><stop offset="1" stop-color="#8fdaa3" stop-opacity=".55"/></linearGradient>
+<clipPath id="c1"><polygon points="232,160 378,160 358,98 252,98"/></clipPath>
 </defs>
-<text x="80" y="66" text-anchor="middle" class="mo" fill="#77897d">REAL PLAY</text>
-<text x="1028" y="66" text-anchor="middle" class="mo" fill="#77897d">WHERE IT LANDS</text>
-<g stroke="#2c4a3a" stroke-width="2" fill="none">
-<path d="M160 114C185 114 185 150 207 150" marker-end="url(#ah)"/>
-<path d="M160 188C185 188 185 150 207 150"/>
-<path d="M410 150H453" marker-end="url(#ah)"/>
-<path d="M656 150H699" marker-end="url(#ah)"/>
-<path d="M902 150C927 150 927 114 949 114" marker-end="url(#ah)"/>
-<path d="M902 150C927 150 927 188 949 188" marker-end="url(#ah)"/>
-<path d="M310 240V266"/>
-<path d="M1028 216V318Q1028 334 1012 334H96Q80 334 80 318V219" stroke-dasharray="5 6" marker-end="url(#ah)"/>
+<rect width="1104" height="430" fill="url(#dots)" mask="url(#fm)"/>
+
+<!-- links -->
+<g fill="none" stroke="#24463a" stroke-width="2">
+<path id="p_s1" d="M150 140C178 140 178 170 204 170"/>
+<path id="p_s2" d="M150 210C178 210 178 170 204 170"/>
+<path id="p_12" d="M414 170H458"/>
+<path id="p_23" d="M668 170H712"/>
+<path id="p_o1" d="M922 170C950 170 950 140 978 140"/>
+<path id="p_o2" d="M922 170C950 170 950 210 978 210"/>
+<path d="M309 288V318"/>
+<path id="p_back" d="M1041 238V384Q1041 404 1021 404H95Q75 404 75 384V238" stroke-dasharray="4 7"/>
 </g>
-<path class="fl" stroke="#8fdaa3" d="M160 114C185 114 185 150 205 150"/>
-<path class="fl" stroke="#8fdaa3" d="M160 188C185 188 185 150 205 150"/>
-<path class="fl" stroke="#7bdcff" d="M410 150H450"/>
-<path class="fl" stroke="#b8acff" d="M656 150H696"/>
-<path class="fl" stroke="#b8acff" d="M902 150C927 150 927 114 946 114"/>
-<path class="fl" stroke="#b8acff" d="M902 150C927 150 927 188 946 188"/>
-<path class="fl back" stroke="#8fdaa3" stroke-opacity=".7" d="M1028 216V318Q1028 334 1012 334H96Q80 334 80 318V222"/>
-<rect x="0" y="86" width="160" height="56" rx="28" fill="#0f2219" stroke="#2c4a3a"/>
-<text x="80.0" y="110" text-anchor="middle" class="pl">Match broadcasts</text>
-<text x="80.0" y="129" text-anchor="middle" class="sb">running now</text>
-<rect x="0" y="160" width="160" height="56" rx="28" fill="#0f2219" stroke="#2c4a3a"/>
-<text x="80.0" y="184" text-anchor="middle" class="pl">Trick-shot videos</text>
-<text x="80.0" y="203" text-anchor="middle" class="sb">next</text>
+<!-- particles -->
+<g filter="url(#glow)">
+<circle r="3.2" fill="#8fdaa3"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p_s1"/></animateMotion></circle>
+<circle r="3.2" fill="#8fdaa3"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#p_s2"/></animateMotion></circle>
+<circle r="3.2" fill="#7bdcff"><animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#p_12"/></animateMotion></circle>
+<circle r="3.2" fill="#7bdcff"><animateMotion dur="1.1s" begin=".55s" repeatCount="indefinite"><mpath href="#p_12"/></animateMotion></circle>
+<circle r="3.2" fill="#b8acff"><animateMotion dur="1.1s" begin=".3s" repeatCount="indefinite"><mpath href="#p_23"/></animateMotion></circle>
+<circle r="3.2" fill="#b8acff"><animateMotion dur="1.1s" begin=".85s" repeatCount="indefinite"><mpath href="#p_23"/></animateMotion></circle>
+<circle r="3.2" fill="#b8acff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p_o1"/></animateMotion></circle>
+<circle r="3.2" fill="#b8acff"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#p_o2"/></animateMotion></circle>
+<circle r="2.6" fill="#8fdaa3" opacity=".8"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#p_back"/></animateMotion></circle>
+<circle r="2.6" fill="#8fdaa3" opacity=".8"><animateMotion dur="6s" begin="3s" repeatCount="indefinite"><mpath href="#p_back"/></animateMotion></circle>
+</g>
+
+<!-- sources -->
+<g class="pill"><rect x="0" y="114" width="150" height="52" rx="26"/><text x="75" y="137" text-anchor="middle" class="pl">Match broadcasts</text><text x="75" y="155" text-anchor="middle" class="sb">now</text></g>
+<g class="pill"><rect x="0" y="184" width="150" height="52" rx="26"/><text x="75" y="207" text-anchor="middle" class="pl">Trick-shot videos</text><text x="75" y="225" text-anchor="middle" class="sb">next</text></g>
+<text x="75" y="96" text-anchor="middle" class="mo" fill="#6f8a7b">REAL PLAY</text>
+
+<!-- 01 Real2Sim -->
 <a href="real2sim/" class="nd" aria-label="Real2Sim">
-<rect x="210" y="60" width="200" height="180" rx="16" fill="#8fdaa3" opacity=".09" filter="url(#blur)"/>
-<rect class="box" x="210" y="60" width="200" height="180" rx="16" fill="#0f2219" stroke="#8fdaa3" stroke-width="1.4"/>
-<text x="232" y="94" class="mo" fill="#8fdaa3">01 · DATA</text>
-<text x="232" y="134" class="nm">Real2Sim</text>
-<text x="232" y="162" class="rl">video into strokes</text>
-<text x="232" y="184" class="sb">seen is truth, gaps filled</text>
-<rect x="232" y="202" width="112" height="22" rx="11" fill="none" stroke="#8fdaa3" stroke-opacity=".55"/>
-<text x="288.0" y="217" text-anchor="middle" class="sb" style="font-size:11.5px;fill:#8fdaa3">open source soon</text>
+<rect x="204" y="52" width="210" height="236" rx="18" fill="#8fdaa3" opacity=".10" filter="url(#halo)"/>
+<rect class="box" x="204" y="52" width="210" height="236" rx="18" fill="#0b1b14" stroke="#8fdaa3" stroke-opacity=".6" stroke-width="1.3"/>
+<rect x="205" y="53" width="208" height="120" rx="17" fill="url(#g1)"/>
+<text x="224" y="82" class="mo" fill="#8fdaa3">01 · SEES</text>
+<polygon points="232,160 378,160 358,98 252,98" fill="#15502d" stroke="#8fdaa3" stroke-opacity=".45"/>
+<g clip-path="url(#c1)">
+<path d="M262 148L300 112L350 146" fill="none" stroke="#f2efe6" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M262 148L300 112L350 146" fill="none" stroke="#8fdaa3" stroke-width="2.2" stroke-dasharray="120" stroke-dashoffset="120"><animate attributeName="stroke-dashoffset" values="120;0;0" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/></path>
+<rect x="200" y="96" width="36" height="66" fill="url(#scan)"><animate attributeName="x" values="196;380;380" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/></rect>
+</g>
+<circle cx="262" cy="148" r="4.5" fill="#f2efe6"/><circle cx="318" cy="120" r="4" fill="#c22a32"/><circle cx="336" cy="138" r="4" fill="#1f4fb8"/>
+<text x="224" y="210" class="nm">Real2Sim</text>
+<text x="224" y="236" class="rl">video → strokes</text>
+<rect x="224" y="252" width="98" height="22" rx="11" fill="none" stroke="#8fdaa3" stroke-opacity=".5"/>
+<text x="273" y="267" text-anchor="middle" class="ch" fill="#8fdaa3">open soon</text>
 </a>
+
+<!-- 02 CueDynamic -->
 <a href="cuedynamic/" class="nd" aria-label="CueDynamic">
-<rect x="456" y="60" width="200" height="180" rx="16" fill="#7bdcff" opacity=".09" filter="url(#blur)"/>
-<rect class="box" x="456" y="60" width="200" height="180" rx="16" fill="#0f2219" stroke="#7bdcff" stroke-width="1.4"/>
-<text x="478" y="94" class="mo" fill="#7bdcff">02 · PHYSICS</text>
-<text x="478" y="134" class="nm">CueDynamic</text>
-<text x="478" y="162" class="rl">strokes into physics</text>
-<text x="478" y="184" class="sb">every route the table allows</text>
-<rect x="478" y="202" width="112" height="22" rx="11" fill="none" stroke="#7bdcff" stroke-opacity=".55"/>
-<text x="534.0" y="217" text-anchor="middle" class="sb" style="font-size:11.5px;fill:#7bdcff">open source soon</text>
+<rect x="458" y="52" width="210" height="236" rx="18" fill="#7bdcff" opacity=".10" filter="url(#halo)"/>
+<rect class="box" x="458" y="52" width="210" height="236" rx="18" fill="#0b1b14" stroke="#7bdcff" stroke-opacity=".6" stroke-width="1.3"/>
+<rect x="459" y="53" width="208" height="120" rx="17" fill="url(#g2)"/>
+<text x="478" y="82" class="mo" fill="#7bdcff">02 · SIMULATES</text>
+<rect x="480" y="98" width="166" height="62" rx="5" fill="#15502d" stroke="#7bdcff" stroke-opacity=".45"/>
+<g fill="#06100b"><circle cx="482" cy="100" r="3.5"/><circle cx="563" cy="99" r="3"/><circle cx="644" cy="100" r="3.5"/><circle cx="482" cy="158" r="3.5"/><circle cx="563" cy="159" r="3"/><circle cx="644" cy="158" r="3.5"/></g>
+<path id="p_mini" d="M500 146L530 124Q556 103 586 100Q604 99 612 116L632 148" fill="none" stroke="#7bdcff" stroke-width="2" stroke-opacity=".9"/>
+<circle r="4.5" fill="#f2efe6" filter="url(#glow)"><animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="spline" keySplines=".2 .7 .3 1;0 0 1 1"><mpath href="#p_mini"/></animateMotion></circle>
+<circle cx="500" cy="146" r="4.5" fill="none" stroke="#f2efe6" stroke-opacity=".4"/>
+<text x="478" y="210" class="nm">CueDynamic</text>
+<text x="478" y="236" class="rl">strokes → physics</text>
+<rect x="478" y="252" width="98" height="22" rx="11" fill="none" stroke="#7bdcff" stroke-opacity=".5"/>
+<text x="527" y="267" text-anchor="middle" class="ch" fill="#7bdcff">open soon</text>
 </a>
+
+<!-- 03 CueMind -->
 <a href="cuemind/" class="nd" aria-label="CueMind">
-<rect x="702" y="60" width="200" height="180" rx="16" fill="#b8acff" opacity=".09" filter="url(#blur)"/>
-<rect class="box" x="702" y="60" width="200" height="180" rx="16" fill="#0f2219" stroke="#b8acff" stroke-width="1.4"/>
-<text x="724" y="94" class="mo" fill="#b8acff">03 · DECISION</text>
-<text x="724" y="134" class="nm">CueMind</text>
-<text x="724" y="162" class="rl">physics into choices</text>
-<text x="724" y="184" class="sb">which shot, and how to play it</text>
-<rect x="724" y="202" width="62" height="22" rx="11" fill="none" stroke="#b8acff" stroke-opacity=".55"/>
-<text x="755.0" y="217" text-anchor="middle" class="sb" style="font-size:11.5px;fill:#b8acff">in-house</text>
+<rect x="712" y="52" width="210" height="236" rx="18" fill="#b8acff" opacity=".10" filter="url(#halo)"/>
+<rect class="box" x="712" y="52" width="210" height="236" rx="18" fill="#0b1b14" stroke="#b8acff" stroke-opacity=".6" stroke-width="1.3"/>
+<rect x="713" y="53" width="208" height="120" rx="17" fill="url(#g3)"/>
+<text x="732" y="82" class="mo" fill="#b8acff">03 · COACHES</text>
+<g fill="none" stroke="#b8acff" stroke-opacity=".32" stroke-width="1.4">
+<path d="M748 150L800 104"/><path d="M748 150L826 112"/><path d="M748 150L846 128"/><path d="M748 150L852 150"/><path d="M748 150L812 158"/><path d="M748 150L790 98L820 120"/>
+</g>
+<path d="M748 150L838 118L872 140" fill="none" stroke="#b8acff" stroke-width="2.4" filter="url(#glow)" stroke-dasharray="140" stroke-dashoffset="140"><animate attributeName="stroke-dashoffset" values="140;140;0;0" keyTimes="0;.35;.7;1" dur="3.2s" repeatCount="indefinite"/></path>
+<circle cx="872" cy="140" r="7" fill="none" stroke="#b8acff" stroke-width="2"><animate attributeName="r" values="4;10;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<circle cx="748" cy="150" r="4.5" fill="#f2efe6"/>
+<text x="732" y="210" class="nm">CueMind</text>
+<text x="732" y="236" class="rl">physics → choices</text>
+<rect x="732" y="252" width="70" height="22" rx="11" fill="none" stroke="#b8acff" stroke-opacity=".5"/>
+<text x="767" y="267" text-anchor="middle" class="ch" fill="#b8acff">in-house</text>
 </a>
-<rect x="952" y="86" width="152" height="56" rx="28" fill="#0f2219" stroke="#2c4a3a"/>
-<text x="1028.0" y="110" text-anchor="middle" class="pl">Live broadcast</text>
-<text x="1028.0" y="129" text-anchor="middle" class="sb">for viewers</text>
-<rect x="952" y="160" width="152" height="56" rx="28" fill="#0f2219" stroke="#2c4a3a"/>
-<text x="1028.0" y="184" text-anchor="middle" class="pl">Coaching</text>
-<text x="1028.0" y="203" text-anchor="middle" class="sb">for players</text>
-<a href="snookerbench/"><rect x="232" y="266" width="156" height="30" rx="15" fill="#1b5e2c"/><text x="310" y="286" text-anchor="middle" style="font-size:13px;fill:#f2efe6;font-weight:500">SnookerBench · open</text></a>
-<rect x="412" y="320" width="280" height="28" rx="14" fill="#091510" stroke="#2c4a3a"/>
-<text x="552" y="339" text-anchor="middle" style="font-size:13px;fill:#8fdaa3">↺ new footage and new questions</text>
+
+<!-- uses -->
+<text x="1041" y="96" text-anchor="middle" class="mo" fill="#6f8a7b">WHERE IT LANDS</text>
+<g class="pill"><rect x="978" y="114" width="126" height="52" rx="26"/><text x="1041" y="137" text-anchor="middle" class="pl">Live broadcast</text><text x="1041" y="155" text-anchor="middle" class="sb">for viewers</text></g>
+<g class="pill"><rect x="978" y="184" width="126" height="52" rx="26"/><text x="1041" y="207" text-anchor="middle" class="pl">Coaching</text><text x="1041" y="225" text-anchor="middle" class="sb">for players</text></g>
+
+<!-- first release + loop -->
+<a href="snookerbench/"><rect x="232" y="318" width="154" height="30" rx="15" fill="#1b5e2c"/><text x="309" y="338" text-anchor="middle" style="font-size:13px;fill:#f2efe6;font-weight:500">SnookerBench · open</text></a>
+<rect x="430" y="391" width="244" height="26" rx="13" fill="#091510" stroke="#24463a"/>
+<text x="552" y="408" text-anchor="middle" style="font-size:12.5px;fill:#8fdaa3">↺ new footage, new questions</text>
 </svg>
 </div>
 <div class="hlist" aria-label="How SnookerAI fits together">
 <div class="hl-ends"><b>Real play</b> · match broadcasts now, trick-shot videos next</div>
 <i class="hl-ar"></i>
-<a class="hl-n" style="--c:#8fdaa3" href="real2sim/"><small>01 · DATA</small><strong>Real2Sim</strong><span>Video into strokes. First release: SnookerBench, open.</span></a>
+<a class="hl-n" style="--c:#8fdaa3" href="real2sim/"><small>01 · SEES</small><strong>Real2Sim</strong><span>video → strokes · SnookerBench is open</span></a>
 <i class="hl-ar"></i>
-<a class="hl-n" style="--c:#7bdcff" href="cuedynamic/"><small>02 · PHYSICS</small><strong>CueDynamic</strong><span>Strokes into physics: every route the table allows.</span></a>
+<a class="hl-n" style="--c:#7bdcff" href="cuedynamic/"><small>02 · SIMULATES</small><strong>CueDynamic</strong><span>strokes → physics</span></a>
 <i class="hl-ar"></i>
-<a class="hl-n" style="--c:#b8acff" href="cuemind/"><small>03 · DECISION</small><strong>CueMind</strong><span>Physics into choices: which shot, and how to play it.</span></a>
+<a class="hl-n" style="--c:#b8acff" href="cuemind/"><small>03 · COACHES</small><strong>CueMind</strong><span>physics → choices</span></a>
 <i class="hl-ar"></i>
 <div class="hl-ends"><b>Where it lands</b> · live broadcast and coaching</div>
-<p class="hl-back">↺ which bring new footage and new questions back to the start</p>
+<p class="hl-back">↺ new footage, new questions</p>
 </div>
 </div>
 </section>
 
 <section class="sec" id="parts">
 <div class="wrap">
-<p class="kick">Three parts</p>
-<h2 class="h2" style="margin-top:14px;max-width:860px">Each part feeds the next, and the last one sends new questions back.</h2>
 
-<article class="part first rv" id="real2sim">
-<div class="phead"><span class="pnum">01 · Data</span><span class="tag t-soon">Open source · coming</span></div>
-<h3 class="h2" style="margin-top:14px">Real2Sim</h3>
-<p class="body" style="margin-top:14px;max-width:760px">From broadcast video to geometry on a metric table: every ball, every contact and cushion, every pot. What the camera saw is kept as the truth; when the director cuts away, a physics fit fills the gap and joins both ends.</p>
-<a class="media" href="real2sim/"><img src="assets/real2sim-still.jpg" alt="Real2Sim reconstruction of one shot: broadcast frame with the cue ball's path drawn on it, and the same path on a top-down metric table"><span class="go">Step through a whole 110 break →</span></a>
-<div class="facts">
-<div><b>32 shots, 110 points</b><p>One break from the World Championship, rebuilt shot by shot.</p></div>
-<div><b>About 59% seen</b><p>The rest of the motion happened off the main camera and is filled in, joined smoothly to what was seen.</p></div>
-<div><b>31 of 32 explained</b><p>The physics fit found a strike for every shot but one; that one keeps its geometry and is flagged.</p></div>
+<article class="part rv" id="real2sim">
+<div class="ph">
+<div><span class="pnum">01 · Data</span><h2 class="pname">Real2Sim</h2><p class="pline">Broadcast video in, metric strokes out.</p></div>
+<a class="more" href="real2sim/">Watch a whole break →</a>
+</div>
+<a class="media" href="real2sim/"><img src="assets/real2sim-still.jpg" alt="Real2Sim reconstruction of one shot: broadcast frame with the cue ball's path drawn on it, and the same path on a top-down metric table"><span class="go">Step through a 110 break →</span></a>
+<div class="nums">
+<div><b>32</b><span>shots in one break</span></div>
+<div><b>59%</b><span>of the motion on camera</span></div>
+<div><b>31/32</b><span>explained by physics</span></div>
 </div>
 </article>
 
 <article class="part rv" id="cuedynamic">
-<div class="phead"><span class="pnum">02 · Physics</span><span class="tag t-soon">Open source · coming</span></div>
-<h3 class="h2" style="margin-top:14px">CueDynamic</h3>
-<p class="body" style="margin-top:14px;max-width:760px">Our physics engine, fitted to thousands of real strokes. Friction, spin and rebound keep their physical meaning. The goal is a table that allows as many routes as the real one does, not one best fit.</p>
-<div class="dyn">
-<svg viewBox="0 0 1100 360" width="100%" role="img" aria-label="Illustration: from one contact, five green routes the fitted physics accepts and two red routes it rejects" style="display:block">
-<defs><radialGradient id="cl" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#1d7a45"/><stop offset="1" stop-color="#125a32"/></radialGradient></defs>
-<rect x="40" y="30" width="1020" height="300" rx="14" fill="#3d2817"/>
-<rect x="62" y="52" width="976" height="256" fill="url(#cl)"/>
-<g fill="#020403"><circle cx="62" cy="52" r="13"/><circle cx="550" cy="50" r="12"/><circle cx="1038" cy="52" r="13"/><circle cx="62" cy="308" r="13"/><circle cx="550" cy="310" r="12"/><circle cx="1038" cy="308" r="13"/></g>
-<line x1="262" y1="52" x2="262" y2="308" stroke="rgba(255,255,255,.25)"/>
-<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M610 200 L760 300 L930 190" stroke="#8fdaa3"/>
-<path d="M610 200 L700 300 L820 225" stroke="#8fdaa3"/>
-<path d="M610 200 L840 300 L1010 240" stroke="#8fdaa3"/>
-<path d="M610 200 L660 130 L720 70" stroke="#8fdaa3"/>
-<path d="M610 200 L520 250" stroke="#8fdaa3"/>
-<path d="M610 200 L1000 300 L1038 270" stroke="#ff8a7a" stroke-dasharray="8 7"/>
-<path d="M610 200 L560 52 L470 140" stroke="#ff8a7a" stroke-dasharray="8 7"/>
-</g>
-<g><circle cx="930" cy="190" r="9" fill="#fff"/><circle cx="820" cy="225" r="9" fill="#fff" opacity=".8"/><circle cx="1010" cy="240" r="9" fill="#fff" opacity=".8"/><circle cx="720" cy="70" r="9" fill="#fff" opacity=".8"/><circle cx="520" cy="250" r="9" fill="#fff" opacity=".8"/></g>
-<circle cx="610" cy="200" r="10" fill="#fff" stroke="#0d2016" stroke-width="2"/>
-<circle cx="560" cy="130" r="10" fill="#e0283c"/>
-<path d="M560 130 L550 60" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 5"/>
-<circle cx="300" cy="180" r="10" fill="#141414" stroke="rgba(255,255,255,.7)"/><circle cx="420" cy="230" r="10" fill="#e0283c"/><circle cx="360" cy="110" r="10" fill="#2f74e0"/><circle cx="460" cy="90" r="10" fill="#f7a1c4"/>
-</svg>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;font-size:14px;color:#5a574f">
-<span style="display:inline-flex;align-items:center;gap:8px"><i style="width:26px;border-top:3px solid #1b5e2c;display:inline-block"></i>routes the fitted physics allows</span>
-<span style="display:inline-flex;align-items:center;gap:8px"><i style="width:26px;border-top:3px dashed #c2483a;display:inline-block"></i>routes that need more spin or speed than a stroke can give</span>
-<span>Illustration</span>
-</div>
-<div class="facts">
-<div><b>Start from physics</b><p>Ball–cloth friction, spin decay, cushion and ball–ball contact, from first principles.</p></div>
-<div><b>Fit to real strokes</b><p>Real2Sim strokes narrow each parameter range without breaking the physics.</p></div>
-<div><b>Return every route</b><p>For a layout, all the routes the table allows: what a planner may choose from, and what a reconstruction must agree with.</p></div>
-</div>
+<div class="ph">
+<div><span class="pnum">02 · Physics</span><h2 class="pname">CueDynamic</h2><p class="pline">Our physics engine and match arena.</p></div>
 <a class="more" href="cuedynamic/">What is coming →</a>
+</div>
+<figure class="reel">
+<video src="assets/cuedynamic-shot24.mp4" poster="assets/cuedynamic-shot24-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A real shot from the 2026 World Championship, rebuilt by Real2Sim and rendered in CueDynamic's match arena: the camera flies in from the stands to the broadcast angle, the cue strikes, the brown goes into the corner and the cue ball runs off the side cushion back up the table"></video>
+<span class="chip"><i></i>REAL SHOT · CUEDYNAMIC ARENA</span>
+</figure>
+<div class="key">
+<span><i style="background:#7bdcff"></i>cue ball</span>
+<span><i style="background:#c9c4b7"></i>object balls</span>
+<span><i class="dash"></i>off camera, filled by physics</span>
+</div>
 </article>
 
 <article class="part rv" id="cuemind">
-<div class="phead"><span class="pnum">03 · Decision</span><span class="tag t-in">In-house</span></div>
-<h3 class="h2" style="margin-top:14px">CueMind</h3>
-<p class="body" style="margin-top:14px;max-width:760px">Which shot, how to play it, and why. CueMind asks the engine every way the cue ball can go, scores each finish the way a player would, and learns from professionals which plans they choose, with the cue action for each.</p>
-
-<div class="facts">
-<div><b>1,210+ strokes per position</b><p>Speed, top or draw, and side, each played out by the physics engine.</p></div>
-<div><b>Scored like a player</b><p>Pocket windows, pot difficulty, cushions and what is left after the next shot.</p></div>
-<div><b>Taught by professionals</b><p>A small model learns from real matches how much each quality is worth.</p></div>
-</div>
+<div class="ph">
+<div><span class="pnum">03 · Decision</span><h2 class="pname">CueMind</h2><p class="pline">Every stroke played out. The good ones kept.</p></div>
 <a class="more" href="cuemind/">See one shot, explained →</a>
+</div>
+<figure class="media fig" style="margin-left:0;margin-right:0">
+<img src="assets/cuemind-routes-shot24.jpg" alt="The same position from above: the professional's real cue-ball route, a few simulated strokes that pot the brown and leave a red, and faint other strokes that also pot it">
+<span class="lb u" style="left:79.39%;top:49.39%">the pro's cue ball</span>
+</figure>
+<div class="key">
+<span><i style="background:#7bdcff"></i>what the pro played</span>
+<span><i style="background:#b8acff"></i>routes that leave a red</span>
+<span><i style="background:rgba(184,172,255,.4)"></i>other strokes that pot the brown</span>
+</div>
+</div>
 </article>
+
 </div>
 </section>
 
 <section class="sb" id="snookerbench">
 <div class="wrap">
-<p class="kick">Where we are</p>
-<h2 class="h2" style="margin-top:14px;max-width:860px">SnookerBench: the first branch is built, and open.</h2>
-<p class="body" style="margin-top:18px;max-width:760px">Real2Sim already turns World Championship broadcasts into stroke-level routes, and SnookerBench uses them to test vision-language models. They find the cue ball almost perfectly, yet still predict where it stops worse than semi-professional players do. That gap is what the rest of SnookerAI is for.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
-<a class="btn btn-d" href="snookerbench/">Open SnookerBench</a>
-<a class="btn btn-l" href="https://github.com/snookerai">Code</a>
-<a class="btn btn-l" href="https://www.modelscope.cn/organization/snookerai">Data and models</a>
-</div>
+<p class="kick">Open benchmark</p>
+<h2 class="h2" style="margin-top:14px">SnookerBench</h2>
+<p class="pline" style="max-width:640px">Vision-language models still read a stroke worse than semi-professional players.</p>
 <div class="stats">
-<div><b>175</b><span>World Championship broadcasts, 538 hours</span></div>
+<div><b>175</b><span>World Championship broadcasts</span></div>
 <div><b>6,654</b><span>strokes with a reconstructed route</span></div>
-<div><b>48.4%</b><span>best model's prediction pass rate, on contact-eligible strokes</span></div>
+<div><b>48.4%</b><span>best model's pass rate</span></div>
 </div>
 <div class="cmp">
 <p style="margin:0;font-size:14px;font-weight:500">Where the cue ball stops: error in pixels, lower is better</p>
 <div class="row"><span>Human experts</span><i class="bar" style="width:75.4%"></i><span class="num">89.1</span></div>
 <div class="row"><span>Best model</span><i class="bar m" style="width:100%"></i><span class="num">118.2</span></div>
-<p style="margin:14px 0 0;font-size:13.5px;color:#5a574f">Three semi-professional players together, against the best evaluated vision-language model, on 256 test strokes.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px">
+<a class="btn btn-d" href="snookerbench/">Open SnookerBench</a>
+<a class="btn btn-l" href="https://github.com/snookerai">Code</a>
+<a class="btn btn-l" href="https://www.modelscope.cn/organization/snookerai">Data and models</a>
 </div>
 </div>
 </section>
@@ -343,11 +399,11 @@ img,video,svg{max-width:100%}
 <p class="kick">Open source</p>
 <h2 class="h2" style="margin-top:14px">Everything but CueMind will be open.</h2>
 <div class="os">
-<div class="r"><a href="snookerbench/" class="h3">SnookerBench</a><p>Benchmark, data pipeline, scorer, annotations and chain-of-thought data.</p><span><span class="tag t-open">Open</span></span></div>
-<div class="r"><a href="https://github.com/snookerai" class="h3">snooker-vlm</a><p>Fine-tuning and reinforcement-learning recipes for vision-language models, with weights.</p><span><span class="tag t-open">Open</span></span></div>
-<div class="r"><a href="real2sim/" class="h3">Real2Sim</a><p>From match and offline video to simulation-ready strokes.</p><span><span class="tag t-soon">Coming</span></span></div>
-<div class="r"><a href="cuedynamic/" class="h3">CueDynamic</a><p>The fitted physics engine and its environment of feasible routes.</p><span><span class="tag t-soon">Coming</span></span></div>
-<div class="r"><a href="cuemind/" class="h3">CueMind</a><p>Shot prediction, advice and cue-action explanation.</p><span><span class="tag t-in">In-house</span></span></div>
+<div class="r"><a href="snookerbench/" class="h3">SnookerBench</a><p>Benchmark, data and scorer</p><span><span class="tag t-open">Open</span></span></div>
+<div class="r"><a href="https://github.com/snookerai" class="h3">snooker-vlm</a><p>Training recipes and weights</p><span><span class="tag t-open">Open</span></span></div>
+<div class="r"><a href="real2sim/" class="h3">Real2Sim</a><p>Video to strokes</p><span><span class="tag t-soon">Coming</span></span></div>
+<div class="r"><a href="cuedynamic/" class="h3">CueDynamic</a><p>Physics engine</p><span><span class="tag t-soon">Coming</span></span></div>
+<div class="r"><a href="cuemind/" class="h3">CueMind</a><p>Shot choice and advice</p><span><span class="tag t-in">In-house</span></span></div>
 </div>
 </div>
 </section>
