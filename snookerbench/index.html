@@ -195,10 +195,10 @@ video{max-width:100%}
   Links to fill in before launch. Each link carries data-link="<name>"; search for it.
     paper            arXiv abstract page            (hero button, citation)
     code             GitHub repository              (hero button)
-    model-point-sft  ModelScope: Point SFT          (Models table)
-    model-direct-rl  ModelScope: Direct RL          (Models table)
-    dataset          ModelScope evaluation set      (Data release button)
-  Text placeholders in [square brackets]: Date, Authors, Affiliations, ID, Size, Contact email.
+    model-point-sft  ModelScope: Point SFT          (Models table, public)
+    model-direct-rl  ModelScope: Direct RL          (Models table, public)
+    dataset          ModelScope dataset             (Data release button, public)
+  Text placeholders in [square brackets]: Date, Authors, Affiliations, ID.
 -->
 <body>
 <div class="pg">
@@ -417,13 +417,13 @@ video{max-width:100%}
 <section id="models" class="wrap" style="padding-top:120px">
 <div class="eyebrow">Released models</div>
 <h2 class="h2" style="margin-top:14px">Two open checkpoints</h2>
-<p class="body" style="margin-top:18px;max-width:720px">Both fine-tuned from Qwen3.8-27B. Each comes with its resolved training config, prompt and inference settings; training recipes are in snooker-vlm.</p>
+<p class="body" style="margin-top:18px;max-width:720px">Both fine-tuned from Qwen3.8-27B and public on ModelScope. Each model card comes with the training and evaluation prompt, the inference settings and an inference script; the training recipes are in <a href="https://github.com/snookerai/snooker-vlm">snooker-vlm</a>.</p>
 <div style="margin-top:40px;overflow-x:auto">
 <div class="tscroll"><table class="t t-models">
 <thead><tr><th scope="col" style="width:20%;text-align:left">Checkpoint</th><th scope="col" style="width:28%;text-align:left">Recipe</th><th scope="col" style="width:14%;text-align:left">Weights</th><th scope="col" style="width:8%">P2 MAE</th><th scope="col" style="width:8%">Fréchet</th><th scope="col" style="width:9%">Cond. Pass</th><th scope="col" style="width:11%"><br></th></tr></thead>
 <tbody>
-<tr><th scope="row"><span style="font-size:15px">Point SFT</span><span class="sub mono">sft-trajectory-v2-step398</span></th><td style="text-align:left;color:#4a4842">Supervises coordinates and event answers on all 6,398 training strokes; thinking off in training, on at evaluation.</td><td style="text-align:left;color:#4a4842">LoRA adapter for Qwen3.8-27B</td><td>30.4</td><td>278.9</td><td>59 / 196</td><td><a class="tlink" data-link="model-point-sft" href="https://www.modelscope.cn/organization/snookerai" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
-<tr><th scope="row"><span style="font-size:15px">Direct RL</span><span class="sub mono">rl-qwen38-27b-direct-step300</span></th><td style="text-align:left;color:#4a4842">Reinforcement learning from the Qwen3.8-27B base, without SFT.</td><td style="text-align:left;color:#4a4842">Full weights, fp32</td><td>27.9</td><td>260.9</td><td>33 / 189</td><td><a class="tlink" data-link="model-direct-rl" href="https://www.modelscope.cn/organization/snookerai" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
+<tr><th scope="row"><span style="font-size:15px">Point SFT</span><span class="sub mono">sft-trajectory-v2-step398</span></th><td style="text-align:left;color:#4a4842">Supervises coordinates and event answers on all 6,398 training strokes; thinking off in training, on at evaluation.</td><td style="text-align:left;color:#4a4842">LoRA adapter for Qwen3.8-27B<span class="sub mono">467 MB</span></td><td>30.4</td><td>278.9</td><td>59 / 196</td><td><a class="tlink" data-link="model-point-sft" href="https://modelscope.cn/models/snookerai/SnookerBench-PointSFT-27B" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
+<tr><th scope="row"><span style="font-size:15px">Direct RL</span><span class="sub mono">rl-qwen38-27b-direct-step300</span></th><td style="text-align:left;color:#4a4842">Reinforcement learning from the Qwen3.8-27B base, without SFT.</td><td style="text-align:left;color:#4a4842">Full weights, fp32<span class="sub mono">109 GB · 3 shards</span></td><td>27.9</td><td>260.9</td><td>33 / 189</td><td><a class="tlink" data-link="model-direct-rl" href="https://modelscope.cn/models/snookerai/SnookerBench-DirectRL-27B" style="text-decoration:none;font-weight:500;white-space:nowrap"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 14 4.75v6.5L8 14.5 2 11.25v-6.5z"/><path d="M2 4.75 8 8l6-3.25M8 8v6.5"/></svg>ModelScope</a></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -432,14 +432,27 @@ video{max-width:100%}
 
 <section id="release" class="wrap" style="padding-top:120px">
 <div class="eyebrow">Data release</div>
-<h2 class="h2" style="margin-top:14px">Evaluation annotations, not footage</h2>
-<p class="body" style="margin-top:18px;max-width:720px">We release the complete data-processing pipeline, the evaluation code and the annotations for the 256 evaluation strokes; the training data are not released. Due to copyright restrictions, original match videos and frames are not redistributed: download them from the original sources and rebuild the pre-strike frames with the pipeline.</p>
-<div class="steps" style="margin-top:44px">
-<div class="step"><h3 class="h3">Reference routes</h3><p>Event-annotated cue-ball routes for the 256 evaluation strokes, in pixels and 0–1000 units, with route type and provenance flags for unresolved intervals.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
-<div class="step"><h3 class="h3">Scoring contexts</h3><p>Per stroke: the image-to-table homography, detected pre-strike balls and legal balls, used by the physical-validation engine.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
-<div class="step"><h3 class="h3">Source references</h3><p>Match, game, visit, stroke and source times for each evaluation stroke, so its pre-strike frame can be located in the original broadcast and rebuilt.</p><span class="mono muted" style="font-size:12.5px">[Size]</span></div>
+<h2 class="h2" style="margin-top:14px">Annotations and rationales, not footage</h2>
+<p class="body" style="margin-top:18px;max-width:720px">The dataset holds the reference routes for all 6,654 strokes, train and test, and the 3,283 coaching rationales. The pipeline, the scorer and the training recipes are on GitHub. Broadcast footage belongs to its rights holders and is not redistributed: every row records which broadcast and which instant its frame comes from, so you can rebuild the images from your own copies.</p>
+<div style="margin-top:40px">
+<div class="tscroll"><table class="t">
+<thead><tr><th scope="col" style="width:24%;text-align:left">File</th><th scope="col" style="text-align:left">Content</th><th scope="col" style="width:16%">Rows</th><th scope="col" style="width:10%">Size</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">train.jsonl</th><td style="text-align:left;color:#4a4842">Reference cue-ball routes with typed events, ball on, source time and provenance flags</td><td>6,398 strokes<span class="sub">397 games</span></td><td>20.0 MB</td></tr>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">test.jsonl</th><td style="text-align:left;color:#4a4842">The evaluation split, same format; split by game</td><td>256 strokes<span class="sub">17 games</span></td><td>0.8 MB</td></tr>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">test_contexts.json</th><td style="text-align:left;color:#4a4842">Scoring context per test stroke: table homography, pre-strike balls, recorded object-ball line</td><td>256</td><td>1.5 MB</td></tr>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">cot/train_cot.jsonl</th><td style="text-align:left;color:#4a4842">Expert-reviewed coaching rationales for a subset of the training strokes</td><td>3,283</td><td>26.5 MB</td></tr>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">sources/games.csv</th><td style="text-align:left;color:#4a4842">Broadcast id, match, game number and game start and end in the broadcast</td><td>414 games</td><td>0.1 MB</td></tr>
+<tr><th scope="row" class="mono" style="font-weight:400;font-size:13px">prompts/</th><td style="text-align:left;color:#4a4842">Zero-shot evaluation prompt and the point-SFT prompt</td><td></td><td></td></tr>
+</tbody>
+</table></div>
 </div>
-<div class="btns" style="margin-top:40px;align-items:center"><a class="btn btn-ink" data-link="dataset" href="https://www.modelscope.cn/organization/snookerai"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Evaluation set on ModelScope</a><span class="muted" style="font-size:14px;margin-left:8px">Annotations: CC BY-NC 4.0 · Code: MIT</span></div>
+<div class="eyebrow" style="margin-top:48px">Rebuild the frames</div>
+<p class="body" style="margin-top:12px;max-width:720px">Download the broadcasts listed in <span class="mono" style="font-size:15px">sources/games.csv</span>, then decode each frame at its recorded time. Every frame is checked against a 256-bit perceptual hash; in our run all 6,654 frames rebuilt and passed.</p>
+<pre class="code" style="margin-top:20px">pip install "snookerbench[rebuild] @ git+https://github.com/snookerai/snookerbench"   # also needs ffmpeg
+snookerbench-rebuild-images --manifest SnookerBench/test.jsonl SnookerBench/train.jsonl \
+  --videos downloads/ --output SnookerBench/ --jobs 8</pre>
+<div class="btns" style="margin-top:40px;align-items:center"><a class="btn btn-ink" data-link="dataset" href="https://modelscope.cn/datasets/snookerai/SnookerBench"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9"/><path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Dataset on ModelScope</a><a class="btn btn-ghost" data-link="code" href="https://github.com/snookerai/snookerbench"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Pipeline and scorer</a><span class="muted" style="font-size:14px;margin-left:8px">Data and weights: CC BY-NC 4.0 · Code: MIT</span></div>
 </section>
 
 <section id="cite" class="wrap" style="padding-top:120px;padding-bottom:120px">
@@ -454,7 +467,7 @@ video{max-width:100%}
 <footer class="foot">
 <div class="wrap" style="padding-top:56px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
 <div><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;max-width:260px;line-height:1.55">Research code, data and models for understanding snooker.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Open</span><a href="./">SnookerBench</a><a href="https://github.com/snookerai">snooker-vlm</a><a href="https://www.modelscope.cn/organization/snookerai">ModelScope</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Open</span><a href="./">SnookerBench</a><a href="https://github.com/snookerai/snooker-vlm">snooker-vlm</a><a href="https://modelscope.cn/organization/snookerai">ModelScope</a></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Contact</span><a href="https://github.com/snookerai">github.com/snookerai</a><a href="mailto:zongzedu@zju.edu.cn">zongzedu@zju.edu.cn</a></div>
 </div>
 <div class="wrap" style="padding-bottom:36px"><div style="border-top:1px solid #dcd8cc;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px"><span>© 2026 SnookerAI</span><span>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</span></div></div>
