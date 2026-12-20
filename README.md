@@ -14,4 +14,4 @@ SnookerAI 官方网站与项目展示，通过 GitHub Pages 发布。
 
 The homepage, CueMind, CueDynamic and SnookerBench pages are static exports of design files kept outside this repository. `real2sim/` is a hand-written page that reads `data.json` and one short video per shot.
 
-Links still to fill in are marked with `data-link="..."` in `snookerbench/index.html`; text placeholders are in `[square brackets]`.
+External links on the SnookerBench page carry `data-link="..."` in `snookerbench/index.html`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
