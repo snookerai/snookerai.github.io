@@ -36,6 +36,8 @@ body{margin:0;background:#091510}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(199,0,0,.5)}100%{box-shadow:0 0 0 12px rgba(199,0,0,0)}}
 .arena{margin:0}.arena video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#07080a}
 .arena figcaption{margin-top:14px;font-size:14px;color:#a9b8ad}
+.arena figcaption+figcaption{margin-top:4px}
+.arena figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lede{font-size:19px;line-height:1.6;color:#3b3a35;margin:30px 0 0;max-width:700px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px;border-top:1px solid #22382d;padding-top:26px}
 .facts b{display:block;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
@@ -51,7 +53,7 @@ body{margin:0;background:#091510}
 
 img,video,svg{max-width:100%}
 </style>
-<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
 <body>
 <div class="pg">
@@ -87,8 +89,9 @@ img,video,svg{max-width:100%}
 </div>
 
 <figure class="arena" style="margin-top:56px">
-<video src="../assets/cuedynamic-shot24.mp4" poster="../assets/cuedynamic-shot24-poster.jpg" controls muted loop playsinline preload="none" aria-label="A real 2026 World Championship shot, rebuilt by Real2Sim and rendered in CueDynamic's match arena"></video>
-<figcaption>A real 2026 World Championship shot, rebuilt by Real2Sim and replayed in the CueDynamic arena.</figcaption>
+<video src="../assets/cuedynamic-final-shot.mp4" poster="../assets/cuedynamic-final-shot-poster.jpg" controls muted loop playsinline preload="none" aria-label="Wu Yize's pink in the deciding frame of the 2026 World Championship final, rebuilt by Real2Sim and rendered in the CueDynamic game's scene"></video>
+<figcaption>A real shot: Wu Yize's pink to the middle pocket in the deciding frame of the 2026 World Championship final, rebuilt by Real2Sim and rendered in the game's scene, first from the player's side, then from above. <a href="../real2sim/#final-20">See it next to the broadcast</a></figcaption>
+<figcaption><span>Hand model adapted from</span> <a href="https://sketchfab.com/3d-models/human-left-hand-3d-model-free-429c60007456450c82df9b3481a79b93">iGauravRajput, Sketchfab</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 
 <div class="back" style="margin-top:48px">

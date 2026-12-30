@@ -35,7 +35,7 @@ export default {
   'Broadcast video in, metric strokes out.': '输入转播视频，输出以米为单位的每一杆。',
   'Watch a whole break →': '看一次完整的单杆 →',
   "Real2Sim reconstruction of one shot: broadcast frame with the cue ball's path drawn on it, and the same path on a top-down metric table": 'Real2Sim 对一杆球的重建：左边是画上白球路线的转播画面，右边是同一条路线的俯视球台图',
-  'Step through a 118 break →': '逐杆回看单杆 118 分 →',
+  'Step through the winning break →': '逐杆回看夺冠单杆 →',
   'Our physics engine and match arena.': '我们的物理引擎和虚拟赛场。',
   '03 · Decision': '03 · 决策',
   'Every stroke played out. The good ones kept.': '每种打法都算一遍，只留下好的。',

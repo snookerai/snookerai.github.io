@@ -33,6 +33,6 @@ node tools/serve.mjs dist-cn  # preview at http://localhost:4173
 
 ## Notes
 
-`real2sim/` reads `data.json` and one short video per shot. Both come from the repaired 2026 World Championship set (Zhang Anda, break of 118): `tools/real2sim-data.py` writes `data.json` and the list of clips to cut. When the clips change, raise the `?v=` of their address in `real2sim/index.html`. External links on the SnookerBench page carry `data-link="..."`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
+`real2sim/` shows two breaks from the repaired 2026 World Championship set: Wu Yize's 85 in the last frame of the final (`final.json`, clips in `final/`, links `#final-N`) and Zhang Anda's 118 (`data.json`, clips in `shots/`, links `#shot-N`). `tools/real2sim-data.py` writes each data file and the list of clips to cut. The stream started late in the final, so its first two shots, the last miss and one shot counted twice were corrected by hand from the score on screen (`visit.json`, described in the tool). When the clips change, raise the `?v=` of their address in `real2sim/index.html`. External links on the SnookerBench page carry `data-link="..."`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
 
 The footer of every page shows follow QR codes for X, Douyin and Xiaohongshu (`assets/follow/*.svg`). They point to permanent profile URLs keyed by each platform's user id; regenerate them with `brand-kit/tools/make_follow_qr.py` (kept outside this repository).

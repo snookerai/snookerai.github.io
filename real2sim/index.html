@@ -8,8 +8,8 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/real2sim/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/real2sim/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/real2sim/">
-<meta name="claude:search" content="Real2Sim demo page from SnookerAI: an interactive viewer that replays all 36 shots of Zhang Anda's 118 break at the 2026 World Championship, with the broadcast frame and reconstructed ball paths on the left and a metric top-down table on the right. Step through shots with arrows or the break ribbon, scrub each shot, and compare every detection with the stroke that explains it. Also explains the video-to-geometry pipeline.">
-<meta name="description" content="Real2Sim turns snooker broadcasts into metric table geometry. Step through every shot of a 118 break: what the camera saw, and the stroke that explains it.">
+<meta name="claude:search" content="Real2Sim demo page from SnookerAI: an interactive viewer that replays two breaks of the 2026 World Championship shot by shot, Wu Yize's 85 in the deciding frame of the final and Zhang Anda's 118 in qualifying, with the broadcast frame and reconstructed ball paths on the left and a metric top-down table on the right. Also explains the video-to-geometry pipeline.">
+<meta name="description" content="Real2Sim turns snooker broadcasts into metric table geometry. Step through the break that won the 2026 World Championship: what the camera saw, and the strokes that explain it.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
@@ -58,7 +58,7 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .pane{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050a08;border:1px solid var(--line)}
 .pane video,.pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pane .lab{position:absolute;left:12px;top:10px;font-size:12px;color:#dfe6e0;background:rgba(5,12,9,.62);padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
-.off{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;color:#ffe2b8;opacity:0;transition:opacity .25s;pointer-events:none}
+.off{position:absolute;left:12px;bottom:17%;padding:5px 12px;border-radius:6px;background:rgba(5,10,8,.82);font-size:14px;color:#ffe2b8;opacity:0;transition:opacity .25s;pointer-events:none}
 .off.show{opacity:1}
 .stage.swap-n .pane{animation:inR .45s cubic-bezier(.2,.7,.2,1)}
 .stage.swap-p .pane{animation:inL .45s cubic-bezier(.2,.7,.2,1)}
@@ -81,6 +81,9 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .seg button{height:44px;min-width:46px;border:0;background:#132a20;color:var(--soft);font:inherit;font-size:13px;cursor:pointer}
 .seg button+button{border-left:1px solid #33503f}
 .seg button.on{background:#1f4230;color:var(--ink)}
+.brk{margin-left:auto;margin-right:12px}.brk button{padding:0 16px;font-size:14px}
+.figs[hidden]{display:none}
+@media (max-width:560px){.brk{margin:0;width:100%}.brk button{flex:1;padding:6px 8px;line-height:1.35}}
 .scrub{flex:1 1 320px;position:relative;height:44px;display:flex;align-items:center}
 .track{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#22382d}
 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc)}
@@ -170,6 +173,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;background:#050a08}
+.load[hidden]{display:none}
 
 @media (max-width:1400px){.arrow.prev{left:-12px}.arrow.next{right:-12px}.arrow{width:46px;height:46px}}
 @media (max-width:980px){
@@ -201,7 +205,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:560px){.info{grid-template-columns:minmax(0,1fr)}.figs b{font-size:38px}.tm{width:auto}}
 @media (prefers-reduced-motion:reduce){.rail::after{animation:none;display:none}.node{transition:none}.stage.swap-n .pane,.stage.swap-p .pane{animation:none}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
 <body>
 <header class="sitehead">
@@ -214,13 +218,14 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="hero"><div class="wrap">
 <p class="kick">Real2Sim · the data pipeline <span class="tag">Open source · coming</span></p>
-<h1>Every shot of a 118 break, rebuilt from the broadcast.</h1>
-<p class="lede">Real2Sim turns match video into geometry on a metric table: where every ball went, what it touched and when, and which pocket it found. For each shot it looks for the one stroke that explains everything the camera saw. The paths are what that stroke does; the rings are the raw detections, drawn exactly where they were measured, so you can see how well the two agree. Step through the whole break below, or let it play.</p>
+<h1>The break that won the 2026 World Championship, rebuilt from the broadcast.</h1>
+<p class="lede">Real2Sim turns match video into geometry on a metric table: where every ball went, what it touched and when, and which pocket it found. For each shot it looks for the one stroke that explains everything the camera saw. The paths are what that stroke does; the rings are the raw detections, drawn exactly where they were measured, so you can see how well the two agree. Where the camera saw too little, only the video is shown. Step through the whole break below, or let it play.</p>
 </div></section>
 
 <section class="band" id="viewer" aria-label="Break viewer"><div class="wrap">
 <div class="ribhead">
 <h2>The break, shot by shot</h2>
+<div class="seg brk" role="group" aria-label="Choose a break"><button data-b="final" class="on" aria-pressed="true">Wu Yize, 85 · the final</button><button data-b="b118" aria-pressed="false">Zhang Anda, 118 · qualifying</button></div>
 <div class="score">Break <b class="num" id="score">0</b></div>
 </div>
 <div class="rib" id="rib" role="tablist" aria-label="Shots of the break"></div>
@@ -228,7 +233,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="stagewrap">
 <button class="arrow prev" id="prev" aria-label="Previous shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="stage" id="stage">
-<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">Broadcast + reconstruction</span><div class="off" id="off">The main camera is off the table here: this stretch comes from the physics.</div><div class="load" id="load">Loading the break…</div></div>
+<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">Broadcast + reconstruction</span><div class="off" id="off">The main camera is off the table here.</div><div class="load" id="load">Loading the break…</div></div>
 <div class="pane" id="pt"><canvas id="ct"></canvas><span class="lab">Metric table, top down</span></div>
 </div>
 <button class="arrow next" id="next" aria-label="Next shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -268,11 +273,17 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="sec" style="padding-top:64px"><div class="wrap">
 <h2>The break in numbers</h2>
-<div class="figs" id="figs">
-<div><b class="num" id="f-shots">36</b><span>shots in Zhang Anda's 118 break against Bulcsu Revesz, World Championship qualifying, round 3</span></div>
-<div><b id="f-seen">93<em>%</em></b><span>of the ball motion on these paths was seen by the camera; the rest is filled in</span></div>
-<div><b id="f-near">3.7<em>mm</em></b><span>typical distance between a detected ball and its path; one detection in ten is more than 14 mm away</span></div>
-<div><b id="f-flag">2</b><span>shots flagged: no stroke explained them, so only the detections are shown</span></div>
+<div class="figs" data-break="final">
+<div><b class="num">27</b><span>shots in Wu Yize's 85 break against Shaun Murphy, at 17–17 in the final: 26 pots and the last miss</span></div>
+<div><b>11</b><span>shots explained by a stroke, although the broadcast showed the cue ball being struck in only 7</span></div>
+<div><b>5</b><span>shots no stroke explained, shown as the plain geometry of what was seen</span></div>
+<div><b>11</b><span>shots shown as video only: the broadcast was on the players or came back to the table too late, and the last miss was not processed</span></div>
+</div>
+<div class="figs" data-break="b118" hidden>
+<div><b class="num">36</b><span>shots in Zhang Anda's 118 break against Bulcsu Revesz, World Championship qualifying, round 3</span></div>
+<div><b>92<em>%</em></b><span>of the ball motion on these paths was seen by the camera; the rest is filled in</span></div>
+<div><b>3.7<em>mm</em></b><span>typical distance between a detected ball and its path; one detection in ten is more than 14 mm away</span></div>
+<div><b>2</b><span>shots flagged: no stroke explained them, so the plain geometry of what was seen is shown</span></div>
 </div>
 <h2 style="margin-top:72px">The same pipeline, a whole World Championship</h2>
 <div class="figs">
@@ -315,8 +326,8 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <svg class="wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M75 0V30M25 30H75M25 30V64M75 30V64" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 <span class="q">Does one strike explain what the camera saw?</span>
 <div class="oc">
-<div class="o"><span class="k">Yes · the whole shot</span><strong>30<small>of 36 shots</small></strong><b>The stroke draws every path</b><p>Every path in the shot, seen or not, comes from the same stroke, contacts and cushions included.</p></div>
-<div class="o no"><span class="k">Only up to a point, or no</span><strong>6<small>of 36 shots</small></strong><b>We stop where it stops fitting</b><p>Four shots hold up to a marked moment, two not at all. From there on, only the detections are shown.</p></div>
+<div class="o"><span class="k">Yes · the whole shot</span><strong>30<small>of 36 shots, 118 break</small></strong><b>The stroke draws every path</b><p>Every path in the shot, seen or not, comes from the same stroke, contacts and cushions included.</p></div>
+<div class="o no"><span class="k">Only up to a point, or no</span><strong>6<small>of 36 shots, 118 break</small></strong><b>We stop where it stops fitting</b><p>Four shots hold up to a marked moment, two not at all. What follows is drawn from the detections alone.</p></div>
 </div>
 <svg class="wire2" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V34M75 0V34" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 </div>
@@ -330,14 +341,14 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="cols">
 <div><h3>Detections stay as measured</h3><p>The rings in the viewer are the raw measurements, never adjusted. The paths may differ from them by a few millimetres, and every shot says by how much.</p></div>
 <div><h3>One stroke has to explain it all</h3><p>Paths are not patched ball by ball. Starting positions may shift by a few millimetres, within what detection can get wrong; after the strike, only the physics moves the balls.</p></div>
-<div><h3>Misfits are flagged</h3><p>If no stroke explains the detections, Real2Sim says so: it marks the shot, shows only what was seen, and does not invent a smoother story.</p></div>
+<div><h3>Misfits are flagged</h3><p>If no stroke explains the detections, Real2Sim says so: it marks the shot and falls back to the plain geometry of what was seen, or to the video alone.</p></div>
 </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
 <h2>Two kinds of real play</h2>
 <div class="src">
-<div><span class="st-now">Running now</span><h3>Match broadcasts</h3><p>Professional matches from many tournaments, with every camera angle, cut and replay that comes with television. This page is one break from that stream.</p></div>
+<div><span class="st-now">Running now</span><h3>Match broadcasts</h3><p>Professional matches from many tournaments, with every camera angle, cut and replay that comes with television. This page shows two breaks from that stream.</p></div>
 <div><span class="st-next">Next</span><h3>Trick shots and exhibitions</h3><p>Offline video of unusual, high-skill strokes that a match rarely shows: massé, swerve, long-range spin. They stretch the physics where broadcasts do not.</p></div>
 </div>
 </div></section>
@@ -363,9 +374,9 @@ const T = ZH ? {
   sub: (b, p, s) => !p ? `没有进球，单杆停在 ${s} 分。` : `打进${b}，得 ${p} 分。单杆 ${s - p} → ${s}。`,
   seen: v => `${v}% 被拍到`, fill: v => `${v}% 为补全`,
   few: '大部分运动没被检测到。', part2: '有一段运动没被检测到。', most: '几乎全程都有检测结果。',
-  ok: '整杆吻合', part: v => `吻合到第 ${v} 秒`, bad: '未找到吻合的击球，已标记', nofit: '没有可对照的路线。',
-  fit: (v, a, b, d) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。检测到的球距路线一般 ${d} 毫米。`,
-  miss: '没有一次击球能很好地解释这些检测结果，所以只显示拍到的位置。',
+  ok: '整杆吻合', part: v => `吻合到第 ${v} 秒`, bad: '未找到吻合的击球，已标记', nofit: '没有可对照的路线。', geom: '没找到击球，只有几何路线', video: '只有视频', novideo: '转播没有拍到可用的运动，或这一杆没有处理。', nonear: '只有停球位置可以对照。',
+  fit: (v, a, b, d) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。${d == null ? T.nonear : `检测到的球距路线一般 ${d} 毫米。`}`,
+  miss: '没有一次击球能很好地解释这些检测结果，路线只按拍到的位置画。',
   play: '播放', pause: '暂停', chip: (i, b, s) => `第 ${i} 杆：${b || '未进球'}，单杆 ${s} 分`, fail: '单杆数据没有加载成功，请刷新重试。', sec: ' 秒'
 } : {
   ev: {ball_ball:'contact',cushion:'cushion',pot:'pot'}, colon: ': ', and: ' and ',
@@ -374,16 +385,17 @@ const T = ZH ? {
   sub: (b, p, s) => !p ? `Nothing potted. The break ends on ${s}.` : `${b[0].toUpperCase() + b.slice(1)} potted, ${p} point${p > 1 ? 's' : ''}. Break ${s - p} → ${s}.`,
   seen: v => `${v}% detected`, fill: v => `${v}% filled in`,
   few: 'Most of the motion was not detected.', part2: 'Part of the motion was not detected.', most: 'Almost everything was detected.',
-  ok: 'Explains the whole shot', part: v => `Explains it up to ${v} s`, bad: 'No stroke found, shot flagged', nofit: 'There is no path to compare with here.',
-  fit: (v, a, b, d) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. Detected balls are typically ${d} mm from the path.`,
-  miss: 'No stroke explains these detections well enough, so only what was seen is shown.',
+  ok: 'Explains the whole shot', part: v => `Explains it up to ${v} s`, bad: 'No stroke found, shot flagged', nofit: 'There is no path to compare with here.', geom: 'No stroke found, geometry only', video: 'Video only', novideo: 'The broadcast did not show enough of the motion, or the shot was not processed.', nonear: 'Only the resting places can be compared.',
+  fit: (v, a, b, d) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. ${d == null ? T.nonear : `Detected balls are typically ${d} mm from the path.`}`,
+  miss: 'No stroke explains these detections well enough, so the path is drawn from what was seen.',
   play: 'Play', pause: 'Pause', chip: (i, b, s) => `Shot ${i}: ${b || 'no pot'}, break ${s}`, fail: 'Could not load the break data.', sec: ' s'
 };
 const col = c => COL[c] || COL[String(c).split('_')[0]] || '#e0283c';
 const trail = c => String(c).startsWith('black') ? '#d8d8d8' : col(c);
 const nice = b => { const k = String(b).split('_')[0]; return BALL[k] || k; };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let D = null, cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
+const FILE = {final: '/real2sim/final.json', b118: '/real2sim/data.json'}, TAG = {final: '#final-', b118: '#shot-'}, loaded = {};
+let D = null, which = 'final', cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
 const vid = $('vid'), cb = $('cb'), ct = $('ct'), bx = cb.getContext('2d'), tx = ct.getContext('2d');
 const S = () => D.shots[cur];
 const tEnd = s => s.t0 + (s.n - 1) * s.dt;
@@ -394,6 +406,7 @@ function startT(s) {
   return Math.max(s.t0, first - 0.8);
 }
 function stopT(s) {
+  if (s.end != null) return Math.min(tEnd(s), s.end);
   let e = s.t0;
   for (const tr of s.tracks) e = Math.max(e, tr.t[tr.t.length - 1]);
   return Math.min(tEnd(s), e + 1.0);
@@ -477,7 +490,7 @@ function drawTable() {
     c.lineWidth = Math.max(1, .7 * d); c.strokeStyle = cc === COL.black ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.6)'; c.stroke();
     c.beginPath(); c.arc(x - R * .35, y - R * .35, R * .32, 0, 7); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(); c.globalAlpha = 1;
   };
-  for (const b of s.pre) { if (firsts.some(m => Math.hypot(b[1] - m[0], b[2] - m[1]) < 0.06)) continue; ball(X(b[1]), Y(b[2]), col(b[0])); }
+  for (const b of s.post && t >= s.back ? s.post : s.pre) { if (firsts.some(m => Math.hypot(b[1] - m[0], b[2] - m[1]) < 0.06)) continue; ball(X(b[1]), Y(b[2]), col(b[0])); }
   if (opt('o-path')) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 4 * d; paths(c, s, t, (tr, i) => tr.xy[i] ? [X(tr.xy[i][0]), Y(tr.xy[i][1])] : null, 2.2 * d, [6 * d, 5 * d]); c.shadowBlur = 0; }
   if (opt('o-ev')) for (const e of s.events) if (e.t <= t && EVC[e.k]) diamond(c, X(e.pos[0]), Y(e.pos[1]), 4.5 * d, EVC[e.k]);
   for (const tr of s.tracks) {
@@ -515,8 +528,8 @@ function info() {
   $('i-fill').textContent = sf == null ? '' : T.fill((100 - sf * 100).toFixed(0));
   $('i-seennote').textContent = sf == null ? T.nofit : sf < 0.35 ? T.few : sf < 0.8 ? T.part2 : T.most;
   const F = s.fit;
-  $('i-phys').innerHTML = `<span class="${s.level === 'full' ? 'ok' : 'bad'}">${s.level === 'full' ? T.ok : F ? T.part((s.until - startT(s)).toFixed(1)) : T.bad}</span>`;
-  $('i-physx').textContent = F ? T.fit(F[0].toFixed(2), F[1], F[2], s.near) : T.miss;
+  $('i-phys').innerHTML = `<span class="${s.level === 'full' ? 'ok' : 'bad'}">${s.level === 'full' ? T.ok : F ? T.part((s.until - startT(s)).toFixed(1)) : s.level === 'unseen' ? T.video : T.geom}</span>`;
+  $('i-physx').textContent = F ? T.fit(F[0].toFixed(2), F[1], F[2], s.near) : s.level === 'unseen' ? T.novideo : T.miss;
   const ul = $('i-ev'); ul.replaceChildren();
   s.events.forEach(e => {
     const li = document.createElement('li'), bt = document.createElement('button');
@@ -549,12 +562,12 @@ function select(i, dir = 0, keepPlaying = false) {
   const st = $('stage'); st.classList.remove('swap-n', 'swap-p'); void st.offsetWidth;
   if (dir) st.classList.add(dir > 0 ? 'swap-n' : 'swap-p');
   const s = S();
-  vid.src = `/real2sim/shots/${s.id}.mp4?v=118`; vid.playbackRate = speed;
+  vid.src = `/real2sim/${D.dir}/${s.id}.mp4?v=118`; vid.playbackRate = speed;
   t = startT(s);
   vid.onloadedmetadata = () => { vid.currentTime = Math.max(0, t - s.t0); if (keepPlaying || playing) play(); draw(); };
   info(); draw();
-  if (location.hash !== '#shot-' + (i + 1)) history.replaceState(null, '', '#shot-' + (i + 1));
-  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/shots/${nx.id}.mp4?v=118`; document.head.append(pre);
+  if (location.hash !== TAG[which] + (i + 1)) history.replaceState(null, '', TAG[which] + (i + 1));
+  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/${D.dir}/${nx.id}.mp4?v=118`; document.head.append(pre);
 }
 
 function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? T.pause : T.play); }
@@ -582,7 +595,7 @@ $('play').onclick = () => playing ? pause() : play();
 $('prev').onclick = () => select(cur - 1, -1, playing);
 $('next').onclick = () => select(cur + 1, 1, playing);
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); $('auto').setAttribute('aria-pressed', auto); if (auto && !playing) play(); };
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { speed = +b.dataset.s; vid.playbackRate = speed; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); });
+document.querySelectorAll('.seg [data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; vid.playbackRate = speed; document.querySelectorAll('.seg [data-s]').forEach(x => x.classList.toggle('on', x === b)); });
 $('tl').oninput = e => { const s = S(); pause(); setT(s.t0 + (+e.target.value / 1000) * (tEnd(s) - s.t0)); };
 ['o-path', 'o-det', 'o-ev'].forEach(id => $(id).onchange = draw);
 document.addEventListener('keydown', e => {
@@ -596,25 +609,29 @@ document.addEventListener('keydown', e => {
 });
 vid.onseeked = () => draw();
 const ro = new ResizeObserver(() => draw()); ro.observe($('stage'));
-window.addEventListener('hashchange', () => { const m = /^#shot-(\d+)$/.exec(location.hash); if (m && D && +m[1] - 1 !== cur) select(+m[1] - 1); });
+const fromHash = () => { const m = /^#(final|shot)-(\d+)$/.exec(location.hash); return m ? [m[1] === 'shot' ? 'b118' : 'final', +m[2] - 1] : ['final', 9]; };
+window.addEventListener('hashchange', () => { const [b, i] = fromHash(); if (D && (b !== which || i !== cur)) open(b, i); });
 
-fetch('/real2sim/data.json').then(r => r.json()).then(d => {
-  D = d; $('load').remove();
-  const rib = $('rib');
-  D.shots.forEach((s, i) => {
-    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', T.chip(i + 1, s.ball && nice(s.ball), s.score));
-    const dot = document.createElement('i'); dot.style.background = s.ball ? col(s.ball) : 'transparent';
-    const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
-    b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
-  });
-  const seen = D.shots.filter(s => s.seen != null).map(s => s.seen);
-  $('f-shots').textContent = D.shots.length;
-  $('f-seen').innerHTML = Math.round(seen.reduce((a, b) => a + b, 0) / seen.length * 100) + '<em>%</em>';
-  $('f-flag').textContent = D.shots.filter(s => s.level === 'none').length;
-  const m = /^#shot-(\d+)$/.exec(location.hash);
-  select(m ? Math.min(D.shots.length, +m[1]) - 1 : 9);
-}).catch(() => { $('load').textContent = T.fail; });
+function open(b, i) {
+  pause(); which = b;
+  document.querySelectorAll('[data-b]').forEach(x => { x.classList.toggle('on', x.dataset.b === b); x.setAttribute('aria-pressed', x.dataset.b === b); });
+  document.querySelectorAll('[data-break]').forEach(x => x.hidden = x.dataset.break !== b);
+  (loaded[b] ??= fetch(FILE[b]).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })).then(d => {
+    if (which !== b) return;
+    D = d; $('load').hidden = true;
+    const rib = $('rib'); rib.replaceChildren();
+    D.shots.forEach((s, i) => {
+      const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', T.chip(i + 1, s.ball && nice(s.ball), s.score));
+      const dot = document.createElement('i'); dot.style.background = s.ball ? col(s.ball) : 'transparent';
+      const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
+      b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
+    });
+    select(Math.min(D.shots.length - 1, i));
+  }).catch(() => { delete loaded[b]; $('load').hidden = false; $('load').textContent = T.fail; });
+}
+document.querySelectorAll('[data-b]').forEach(x => x.onclick = () => open(x.dataset.b, 9));
+open(...fromHash());
 }
 </script>
 </body>
