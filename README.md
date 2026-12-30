@@ -33,6 +33,6 @@ node tools/serve.mjs dist-cn  # preview at http://localhost:4173
 
 ## Notes
 
-`real2sim/` reads `data.json` and one short video per shot. External links on the SnookerBench page carry `data-link="..."`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
+`real2sim/` reads `data.json` and one short video per shot. Both come from the repaired 2026 World Championship set (Zhang Anda, break of 118): `tools/real2sim-data.py` writes `data.json` and the list of clips to cut. When the clips change, raise the `?v=` of their address in `real2sim/index.html`. External links on the SnookerBench page carry `data-link="..."`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
 
 The footer of every page shows follow QR codes for X, Douyin and Xiaohongshu (`assets/follow/*.svg`). They point to permanent profile URLs keyed by each platform's user id; regenerate them with `brand-kit/tools/make_follow_qr.py` (kept outside this repository).

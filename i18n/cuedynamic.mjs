@@ -1,4 +1,6 @@
 export default {
+  "The CueDynamic game: a first-person view down the cue with the player's bridge hand on the cloth, a red potted in the middle pocket, other bridge hands, then a break-off seen from the stands and from above": 'CueDynamic 游戏画面：第一人称顺着球杆看出去，手架在台面上，红球打进中袋；接着是另外两种手架，最后是开球，先从看台看，再从上方看',
+  "The CueDynamic game, recorded as it runs in a web browser. The physics is computed on the player's own computer. Its menus are in Chinese for now.": 'CueDynamic 游戏的实录画面，直接在浏览器里运行，物理计算就在玩家自己的电脑上完成。',
   'CueDynamic: coming soon': 'CueDynamic：即将发布',
   'CueDynamic is the physics engine of SnookerAI, fitted to real strokes. Coming soon.': 'CueDynamic 是 SnookerAI 的物理引擎，用真实击球拟合而成，即将发布。',
   'The physics engine of SnookerAI, fitted to real strokes. For any layout it returns every route the table allows: what a planner may choose from, and what a reconstruction has to agree with.': 'SnookerAI 的物理引擎，用真实击球拟合而成。给它任意一个局面，它会算出球台上所有走得通的路线：规划时从中挑选，重建时以此核对。',

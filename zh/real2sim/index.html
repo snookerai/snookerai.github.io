@@ -8,8 +8,8 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/real2sim/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/real2sim/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/real2sim/">
-<meta name="claude:search" content="SnookerAI 的 Real2Sim 演示页：逐杆回放一次单杆 110 分的全部 32 次得分击球。左边是转播画面和重建路线，右边是按真实尺寸绘制的俯视球台。可以逐杆切换、拖动时间，并看清每条路线哪些是检测到的、哪些由物理拟合补全。页面也介绍了从视频到几何的流程。">
-<meta name="description" content="Real2Sim 把斯诺克转播还原成真实尺寸的球台几何。逐杆回看一次单杆 110 分：检测到的路线、补全的缺口和物理拟合。">
+<meta name="claude:search" content="SnookerAI 的 Real2Sim 演示页：逐杆回放张安达在 2026 年世锦赛打出的单杆 118 分，共 36 杆。左边是转播画面和重建路线，右边是按真实尺寸绘制的俯视球台。可以逐杆切换、拖动时间，把每个检测位置与解释它的那次击球对照。页面也介绍了从视频到几何的流程。">
+<meta name="description" content="Real2Sim 把斯诺克转播还原成真实尺寸的球台几何。逐杆回看一次单杆 118 分：镜头拍到了什么，又是怎样的一次击球能解释它。">
 <link rel="icon" type="image/png" href="/real2sim/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -176,9 +176,9 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:980px){
   .wrap{padding:0 18px}
   .stage{grid-template-columns:minmax(0,1fr)}
-  .arrow{top:auto;bottom:-62px;transform:none}
+  .arrow{top:auto;bottom:12px;transform:none}
   .arrow.prev{left:0}.arrow.next{left:56px;right:auto}
-  .stagewrap{padding-bottom:62px}
+  .stagewrap{padding-bottom:74px}
   .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rail{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -215,8 +215,8 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="hero"><div class="wrap">
 <p class="kick">Real2Sim · 数据流程 <span class="tag">即将开源</span></p>
-<h1>单杆 110 分，每一杆都从转播中重建</h1>
-<p class="lede">Real2Sim 把比赛视频还原到真实尺寸的球台上：每颗球走到哪里，什么时候碰到什么，落进哪个袋。镜头拍到的一律当作事实。导播切走时，由物理拟合画出缺失的一段，并与两端的检测结果接上。你可以在下面逐杆回看，也可以让它自动播放。</p>
+<h1>单杆 118 分，每一杆都从转播中重建</h1>
+<p class="lede">Real2Sim 把比赛视频还原到真实尺寸的球台上：每颗球走到哪里，什么时候碰到什么，落进哪个袋。对每一杆，它会找出能解释镜头所见的那次击球。路线就是这次击球算出来的结果，圆圈是原始检测，量到哪里就画在哪里，两者吻合得如何一眼可见。你可以在下面逐杆回看，也可以让它自动播放。</p>
 </div></section>
 
 <section class="band" id="viewer" aria-label="单杆回放"><div class="wrap">
@@ -224,12 +224,12 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <h2>逐杆回看</h2>
 <div class="score">单杆得分 <b class="num" id="score">0</b></div>
 </div>
-<div class="rib" id="rib" role="tablist" aria-label="得分击球"></div>
+<div class="rib" id="rib" role="tablist" aria-label="这次单杆的每一杆"></div>
 
 <div class="stagewrap">
 <button class="arrow prev" id="prev" aria-label="上一杆"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="stage" id="stage">
-<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">转播画面 + 重建路线</span><div class="off" id="off">此时主机位不在球台上，这一段是补全的。</div><div class="load" id="load">正在加载单杆数据…</div></div>
+<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">转播画面 + 重建路线</span><div class="off" id="off">此时主机位不在球台上，这一段由物理算出。</div><div class="load" id="load">正在加载单杆数据…</div></div>
 <div class="pane" id="pt"><canvas id="ct"></canvas><span class="lab">真实尺寸球台，俯视</span></div>
 </div>
 <button class="arrow next" id="next" aria-label="下一杆"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -258,8 +258,8 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <div><h3>事件</h3><ul class="ev" id="i-ev"></ul></div>
 </div>
 <div class="legend">
-<span><i class="ln"></i>检测到的路线</span>
-<span><i class="ln d"></i>补全的路线（用物理，物理不成立时用几何）</span>
+<span><i class="ln"></i>路线，镜头拍到了球</span>
+<span><i class="ln d"></i>路线，镜头没拍到球</span>
 <span><i class="dm" style="background:var(--hit)"></i>碰球</span>
 <span><i class="dm" style="background:var(--cush)"></i>碰库</span>
 <span><i class="dm" style="background:var(--pot)"></i>落袋</span>
@@ -270,10 +270,10 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="sec" style="padding-top:64px"><div class="wrap">
 <h2>这次单杆的数字</h2>
 <div class="figs" id="figs">
-<div><b class="num" id="f-shots">32</b><span>次得分击球，凯伦·威尔逊对斯坦·穆迪，穆迪的单杆 110 分</span></div>
-<div><b id="f-seen">59<em>%</em></b><span>的球运动被主机位拍到，其余为补全</span></div>
-<div><b id="f-phys">31</b><span>杆能用物理拟合解释，并找到了对应的击球方式</span></div>
-<div><b id="f-flag">1</b><span>杆被标记：物理解释不了，因此保留检测到的几何轨迹</span></div>
+<div><b class="num" id="f-shots">36</b><span>杆，张安达对雷韦斯，世锦赛资格赛第三轮，单杆 118 分</span></div>
+<div><b id="f-seen">93<em>%</em></b><span>的路线有镜头检测可对照，其余为补全</span></div>
+<div><b id="f-near">3.7<em>毫米</em></b><span>是检测位置到路线的典型距离，十个里有一个超过 14 毫米</span></div>
+<div><b id="f-flag">2</b><span>杆被标记：没有击球能解释，因此只显示检测结果</span></div>
 </div>
 <h2 style="margin-top:72px">同一套流程，跑完整届世锦赛</h2>
 <div class="figs">
@@ -286,19 +286,19 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="sec"><div class="wrap">
 <h2>从视频到球台，一共五步</h2>
-<p class="sub">每一步交给下一步的结果都可以检查。检测和标定把球放到以米为单位的球台上，跟踪和分杆给出每颗球的路线。只有在什么都没拍到的地方，才由物理拟合说了算。</p>
+<p class="sub">每一步交给下一步的结果都可以检查。检测和标定把球放到以米为单位的球台上，跟踪和分杆说明哪颗球在什么时候到了哪里。最后，物理必须用一次击球把这些全部解释清楚。</p>
 <div class="flow">
 <div class="rail">
 <div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" stroke-dasharray="2 1.6"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="n">01</span><b>检测</b><p>在每一帧转播画面里找出球、球台关键点和记分牌。</p></div>
 <div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l4 14H3z"/><path d="M12 5v14M5 12h14"/></svg></span><span class="n">02</span><b>标定</b><p>不管哪个机位，都把像素换算成台面上的米。</p></div>
 <div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r=".6"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="9.5" r=".6"/><circle cx="19" cy="7" r="2.4"/></svg></span><span class="n">03</span><b>跟踪</b><p>把逐帧的检测连成每颗球的一条路线。</p></div>
 <div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 6l7 14 7-14"/><path d="M12 17.5l1.2 1.2-1.2 1.2-1.2-1.2z" fill="currentColor"/></svg></span><span class="n">04</span><b>分段</b><p>标出击球、每次碰球和碰库、落袋，以及所有球的停点。</p></div>
-<div class="stp ph"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M19.5 8.5A8.5 8.5 0 0 0 5 6.4"/><path d="M5 3.5v3h3"/><path d="M4.5 15.5A8.5 8.5 0 0 0 19 17.6"/><path d="M19 20.5v-3h-3"/></svg></span><span class="n">05</span><b>物理拟合</b><p>用 GPU 搜索角度、力量、左右塞和高低杆，直到模拟与画面吻合。</p></div>
+<div class="stp ph"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M19.5 8.5A8.5 8.5 0 0 0 5 6.4"/><path d="M5 3.5v3h3"/><path d="M4.5 15.5A8.5 8.5 0 0 0 19 17.6"/><path d="M19 20.5v-3h-3"/></svg></span><span class="n">05</span><b>物理拟合</b><p>用 GPU 搜索角度、力量、左右塞、高低杆，以及起始球位的细小误差，直到有一次击球吻合。</p></div>
 </div>
 <div class="branch">
 <div class="read">
 <h3>拍到的画实线，补全的画虚线</h3>
-<p>导播切走时，数据里的路线不会断：缺口会被补上，并与两端的检测结果接好，位置和速度都不跳变。</p>
+<p>导播切走或球员挡住镜头时，仍是同一次击球在继续：看不见的一段由它算出，位置和速度都不跳变。</p>
 <svg viewBox="0 0 560 120" role="img" aria-label="一条白球路线：拍到时为实线，镜头切走时为虚线，切回后又是实线，中途吃一次库">
 <rect x="1" y="1" width="558" height="118" rx="10" fill="#123a26" stroke="#2c4a3a"/>
 <line x1="1" y1="112" x2="559" y2="112" stroke="#3d2817" stroke-width="10"/>
@@ -316,22 +316,22 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <svg class="wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M75 0V30M25 30H75M25 30V64M75 30V64" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 <span class="q">有没有一次击球能解释镜头拍到的一切？</span>
 <div class="oc">
-<div class="o"><span class="k">有 · 通过</span><strong>31<small>/ 32 杆</small></strong><b>用物理补全缺口</b><p>以检测为准，拟合出的击球只画没拍到的部分。</p></div>
-<div class="o no"><span class="k">没有 · 标记</span><strong>1<small>/ 32 杆</small></strong><b>用几何补全缺口</b><p>依据碰撞点、库边反弹和匀减速补全，并标记这一杆。</p></div>
+<div class="o"><span class="k">能 · 整杆</span><strong>30<small>/ 36 杆</small></strong><b>路线全部由击球算出</b><p>这一杆的每条路线，不管有没有拍到，都来自同一次击球，碰球和碰库也一样。</p></div>
+<div class="o no"><span class="k">只能解释一段，或不能</span><strong>6<small>/ 36 杆</small></strong><b>对不上就停在那里</b><p>4 杆能解释到标明的时刻，2 杆完全不能。之后只显示检测结果。</p></div>
 </div>
 <svg class="wire2" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V34M75 0V34" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 </div>
 </div>
-<div class="out"><b>击球记录</b><span>每杆一条</span><div class="chips"><i>每颗动过的球都有完整路线</i><i>分类事件：碰球、碰库、落袋</i><i>没拍到的每一段都有标记</i></div></div>
+<div class="out"><b>击球记录</b><span>每杆一条</span><div class="chips"><i>击球：球速、左右塞、高低杆</i><i>分类事件：碰球、碰库、落袋</i><i>这次击球可信到哪一刻</i></div></div>
 </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
 <h2>我们对数据的承诺</h2>
 <div class="cols">
-<div><h3>拍到的就是事实</h3><p>绝不为了让物理更好看而挪动检测到的位置。是引擎迁就检测结果，不是反过来。</p></div>
-<div><h3>物理只补缺口</h3><p>切到特写、插入回放、球员挡住镜头，都会留下缺口。拟合出的击球把缺口补上，两端与拍到的部分接好。</p></div>
-<div><h3>对不上就标出来</h3><p>如果没有任何击球能解释检测结果，Real2Sim 会如实说明：保留几何轨迹，标记这一杆，不编一条更顺的路线。</p></div>
+<div><h3>检测结果保持原样</h3><p>回放中的圆圈就是原始测量，从不调整。路线与它们会有几毫米的差别，每一杆都标明差多少。</p></div>
+<div><h3>一次击球解释全部</h3><p>路线不是一颗球一颗球拼出来的。起始球位可以在检测误差内微调几毫米，出杆之后，球怎么走全由物理决定。</p></div>
+<div><h3>对不上就标出来</h3><p>如果没有任何击球能解释检测结果，Real2Sim 会如实说明：标记这一杆，只显示拍到的内容，不编一条更顺的路线。</p></div>
 </div>
 </div></section>
 
@@ -361,24 +361,24 @@ const T = ZH ? {
   ev: {ball_ball:'碰球',cushion:'碰库',pot:'落袋',bend:'变向'}, colon: '：', and: ' 与 ',
   pocket: p => `（${p.split('_').reverse().map(w => POCKET[w] || w).join('')}袋）`,
   title: (i, n) => `第 ${i} 杆，共 ${n} 杆`,
-  sub: (b, p, s) => `打进${b}，得 ${p} 分。单杆 ${s - p} → ${s}。`,
+  sub: (b, p, s) => !p ? `没有进球，单杆停在 ${s} 分。` : `打进${b}，得 ${p} 分。单杆 ${s - p} → ${s}。`,
   seen: v => `${v}% 被拍到`, fill: v => `${v}% 为补全`,
-  few: '这一杆的大部分时间，导播切走了。', part: '有一段运动不在主机位画面里。', most: '几乎全程都被拍到。',
-  ok: '通过', bad: '未通过，已标记', none: '未运行',
-  fit: (v, a, b) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。只用来补没拍到的部分。`,
-  miss: '找不到一次击球能很好地解释这些检测结果，所以保留检测到的几何轨迹，缺口用几何方法补全。',
-  play: '播放', pause: '暂停', chip: (i, b, s) => `第 ${i} 杆：${b}，单杆 ${s} 分`, fail: '单杆数据没有加载成功，请刷新重试。', sec: ' 秒'
+  few: '大部分运动没被检测到。', part2: '有一段运动没被检测到。', most: '几乎全程都有检测结果。',
+  ok: '整杆吻合', part: v => `吻合到第 ${v} 秒`, bad: '未找到吻合的击球，已标记', nofit: '没有可对照的路线。',
+  fit: (v, a, b, d) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。检测到的球距路线一般 ${d} 毫米。`,
+  miss: '没有一次击球能很好地解释这些检测结果，所以只显示拍到的位置。',
+  play: '播放', pause: '暂停', chip: (i, b, s) => `第 ${i} 杆：${b || '未进球'}，单杆 ${s} 分`, fail: '单杆数据没有加载成功，请刷新重试。', sec: ' 秒'
 } : {
   ev: {ball_ball:'contact',cushion:'cushion',pot:'pot'}, colon: ': ', and: ' and ',
   pocket: p => ` (${p.replace('_', ' ')})`,
   title: (i, n) => `Shot ${i} of ${n}`,
-  sub: (b, p, s) => `${b[0].toUpperCase() + b.slice(1)} potted, ${p} point${p > 1 ? 's' : ''}. Break ${s - p} → ${s}.`,
+  sub: (b, p, s) => !p ? `Nothing potted. The break ends on ${s}.` : `${b[0].toUpperCase() + b.slice(1)} potted, ${p} point${p > 1 ? 's' : ''}. Break ${s - p} → ${s}.`,
   seen: v => `${v}% detected`, fill: v => `${v}% filled in`,
-  few: 'The director was elsewhere for most of this shot.', part: 'Part of the motion happened off the main camera.', most: 'Almost everything was seen.',
-  ok: 'Accepted', bad: 'Rejected, shot flagged', none: 'Not run',
-  fit: (v, a, b) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. It fills only the unseen stretches.`,
-  miss: 'No strike explains these detections well enough, so the detected geometry is kept and gaps are filled by geometry.',
-  play: 'Play', pause: 'Pause', chip: (i, b, s) => `Shot ${i}: ${b}, break ${s}`, fail: 'Could not load the break data.', sec: ' s'
+  few: 'Most of the motion was not detected.', part2: 'Part of the motion was not detected.', most: 'Almost everything was detected.',
+  ok: 'Explains the whole shot', part: v => `Explains it up to ${v} s`, bad: 'No stroke found, shot flagged', nofit: 'There is no path to compare with here.',
+  fit: (v, a, b, d) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. Detected balls are typically ${d} mm from the path.`,
+  miss: 'No stroke explains these detections well enough, so only what was seen is shown.',
+  play: 'Play', pause: 'Pause', chip: (i, b, s) => `Shot ${i}: ${b || 'no pot'}, break ${s}`, fail: 'Could not load the break data.', sec: ' s'
 };
 const col = c => COL[c] || COL[String(c).split('_')[0]] || '#e0283c';
 const trail = c => String(c).startsWith('black') ? '#d8d8d8' : col(c);
@@ -510,20 +510,14 @@ function info() {
   const s = S(), n = D.shots.length, i = cur;
   $('i-title').textContent = T.title(i + 1, n);
   $('i-sub').textContent = T.sub(nice(s.ball), s.pts, s.score);
-  const sf = s.seen == null ? 1 : s.seen;
-  $('i-bar').style.width = (sf * 100).toFixed(0) + '%';
-  $('i-seen').textContent = T.seen((sf * 100).toFixed(0));
-  $('i-fill').textContent = T.fill((100 - sf * 100).toFixed(0));
-  $('i-seennote').textContent = sf < 0.35 ? T.few : sf < 0.8 ? T.part : T.most;
-  const F = s.phys;
-  if (F && F.ok && F.x) {
-    const [th, V, aa, bb] = F.x;
-    $('i-phys').innerHTML = `<span class="ok">${T.ok}</span>`;
-    $('i-physx').textContent = T.fit(V.toFixed(2), aa, bb);
-  } else if (F) {
-    $('i-phys').innerHTML = `<span class="bad">${T.bad}</span>`;
-    $('i-physx').textContent = T.miss;
-  } else { $('i-phys').textContent = T.none; $('i-physx').textContent = ''; }
+  const sf = s.seen;
+  $('i-bar').style.width = ((sf || 0) * 100).toFixed(0) + '%';
+  $('i-seen').textContent = sf == null ? '' : T.seen((sf * 100).toFixed(0));
+  $('i-fill').textContent = sf == null ? '' : T.fill((100 - sf * 100).toFixed(0));
+  $('i-seennote').textContent = sf == null ? T.nofit : sf < 0.35 ? T.few : sf < 0.8 ? T.part2 : T.most;
+  const F = s.fit;
+  $('i-phys').innerHTML = `<span class="${s.level === 'full' ? 'ok' : 'bad'}">${s.level === 'full' ? T.ok : F ? T.part((s.until - startT(s)).toFixed(1)) : T.bad}</span>`;
+  $('i-physx').textContent = F ? T.fit(F[0].toFixed(2), F[1], F[2], s.near) : T.miss;
   const ul = $('i-ev'); ul.replaceChildren();
   s.events.forEach(e => {
     const li = document.createElement('li'), bt = document.createElement('button');
@@ -556,12 +550,12 @@ function select(i, dir = 0, keepPlaying = false) {
   const st = $('stage'); st.classList.remove('swap-n', 'swap-p'); void st.offsetWidth;
   if (dir) st.classList.add(dir > 0 ? 'swap-n' : 'swap-p');
   const s = S();
-  vid.src = `/real2sim/shots/${s.id}.mp4`; vid.playbackRate = speed;
+  vid.src = `/real2sim/shots/${s.id}.mp4?v=118`; vid.playbackRate = speed;
   t = startT(s);
   vid.onloadedmetadata = () => { vid.currentTime = Math.max(0, t - s.t0); if (keepPlaying || playing) play(); draw(); };
   info(); draw();
   if (location.hash !== '#shot-' + (i + 1)) history.replaceState(null, '', '#shot-' + (i + 1));
-  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/shots/${nx.id}.mp4`; document.head.append(pre);
+  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/shots/${nx.id}.mp4?v=118`; document.head.append(pre);
 }
 
 function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? T.pause : T.play); }
@@ -610,18 +604,17 @@ fetch('/real2sim/data.json').then(r => r.json()).then(d => {
   const rib = $('rib');
   D.shots.forEach((s, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', T.chip(i + 1, nice(s.ball), s.score));
-    const dot = document.createElement('i'); dot.style.background = col(s.ball);
+    b.setAttribute('aria-label', T.chip(i + 1, s.ball && nice(s.ball), s.score));
+    const dot = document.createElement('i'); dot.style.background = s.ball ? col(s.ball) : 'transparent';
     const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
     b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
   });
   const seen = D.shots.filter(s => s.seen != null).map(s => s.seen);
   $('f-shots').textContent = D.shots.length;
   $('f-seen').innerHTML = Math.round(seen.reduce((a, b) => a + b, 0) / seen.length * 100) + '<em>%</em>';
-  const ok = D.shots.filter(s => s.phys && s.phys.ok).length;
-  $('f-phys').textContent = ok; $('f-flag').textContent = D.shots.length - ok;
+  $('f-flag').textContent = D.shots.filter(s => s.level === 'none').length;
   const m = /^#shot-(\d+)$/.exec(location.hash);
-  select(m ? Math.min(D.shots.length, +m[1]) - 1 : 14);
+  select(m ? Math.min(D.shots.length, +m[1]) - 1 : 9);
 }).catch(() => { $('load').textContent = T.fail; });
 }
 </script>
