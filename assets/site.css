@@ -1,0 +1,47 @@
+/* Shared by every page, in both languages: header, language switch, wordmark plates, Chinese typography. */
+.sitehead{background:#f7f5ef;border-bottom:1px solid #dedad0;color:#1a1a18}
+.sitehead .in{max-width:1200px;margin:0 auto;padding:16px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.sitehead .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.sitehead .brand img{height:34px;width:auto;display:block}
+.sitehead .brand span{font-size:13px;letter-spacing:.12em;color:#55534c;white-space:nowrap}
+.sitehead nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px}
+.sitehead nav a{color:#55534c;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.sitehead nav a:hover,.sitehead nav a[aria-current]{color:#1a1a18}
+.sitehead nav a[aria-current]{border-bottom-color:#1b5e2c}
+.sitehead .lang{font-size:14px;font-weight:500;line-height:1;color:#1b5e2c;text-decoration:none;border:1px solid #b9c7b8;border-radius:20px;padding:9px 15px;white-space:nowrap;transition:background .2s,color .2s}
+.sitehead .lang:hover{background:#1b5e2c;color:#f7f5ef}
+.sitehead a:focus-visible{outline:2px solid #1b5e2c;outline-offset:3px}
+
+/* project title plate: the wordmarks are drawn for a light ground */
+.plate{background:#f7f5ef;color:#1a1a18;padding:64px 0 60px}
+.plate h1{margin:0}
+.plate .mark{display:block;height:auto;max-width:100%}
+
+.beian a{color:inherit;text-decoration:none}
+.beian img{height:16px;width:auto;vertical-align:-3px;margin-right:4px}
+
+@media (max-width:860px){
+  .sitehead .in{padding:14px 20px}
+  .sitehead .brand img{height:28px}
+  .sitehead nav{order:3;width:100%;gap:4px 18px}
+  .plate{padding:44px 0 40px}
+}
+
+/* Chinese: sans headings with real weight, looser leading, no negative tracking */
+html[lang|=zh]{--zh:'PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans SC',sans-serif}
+html[lang|=zh] body,html[lang|=zh] .pg{font-family:'IBM Plex Sans',var(--zh);line-height:1.75}
+html[lang|=zh] :is(.display,.h1,.h2,h1,.sec h2,.ribhead h2,.f1-ph,.f1-h){font-family:'IBM Plex Sans',var(--zh);font-weight:600;letter-spacing:0;line-height:1.25}
+html[lang|=zh] :is(.h3,.facts b,.cols h3,.src h3,.read h3,.out > b,.lede.serif,.info .big){font-family:'IBM Plex Sans',var(--zh);font-weight:600;letter-spacing:0;line-height:1.4}
+html[lang|=zh] :is(.display,.h1){font-size:clamp(26px,7.6vw,66px)}
+html[lang|=zh] .h2{font-size:clamp(27px,3.3vw,40px)}
+html[lang|=zh] .sec h2{font-size:clamp(27px,3.3vw,40px)}
+html[lang|=zh] .h3{font-size:20px}
+html[lang|=zh] :is(.eyebrow,.kick,.k,.f1-k,.tag,.f1-time,.hl-n small,.reel .chip,.t tr.grp th,.mo,.soon){font-family:'IBM Plex Sans',var(--zh);letter-spacing:.02em;text-transform:none}
+html[lang|=zh] :is(.eyebrow,.k){font-size:14px}
+html[lang|=zh] :is(.map text,.fig .lb,.rl,.step .mono,.stp .n){font-family:'IBM Plex Sans',var(--zh)}
+html[lang|=zh] p.lede{text-align:justify}
+html[lang|=zh] #follow > div:last-child > a[href*="x.com"]{order:3}
+html[lang|=zh] :is(.serif,.lede){font-family:'IBM Plex Sans',var(--zh);letter-spacing:0}
+html[lang|=zh] .pg p.serif{font-size:clamp(22px,2.6vw,30px) !important;font-weight:500}
+html[lang|=zh] .col > .lede{font-size:clamp(21px,2.2vw,26px);font-weight:500;line-height:1.6}
+:is(.display,.h1,.h2,.sec h2){text-wrap:balance}

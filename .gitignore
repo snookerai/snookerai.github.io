@@ -1,2 +1,6 @@
 build/
 .DS_Store
+dist-cn/
+# drafts stay on this machine: this repository is public
+icon/备选稿/
+.claude/

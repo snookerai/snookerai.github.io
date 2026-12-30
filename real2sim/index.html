@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real2Sim: a whole break, rebuilt</title>
+<link rel="canonical" href="https://snookerai.github.io/real2sim/">
+<link rel="alternate" hreflang="en" href="https://snookerai.github.io/real2sim/">
+<link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/real2sim/">
+<link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/real2sim/">
 <meta name="claude:search" content="Real2Sim demo page from SnookerAI: an interactive viewer that replays all 32 scoring shots of one 110 snooker break, with the broadcast frame and reconstructed ball paths on the left and a metric top-down table on the right. Step through shots with arrows or the break ribbon, scrub each shot, and see which parts of every path were detected and which were filled in by a physics fit. Also explains the video-to-geometry pipeline.">
 <meta name="description" content="Real2Sim turns snooker broadcasts into metric table geometry. Step through every shot of a 110 break: detected paths, filled-in gaps and physics fits.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0a1511;--bg2:#0e1d17;--panel:#11241c;--line:#22382d;--ink:#f2efe6;--soft:#d2d9d3;--mute:#93a69b;--acc:#8fdaa3;--hit:#ffd166;--cush:#7bdcff;--pot:#ff8a7a;--phys:#b8acff}
 *{box-sizing:border-box;min-width:0}
@@ -19,12 +22,9 @@ a{color:inherit}
 .serif{font-family:Newsreader,Georgia,serif}
 .num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
-/* nav: cream strip, same as the homepage */
-.top{background:#f7f5ef;border-bottom:1px solid #dedad0}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.top img{height:32px;display:block}
-.top nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
-.top nav a{color:#55534c;text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:#1a1a18}
+/* header lines up with this page's wider column */
+header.sitehead .in{max-width:1280px;padding-left:32px;padding-right:32px}
+@media (max-width:980px){header.sitehead .in{padding-left:18px;padding-right:18px}}
 
 /* hero */
 .hero{padding:52px 0 34px}
@@ -201,12 +201,16 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:560px){.info{grid-template-columns:minmax(0,1fr)}.figs b{font-size:38px}.tm{width:auto}}
 @media (prefers-reduced-motion:reduce){.rail::after{animation:none;display:none}.node{transition:none}.stage.swap-n .pane,.stage.swap-p .pane{animation:none}.bar i{transition:none}}
 </style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a href="../" aria-label="SnookerAI home"><img src="assets/snookerai-logo.png" alt="SnookerAI"></a>
+<header class="sitehead">
+<div class="in">
+<a class="brand" href="../" aria-label="SnookerAI home"><img src="../assets/snookerai-logo.png" alt="SnookerAI" width="146" height="34"><!--zh:<span>斯诺克智能研究</span>--></a>
 <nav aria-label="Main"><a href="../">Home</a><a href="./" aria-current="page">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
-</div></header>
+<a class="lang" data-lang href="../zh/real2sim/" hreflang="zh-CN" lang="zh-CN">中文</a>
+</div>
+</header>
 
 <section class="hero"><div class="wrap">
 <p class="kick">Real2Sim · the data pipeline <span class="tag">Open source · coming</span></p>
@@ -332,7 +336,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 </div></section>
 
 <footer><div class="wrap">
-<div>SnookerAI · Real2Sim · zongzedu@zju.edu.cn<br>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</div>
+<div>SnookerAI · Real2Sim · <!--beian-->zongzedu@zju.edu.cn<br>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</div>
 <nav aria-label="Footer"><a href="../">Home</a><a href="../cuedynamic/">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
 </div><div class="wrap" style="margin-top:28px;display:block"><div id="follow"><div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px">Follow SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/x.svg" alt="QR code: SnookerAI on X" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/douyin.svg" alt="QR code: SnookerAI on Douyin" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音 Douyin</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/xiaohongshu.svg" alt="QR code: SnookerAI on Xiaohongshu (RedNote)" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书 RedNote</span></a></div></div></div>
 </footer>
@@ -342,10 +346,35 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 const $ = id => document.getElementById(id);
 const COL = {cue:'#ffffff',red:'#e0283c',yellow:'#f4c21b',green:'#22b04f',brown:'#9a6030',blue:'#2f74e0',pink:'#f7a1c4',black:'#141414'};
 const EVC = {ball_ball:'#ffd166',cushion:'#7bdcff',pot:'#ff8a7a'};
-const EVN = {ball_ball:'contact',cushion:'cushion',pot:'pot'};
+const ZH = document.documentElement.lang.startsWith('zh');
+const BALL = ZH ? {cue:'白球',red:'红球',yellow:'黄球',green:'绿球',brown:'棕球',blue:'蓝球',pink:'粉球',black:'黑球'} : {cue:'cue ball'};
+const POCKET = {left:'左',right:'右',top:'顶',middle:'中',baulk:'底'};
+const T = ZH ? {
+  ev: {ball_ball:'碰球',cushion:'碰库',pot:'落袋',bend:'变向'}, colon: '：', and: ' 与 ',
+  pocket: p => `（${p.split('_').reverse().map(w => POCKET[w] || w).join('')}袋）`,
+  title: (i, n) => `第 ${i} 杆，共 ${n} 杆`,
+  sub: (b, p, s) => `打进${b}，得 ${p} 分。单杆 ${s - p} → ${s}。`,
+  seen: v => `${v}% 被拍到`, fill: v => `${v}% 为补全`,
+  few: '这一杆的大部分时间，导播切走了。', part: '有一段运动不在主机位画面里。', most: '几乎全程都被拍到。',
+  ok: '通过', bad: '未通过，已标记', none: '未运行',
+  fit: (v, a, b) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。只用来补没拍到的部分。`,
+  miss: '找不到一次击球能很好地解释这些检测结果，所以保留检测到的几何轨迹，缺口用几何方法补全。',
+  play: '播放', pause: '暂停', chip: (i, b, s) => `第 ${i} 杆：${b}，单杆 ${s} 分`, fail: '单杆数据没有加载成功，请刷新重试。', sec: ' 秒'
+} : {
+  ev: {ball_ball:'contact',cushion:'cushion',pot:'pot'}, colon: ': ', and: ' and ',
+  pocket: p => ` (${p.replace('_', ' ')})`,
+  title: (i, n) => `Shot ${i} of ${n}`,
+  sub: (b, p, s) => `${b[0].toUpperCase() + b.slice(1)} potted, ${p} point${p > 1 ? 's' : ''}. Break ${s - p} → ${s}.`,
+  seen: v => `${v}% detected`, fill: v => `${v}% filled in`,
+  few: 'The director was elsewhere for most of this shot.', part: 'Part of the motion happened off the main camera.', most: 'Almost everything was seen.',
+  ok: 'Accepted', bad: 'Rejected, shot flagged', none: 'Not run',
+  fit: (v, a, b) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. It fills only the unseen stretches.`,
+  miss: 'No strike explains these detections well enough, so the detected geometry is kept and gaps are filled by geometry.',
+  play: 'Play', pause: 'Pause', chip: (i, b, s) => `Shot ${i}: ${b}, break ${s}`, fail: 'Could not load the break data.', sec: ' s'
+};
 const col = c => COL[c] || COL[String(c).split('_')[0]] || '#e0283c';
 const trail = c => String(c).startsWith('black') ? '#d8d8d8' : col(c);
-const nice = b => b === 'cue' ? 'cue ball' : String(b).split('_')[0];
+const nice = b => { const k = String(b).split('_')[0]; return BALL[k] || k; };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let D = null, cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
 const vid = $('vid'), cb = $('cb'), ct = $('ct'), bx = cb.getContext('2d'), tx = ct.getContext('2d');
@@ -458,7 +487,7 @@ function draw() {
   const f = Math.max(0, Math.min(1, (t - s.t0) / (b - s.t0)));
   $('fill').style.width = (f * 100) + '%'; $('knob').style.left = (f * 100) + '%';
   $('tl').value = Math.round(f * 1000);
-  $('tm').textContent = (t - startT(s) >= 0 ? '+' : '−') + Math.abs(t - startT(s)).toFixed(2) + ' s';
+  $('tm').textContent = (t - startT(s) >= 0 ? '+' : '−') + Math.abs(t - startT(s)).toFixed(2) + T.sec;
   drawBroadcast(); drawTable();
   for (const [i, li] of [...$('i-ev').children].entries()) li.firstChild.classList.toggle('past', s.events[i].t <= t);
 }
@@ -471,29 +500,29 @@ function setT(tt, seek = true) { const s = S(); t = Math.max(s.t0, Math.min(tEnd
 
 function info() {
   const s = S(), n = D.shots.length, i = cur;
-  $('i-title').textContent = `Shot ${i + 1} of ${n}`;
-  $('i-sub').textContent = `${s.ball[0].toUpperCase() + s.ball.slice(1)} potted, ${s.pts} point${s.pts > 1 ? 's' : ''}. Break ${s.score - s.pts} → ${s.score}.`;
+  $('i-title').textContent = T.title(i + 1, n);
+  $('i-sub').textContent = T.sub(nice(s.ball), s.pts, s.score);
   const sf = s.seen == null ? 1 : s.seen;
   $('i-bar').style.width = (sf * 100).toFixed(0) + '%';
-  $('i-seen').textContent = `${(sf * 100).toFixed(0)}% detected`;
-  $('i-fill').textContent = `${(100 - sf * 100).toFixed(0)}% filled in`;
-  $('i-seennote').textContent = sf < 0.35 ? 'The director was elsewhere for most of this shot.' : sf < 0.8 ? 'Part of the motion happened off the main camera.' : 'Almost everything was seen.';
+  $('i-seen').textContent = T.seen((sf * 100).toFixed(0));
+  $('i-fill').textContent = T.fill((100 - sf * 100).toFixed(0));
+  $('i-seennote').textContent = sf < 0.35 ? T.few : sf < 0.8 ? T.part : T.most;
   const F = s.phys;
   if (F && F.ok && F.x) {
     const [th, V, aa, bb] = F.x;
-    $('i-phys').innerHTML = '<span class="ok">Accepted</span>';
-    $('i-physx').textContent = `Ball speed ${V.toFixed(2)} m/s, ${aa >= 0 ? 'right' : 'left'} side ${Math.abs(aa).toFixed(2)} R, ${bb >= 0 ? 'top' : 'draw'} ${Math.abs(bb).toFixed(2)} R. It fills only the unseen stretches.`;
+    $('i-phys').innerHTML = `<span class="ok">${T.ok}</span>`;
+    $('i-physx').textContent = T.fit(V.toFixed(2), aa, bb);
   } else if (F) {
-    $('i-phys').innerHTML = '<span class="bad">Rejected, shot flagged</span>';
-    $('i-physx').textContent = 'No strike explains these detections well enough, so the detected geometry is kept and gaps are filled by geometry.';
-  } else { $('i-phys').textContent = 'Not run'; $('i-physx').textContent = ''; }
+    $('i-phys').innerHTML = `<span class="bad">${T.bad}</span>`;
+    $('i-physx').textContent = T.miss;
+  } else { $('i-phys').textContent = T.none; $('i-physx').textContent = ''; }
   const ul = $('i-ev'); ul.replaceChildren();
   s.events.forEach(e => {
     const li = document.createElement('li'), bt = document.createElement('button');
     const dm = document.createElement('i'); dm.className = 'd'; dm.style.background = EVC[e.k] || '#bbb';
     const tx2 = document.createElement('span');
-    tx2.textContent = (EVN[e.k] || e.k) + ': ' + e.b.map(nice).join(' and ') + (e.k === 'pot' && e.pocket ? ` (${e.pocket.replace('_', ' ')})` : '');
-    const tm = document.createElement('span'); tm.className = 'num'; tm.textContent = (e.t - startT(s)).toFixed(2) + ' s';
+    tx2.textContent = (T.ev[e.k] || e.k) + T.colon + e.b.map(nice).join(T.and) + (e.k === 'pot' && e.pocket ? T.pocket(e.pocket) : '');
+    const tm = document.createElement('span'); tm.className = 'num'; tm.textContent = (e.t - startT(s)).toFixed(2) + T.sec;
     bt.append(dm, tx2, tm); bt.onclick = () => { pause(); setT(e.t - 0.3); };
     li.append(bt); ul.append(li);
   });
@@ -519,15 +548,15 @@ function select(i, dir = 0, keepPlaying = false) {
   const st = $('stage'); st.classList.remove('swap-n', 'swap-p'); void st.offsetWidth;
   if (dir) st.classList.add(dir > 0 ? 'swap-n' : 'swap-p');
   const s = S();
-  vid.src = `shots/${s.id}.mp4`; vid.playbackRate = speed;
+  vid.src = `/real2sim/shots/${s.id}.mp4`; vid.playbackRate = speed;
   t = startT(s);
   vid.onloadedmetadata = () => { vid.currentTime = Math.max(0, t - s.t0); if (keepPlaying || playing) play(); draw(); };
   info(); draw();
   if (location.hash !== '#shot-' + (i + 1)) history.replaceState(null, '', '#shot-' + (i + 1));
-  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `shots/${nx.id}.mp4`; document.head.append(pre);
+  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/shots/${nx.id}.mp4`; document.head.append(pre);
 }
 
-function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? 'Pause' : 'Play'); }
+function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? T.pause : T.play); }
 function play() {
   const s = S(); if (t >= stopT(s) - 0.05) setT(startT(s));
   playing = true; setIcon(true); vid.playbackRate = speed; if (vid.readyState >= 1) seekVideo(t); const p = vid.play(); if (p) p.catch(() => {});
@@ -568,12 +597,12 @@ vid.onseeked = () => draw();
 const ro = new ResizeObserver(() => draw()); ro.observe($('stage'));
 window.addEventListener('hashchange', () => { const m = /^#shot-(\d+)$/.exec(location.hash); if (m && D && +m[1] - 1 !== cur) select(+m[1] - 1); });
 
-fetch('data.json').then(r => r.json()).then(d => {
+fetch('/real2sim/data.json').then(r => r.json()).then(d => {
   D = d; $('load').remove();
   const rib = $('rib');
   D.shots.forEach((s, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', `Shot ${i + 1}: ${s.ball}, break ${s.score}`);
+    b.setAttribute('aria-label', T.chip(i + 1, nice(s.ball), s.score));
     const dot = document.createElement('i'); dot.style.background = col(s.ball);
     const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
     b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
@@ -585,7 +614,7 @@ fetch('data.json').then(r => r.json()).then(d => {
   $('f-phys').textContent = ok; $('f-flag').textContent = D.shots.length - ok;
   const m = /^#shot-(\d+)$/.exec(location.hash);
   select(m ? Math.min(D.shots.length, +m[1]) - 1 : 14);
-}).catch(() => { $('load').textContent = 'Could not load the break data.'; });
+}).catch(() => { $('load').textContent = T.fail; });
 }
 </script>
 </body>

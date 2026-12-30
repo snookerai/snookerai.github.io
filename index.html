@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SnookerAI: an AI that sees, simulates and coaches snooker</title>
+<link rel="canonical" href="https://snookerai.github.io/">
+<link rel="alternate" hreflang="en" href="https://snookerai.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/">
 <meta name="description" content="SnookerAI turns snooker broadcasts into data (Real2Sim), data into physics (CueDynamic) and physics into shot choices (CueMind). SnookerBench, its first release, is open.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SnookerAI: an AI that sees, simulates and coaches snooker">
@@ -13,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 body{margin:0;background:#f7f5ef}
 .pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans','Noto Sans SC','PingFang SC',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -58,9 +62,9 @@ body{margin:0;background:#f7f5ef}
 .map{margin-top:56px}
 .map svg{display:block;width:100%;height:auto;overflow:visible}
 .map text{font-family:'IBM Plex Sans',system-ui,sans-serif}
-.map .nm{font-family:Newsreader,Georgia,serif;font-size:30px;fill:#f2efe6;letter-spacing:-.01em}
+.map .nm{font-family:Newsreader,Georgia,serif;font-size:31px;fill:#1a1a18;letter-spacing:-.01em}
 .map .mo{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em}
-.map .rl{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:#a9bcb0}
+.map .rl{font-family:'IBM Plex Mono',monospace;font-size:13px;fill:#4a4842}
 .map .ch{font-size:11.5px}
 .map .pl{font-size:14px;fill:#f2efe6;font-weight:500}
 .map .sb{font-size:12px;fill:#7f968a}
@@ -85,6 +89,7 @@ body{margin:0;background:#f7f5ef}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .pnum{display:block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#77736a}
 .pname{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:-.022em;margin:10px 0 0}
+.pmark{margin:18px 0 0;line-height:0}.pmark img{display:block;height:auto}
 .pline{font-size:20px;line-height:1.45;color:#3b3a35;margin:16px 0 0}
 .pg .more{display:inline-flex;font-size:15px;font-weight:500;color:#1b5e2c;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 .pg .more:hover{color:#1a1a18}
@@ -139,7 +144,7 @@ a.media:hover .go{background:#1b5e2c}
 @media (max-width:860px){
   .wrap{padding:0 20px}
   .h2{font-size:34px}
-  .pname{font-size:46px}
+  .pname{font-size:46px}.pmark img{width:min(300px,78vw)}
   .pline{font-size:17px}
   .ph{grid-template-columns:minmax(0,1fr)}
   .reel{border-radius:10px}
@@ -172,16 +177,16 @@ a.media:hover .go{background:#1b5e2c}
 
 img,video,svg{max-width:100%}
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="pg">
 
-<header style="background:#f7f5ef;border-bottom:1px solid #dedad0">
-<div class="wrap">
-<nav class="nav" aria-label="Main">
-<a href="./"><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:34px;width:auto;display:block"></a>
-<div class="links"><a href="real2sim/">Real2Sim</a><a href="cuedynamic/">CueDynamic</a><a href="cuemind/">CueMind</a><a href="snookerbench/">SnookerBench</a><a href="#team">Team</a><a href="https://github.com/snookerai">GitHub</a></div>
-</nav>
+<header class="sitehead">
+<div class="in">
+<a class="brand" href="./" aria-label="SnookerAI home"><img src="assets/snookerai-logo.png" alt="SnookerAI" width="146" height="34"><!--zh:<span>斯诺克智能研究</span>--></a>
+<nav aria-label="Main"><a href="real2sim/">Real2Sim</a><a href="cuedynamic/">CueDynamic</a><a href="cuemind/">CueMind</a><a href="snookerbench/">SnookerBench</a><a href="#team">Team</a><a href="https://github.com/snookerai">GitHub</a></nav>
+<a class="lang" data-lang href="zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
 </div>
 </header>
 
@@ -252,10 +257,11 @@ img,video,svg{max-width:100%}
 <rect x="200" y="96" width="36" height="66" fill="url(#scan)"><animate attributeName="x" values="196;380;380" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/></rect>
 </g>
 <circle cx="262" cy="148" r="4.5" fill="#f2efe6"/><circle cx="318" cy="120" r="4" fill="#c22a32"/><circle cx="336" cy="138" r="4" fill="#1f4fb8"/>
-<text x="224" y="210" class="nm">Real2Sim</text>
-<text x="224" y="236" class="rl">video → strokes</text>
-<rect x="224" y="252" width="98" height="22" rx="11" fill="none" stroke="#8fdaa3" stroke-opacity=".5"/>
-<text x="273" y="267" text-anchor="middle" class="ch" fill="#8fdaa3">open soon</text>
+<path d="M204 176H414V270A18 18 0 0 1 396 288H222A18 18 0 0 1 204 270Z" fill="#f7f5ef"/>
+<text x="224" y="217" class="nm">Real2Sim</text>
+<text x="224" y="241" class="rl">video → strokes</text>
+<rect x="224" y="254" width="98" height="22" rx="11" fill="none" stroke="#1b5e2c" stroke-opacity=".45"/>
+<text x="273" y="269" text-anchor="middle" class="ch" fill="#1b5e2c">open soon</text>
 </a>
 
 <!-- 02 CueDynamic -->
@@ -269,10 +275,11 @@ img,video,svg{max-width:100%}
 <path id="p_mini" d="M500 146L530 124Q556 103 586 100Q604 99 612 116L632 148" fill="none" stroke="#7bdcff" stroke-width="2" stroke-opacity=".9"/>
 <circle r="4.5" fill="#f2efe6" filter="url(#glow)"><animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="spline" keySplines=".2 .7 .3 1;0 0 1 1"><mpath href="#p_mini"/></animateMotion></circle>
 <circle cx="500" cy="146" r="4.5" fill="none" stroke="#f2efe6" stroke-opacity=".4"/>
-<text x="478" y="210" class="nm">CueDynamic</text>
-<text x="478" y="236" class="rl">strokes → physics</text>
-<rect x="478" y="252" width="98" height="22" rx="11" fill="none" stroke="#7bdcff" stroke-opacity=".5"/>
-<text x="527" y="267" text-anchor="middle" class="ch" fill="#7bdcff">open soon</text>
+<path d="M458 176H668V270A18 18 0 0 1 650 288H476A18 18 0 0 1 458 270Z" fill="#f7f5ef"/>
+<image href="assets/brand/cuedynamic.png" x="478" y="187" width="170" height="33"/>
+<text x="478" y="241" class="rl">strokes → physics</text>
+<rect x="478" y="254" width="98" height="22" rx="11" fill="none" stroke="#1b5e2c" stroke-opacity=".45"/>
+<text x="527" y="269" text-anchor="middle" class="ch" fill="#1b5e2c">open soon</text>
 </a>
 
 <!-- 03 CueMind -->
@@ -287,10 +294,11 @@ img,video,svg{max-width:100%}
 <path d="M748 150L838 118L872 140" fill="none" stroke="#b8acff" stroke-width="2.4" filter="url(#glow)" stroke-dasharray="140" stroke-dashoffset="140"><animate attributeName="stroke-dashoffset" values="140;140;0;0" keyTimes="0;.35;.7;1" dur="3.2s" repeatCount="indefinite"/></path>
 <circle cx="872" cy="140" r="7" fill="none" stroke="#b8acff" stroke-width="2"><animate attributeName="r" values="4;10;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
 <circle cx="748" cy="150" r="4.5" fill="#f2efe6"/>
-<text x="732" y="210" class="nm">CueMind</text>
-<text x="732" y="236" class="rl">physics → choices</text>
-<rect x="732" y="252" width="70" height="22" rx="11" fill="none" stroke="#b8acff" stroke-opacity=".5"/>
-<text x="767" y="267" text-anchor="middle" class="ch" fill="#b8acff">in-house</text>
+<path d="M712 176H922V270A18 18 0 0 1 904 288H730A18 18 0 0 1 712 270Z" fill="#f7f5ef"/>
+<image href="assets/brand/cuemind.svg" x="732" y="190" width="150" height="29"/>
+<text x="732" y="241" class="rl">physics → choices</text>
+<rect x="732" y="254" width="70" height="22" rx="11" fill="none" stroke="#1b5e2c" stroke-opacity=".45"/>
+<text x="767" y="269" text-anchor="middle" class="ch" fill="#1b5e2c">in-house</text>
 </a>
 
 <!-- uses -->
@@ -337,7 +345,7 @@ img,video,svg{max-width:100%}
 
 <article class="part rv" id="cuedynamic">
 <div class="ph">
-<div><span class="pnum">02 · Physics</span><h2 class="pname">CueDynamic</h2><p class="pline">Our physics engine and match arena.</p></div>
+<div><span class="pnum">02 · Physics</span><h2 class="pmark"><img src="assets/brand/cuedynamic.png" alt="CueDynamic" width="372" height="72"></h2><p class="pline">Our physics engine and match arena.</p></div>
 <a class="more" href="cuedynamic/">What is coming →</a>
 </div>
 <figure class="reel">
@@ -353,7 +361,7 @@ img,video,svg{max-width:100%}
 
 <article class="part rv" id="cuemind">
 <div class="ph">
-<div><span class="pnum">03 · Decision</span><h2 class="pname">CueMind</h2><p class="pline">Every stroke played out. The good ones kept.</p></div>
+<div><span class="pnum">03 · Decision</span><h2 class="pmark"><img src="assets/brand/cuemind.svg" alt="CueMind" width="346" height="66"></h2><p class="pline">Every stroke played out. The good ones kept.</p></div>
 <a class="more" href="cuemind/">See one shot, explained →</a>
 </div>
 <figure class="media fig" style="margin-left:0;margin-right:0">
@@ -365,7 +373,6 @@ img,video,svg{max-width:100%}
 <span><i style="background:#b8acff"></i>routes that leave a red</span>
 <span><i style="background:rgba(184,172,255,.4)"></i>other strokes that pot the brown</span>
 </div>
-</div>
 </article>
 
 </div>
@@ -374,7 +381,7 @@ img,video,svg{max-width:100%}
 <section class="sb" id="snookerbench">
 <div class="wrap">
 <p class="kick">Open benchmark</p>
-<h2 class="h2" style="margin-top:14px">SnookerBench</h2>
+<h2 class="pmark"><img src="snookerbench/assets/snookerbench-logo.png" alt="SnookerBench" width="416" height="68"></h2>
 <p class="pline" style="max-width:640px">Vision-language models still read a stroke worse than semi-professional players.</p>
 <div class="stats">
 <div><b>175</b><span>World Championship broadcasts</span></div>
@@ -412,7 +419,7 @@ img,video,svg{max-width:100%}
 <section class="sec" id="team">
 <div class="wrap">
 <p class="kick">Team</p>
-<h2 class="h2" style="margin-top:14px">People</h2>
+<h2 class="h2" style="margin-top:14px">Four people from Zhejiang University</h2>
 <div class="team">
 <div><span class="h3">Zongze Du</span><a href="https://duzongze.com">duzongze.com</a></div>
 <div><span class="h3">Jiuhe Shu</span><a href="https://hello3x3.github.io">hello3x3.github.io</a></div>
@@ -430,7 +437,7 @@ img,video,svg{max-width:100%}
 <div><h4>Contact</h4><ul><li><a href="https://github.com/snookerai">github.com/snookerai</a></li><li><a href="https://www.modelscope.cn/organization/snookerai">ModelScope</a></li><li><a href="mailto:zongzedu@zju.edu.cn">zongzedu@zju.edu.cn</a></li></ul></div>
 </div>
 <div style="margin-top:44px"><div id="follow"><div style="font-size:13px;font-weight:500;color:#8a9c90;margin:0 0 14px">Follow SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="assets/follow/x.svg" alt="QR code: SnookerAI on X" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="assets/follow/douyin.svg" alt="QR code: SnookerAI on Douyin" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音 Douyin</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="assets/follow/xiaohongshu.svg" alt="QR code: SnookerAI on Xiaohongshu (RedNote)" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书 RedNote</span></a></div></div></div>
-<p style="margin:44px 0 0;font-size:13px;color:#8a9c90">© 2026 SnookerAI · Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</p>
+<p style="margin:44px 0 0;font-size:13px;color:#8a9c90">© 2026 SnookerAI · <!--beian-->Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</p>
 </div>
 </footer>
 

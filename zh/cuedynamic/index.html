@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CueDynamic：即将发布</title>
+<link rel="canonical" href="https://snookerai.github.io/zh/cuedynamic/">
+<link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuedynamic/">
+<link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuedynamic/">
+<link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuedynamic/">
+<meta name="description" content="CueDynamic 是 SnookerAI 的物理引擎，用真实击球拟合而成，即将发布。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CueDynamic：即将发布">
+<meta property="og:description" content="CueDynamic 是 SnookerAI 的物理引擎，用真实击球拟合而成，即将发布。">
+<meta property="og:url" content="https://snookerai.github.io/zh/cuedynamic/">
+<meta property="og:image" content="https://snookerai.github.io/assets/real2sim-still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+body{margin:0;background:#091510}
+.pg{background:#091510;color:#f2efe6;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.pg a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box;width:100%}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.nav .links{display:flex;flex-wrap:wrap;gap:26px;font-size:14px}
+.nav .links a{color:#55534c;text-decoration:none}.nav .links a:hover{color:#1a1a18}
+.hero{flex:1;position:relative;overflow:hidden;padding:56px 0 96px}
+.hero::before{content:'';position:absolute;left:50%;top:-20%;width:1300px;height:900px;margin-left:-650px;background:radial-gradient(closest-side,rgba(60,150,190,.18),transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.kick{font-size:14px;font-weight:500;color:#1b5e2c;margin:0}
+.h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.98;letter-spacing:-.03em;margin:18px 0 0}
+.soon{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-size:15px;font-weight:500;color:#1b5e2c;border:1px solid #b9c7b8;border-radius:24px;padding:8px 18px}
+.soon i{width:8px;height:8px;border-radius:50%;background:#c70000;box-shadow:0 0 0 0 rgba(199,0,0,.5);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(199,0,0,.5)}100%{box-shadow:0 0 0 12px rgba(199,0,0,0)}}
+.arena{margin:0}.arena video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#07080a}
+.arena figcaption{margin-top:14px;font-size:14px;color:#a9b8ad}
+.lede{font-size:19px;line-height:1.6;color:#3b3a35;margin:30px 0 0;max-width:700px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px;border-top:1px solid #22382d;padding-top:26px}
+.facts b{display:block;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
+.facts p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#a9b8ad}
+.back{display:flex;flex-wrap:wrap;gap:12px;margin-top:52px}
+.pg .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:6px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #3d5a4b;color:#f2efe6;transition:border-color .2s}
+.pg .btn:hover{border-color:#8fdaa3}
+.pg .btn.p{background:#8fdaa3;color:#0d2016;border-color:#8fdaa3}
+.foot{border-top:1px solid #1d3127;color:#8a9c90;font-size:13px}
+.foot a{color:#d2dad3;text-decoration:none}.foot a:hover{color:#8fdaa3}
+@media (max-width:760px){.wrap{padding:0 20px}.facts{grid-template-columns:minmax(0,1fr)}.nav .links{gap:16px}.hero{padding:28px 0 64px}}
+@media (prefers-reduced-motion:reduce){.soon i{animation:none}}
+
+img,video,svg{max-width:100%}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="pg">
+
+<header class="sitehead">
+<div class="in">
+<a class="brand" href="/zh/" aria-label="SnookerAI 首页"><img src="/assets/snookerai-logo.png" alt="SnookerAI" width="146" height="34"><span>斯诺克智能研究</span></a>
+<nav aria-label="主导航"><a href="/zh/">首页</a><a href="/zh/real2sim/">Real2Sim</a><a href="/zh/cuedynamic/" aria-current="page">CueDynamic</a><a href="/zh/cuemind/">CueMind</a><a href="/zh/snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
+<a class="lang" data-lang href="/cuedynamic/" hreflang="en" lang="en">English</a>
+</div>
+</header>
+
+<section class="plate">
+<div class="wrap">
+<p class="kick">02 · 物理</p>
+<h1 style="margin-top:22px"><img class="mark" src="/assets/brand/cuedynamic.png" alt="CueDynamic" width="620" height="120"></h1>
+<p class="lede">SnookerAI 的物理引擎，用真实击球拟合而成。给它任意一个局面，它会算出球台上所有走得通的路线：规划时从中挑选，重建时以此核对。</p>
+<span class="soon"><i aria-hidden="true"></i>即将发布</span>
+</div>
+</section>
+
+<section class="hero">
+<div class="wrap">
+<figure class="arena">
+<video src="/assets/cuedynamic-shot24.mp4" poster="/assets/cuedynamic-shot24-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="2026 年世锦赛的一杆真实击球，由 Real2Sim 重建，在 CueDynamic 虚拟赛场中渲染"></video>
+<figcaption>2026 年世锦赛的一杆真实击球，由 Real2Sim 重建，在 CueDynamic 赛场中重放。</figcaption>
+</figure>
+
+<div class="facts">
+<div><b>从物理出发</b><p>球与台呢的摩擦、旋转衰减、吃库和球与球的碰撞，都从基本原理算起。</p></div>
+<div><b>用真实击球校准</b><p>用 Real2Sim 得到的真实击球收窄每个参数的范围，同时不违背物理规律。</p></div>
+<div><b>给出所有路线，不止一条</b><p>真实球台允许多少种打法，就给出多少种，不只给一个最优拟合。</p></div>
+</div>
+
+<div class="back">
+<a class="btn p" href="/zh/">返回首页</a>
+<a class="btn" href="/zh/real2sim/">看看 Real2Sim</a>
+<a class="btn" href="https://github.com/snookerai">在 GitHub 上关注</a>
+</div>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap" style="padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+<span>SnookerAI · zongzedu@zju.edu.cn</span>
+<span><a href="/zh/">首页</a> · <a href="/zh/cuemind/">CueMind</a> · <a href="/zh/snookerbench/">SnookerBench</a></span>
+</div>
+<div class="wrap" style="padding-bottom:30px"><div id="follow"><div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px">关注 SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/x.svg" alt="二维码：SnookerAI 的 X 账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/douyin.svg" alt="二维码：SnookerAI 的抖音账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/xiaohongshu.svg" alt="二维码：SnookerAI 的小红书账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书</span></a></div></div></div>
+</footer>
+
+</div>
+</body>
+</html>

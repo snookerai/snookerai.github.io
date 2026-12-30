@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="939 106 542 542" fill="#006842" fill-rule="evenodd" role="img" aria-label="CueMind"><title>CueMind</title><defs><linearGradient id="foresight-ink" gradientUnits="userSpaceOnUse" x1="984" y1="518" x2="1451" y2="235"><stop stop-color="#004D32"/><stop offset=".52" stop-color="#00834B"/><stop offset="1" stop-color="#1BB766"/></linearGradient></defs><g id="foresight-M">
+      <path fill="none" stroke="url(#foresight-ink)" stroke-width="24" stroke-linecap="round" d="M969 527V304A87 87 0 0 1 1131.344 260.5L1188.031 358.684A25.368 25.368 0 0 0 1231.969 358.684L1288.656 260.5A87 87 0 0 1 1451 304V527"/>
+      <path fill="none" stroke="url(#foresight-ink)" stroke-width="24" stroke-linecap="round" d="M1005 527V304A51 51 0 0 1 1100.167 278.5L1156.854 376.684A61.368 61.368 0 0 0 1263.146 376.684L1319.833 278.5A51 51 0 0 1 1415 304V527"/>
+      <path fill="none" stroke="url(#foresight-ink)" stroke-width="24" stroke-linecap="round" d="M1041 527V304A15 15 0 0 1 1068.99 296.5L1125.677 394.684A97.368 97.368 0 0 0 1294.323 394.684L1351.01 296.5A15 15 0 0 1 1379 304V527"/>
+    </g></svg>

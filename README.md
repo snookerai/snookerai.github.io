@@ -1,19 +1,36 @@
 # snookerai.github.io
 
-Official website and project showcase for SnookerAI, served by GitHub Pages.
+Official website and project showcase for SnookerAI, in English and Chinese.
 
-SnookerAI 官方网站与项目展示，通过 GitHub Pages 发布。
+SnookerAI 官方网站与项目展示，中英双语。
 
-| Path | Page |
-|---|---|
-| `index.html` | SnookerAI homepage |
-| `real2sim/` | Real2Sim: an interactive viewer for one whole 110 break |
-| `cuedynamic/` | CueDynamic (coming soon) |
-| `cuemind/` | CueMind: a one-shot demo and how the planner works |
-| `snookerbench/` | SnookerBench project page |
+| Site | Default | Other language | Published by |
+|---|---|---|---|
+| snookerai.github.io | English at `/` | Chinese at `/zh/` | GitHub Pages, on every push to `main` |
+| snookerai.cn | Chinese at `/` | English at `/en/` | copying `dist-cn/` to the server |
 
-The homepage, CueMind, CueDynamic and SnookerBench pages are static exports of design files kept outside this repository. `real2sim/` is a hand-written page that reads `data.json` and one short video per shot.
+## Editing
 
-External links on the SnookerBench page carry `data-link="..."` in `snookerbench/index.html`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
+The English pages (`index.html`, `real2sim/`, `cuedynamic/`, `cuemind/`, `snookerbench/`) are the only source of markup and numbers. `i18n/<page>.mjs` maps each piece of English text to Chinese.
+
+```
+node tools/build.mjs --todo   # list English text that has no Chinese yet
+node tools/build.mjs          # write zh/ (commit it)
+node tools/build.mjs --cn     # also write dist-cn/ for snookerai.cn
+node tools/serve.mjs dist-cn  # preview at http://localhost:4173
+```
+
+- Never edit `zh/` or `dist-cn/` by hand. The build stops when a text has no Chinese, or when a translation is no longer used.
+- `dist-cn/` adds what only snookerai.cn needs: the site name 斯诺克智能研究, the ICP and public-security filing numbers, and its own canonical links. Pages mark the place with `<!--beian-->`; `<!--zh:...-->` appears in Chinese only.
+- `assets/site.css` holds the shared header, the language switch and the Chinese typography. Fonts are self-hosted in `assets/fonts/`.
+- The interface strings of the Real2Sim viewer are in the `T` table inside `real2sim/index.html`.
+
+## Brand assets
+
+`icon/` holds the original wordmarks. The pages use web-sized copies: `assets/snookerai-logo.png`, `assets/brand/` and `snookerbench/assets/snookerbench-logo.png`. The wordmarks are drawn for a light ground, so always place them on one. CueMind uses the Foresight design; to switch, replace `assets/brand/cuemind.svg` and `cuemind-mark.svg` with another pair from `icon/CueMind/`.
+
+## Notes
+
+`real2sim/` reads `data.json` and one short video per shot. External links on the SnookerBench page carry `data-link="..."`. The paper is [arXiv:2612.28594](https://arxiv.org/abs/2612.28594).
 
 The footer of every page shows follow QR codes for X, Douyin and Xiaohongshu (`assets/follow/*.svg`). They point to permanent profile URLs keyed by each platform's user id; regenerate them with `brand-kit/tools/make_follow_qr.py` (kept outside this repository).

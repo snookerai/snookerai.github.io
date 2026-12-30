@@ -1,0 +1,17 @@
+export default {
+  'CueDynamic: coming soon': 'CueDynamic：即将发布',
+  'CueDynamic is the physics engine of SnookerAI, fitted to real strokes. Coming soon.': 'CueDynamic 是 SnookerAI 的物理引擎，用真实击球拟合而成，即将发布。',
+  'The physics engine of SnookerAI, fitted to real strokes. For any layout it returns every route the table allows: what a planner may choose from, and what a reconstruction has to agree with.': 'SnookerAI 的物理引擎，用真实击球拟合而成。给它任意一个局面，它会算出球台上所有走得通的路线：规划时从中挑选，重建时以此核对。',
+  'Coming soon': '即将发布',
+  "A real 2026 World Championship shot, rebuilt by Real2Sim and rendered in CueDynamic's match arena": '2026 年世锦赛的一杆真实击球，由 Real2Sim 重建，在 CueDynamic 虚拟赛场中渲染',
+  'A real 2026 World Championship shot, rebuilt by Real2Sim and replayed in the CueDynamic arena.': '2026 年世锦赛的一杆真实击球，由 Real2Sim 重建，在 CueDynamic 赛场中重放。',
+  'Start from physics': '从物理出发',
+  'Ball–cloth friction, spin decay, cushion and ball–ball contact, from first principles.': '球与台呢的摩擦、旋转衰减、吃库和球与球的碰撞，都从基本原理算起。',
+  'Fit to real strokes': '用真实击球校准',
+  'Strokes from Real2Sim narrow each parameter range without breaking the physics.': '用 Real2Sim 得到的真实击球收窄每个参数的范围，同时不违背物理规律。',
+  'Every route, not one': '给出所有路线，不止一条',
+  'As many feasible solutions as the real table allows, not a single best fit.': '真实球台允许多少种打法，就给出多少种，不只给一个最优拟合。',
+  'Back to SnookerAI': '返回首页',
+  'See Real2Sim': '看看 Real2Sim',
+  'Watch on GitHub': '在 GitHub 上关注',
+};

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SnookerBench: From Visual Perception to Physical Prediction</title>
+<link rel="canonical" href="https://snookerai.github.io/snookerbench/">
+<link rel="alternate" hreflang="en" href="https://snookerai.github.io/snookerbench/">
+<link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/snookerbench/">
+<link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/snookerbench/">
 <meta name="description" content="SnookerBench turns snooker broadcasts into pre-strike observations and event-annotated cue-ball routes, and evaluates vision-language models on planning and physical prediction.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SnookerBench: From Visual Perception to Physical Prediction">
@@ -13,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 body{margin:0;background:#f7f5ef}
 .pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans','Noto Sans SC','PingFang SC',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -190,6 +194,7 @@ video{max-width:100%}
   .tscroll table{min-width:680px}
 }
 </style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <!--
   External links. Each carries data-link="<name>"; search for it to change one.
@@ -202,13 +207,19 @@ video{max-width:100%}
 <body>
 <div class="pg">
 
-<header class="night">
+<header class="sitehead">
+<div class="in">
+<a class="brand" href="../" aria-label="SnookerAI home"><img src="../assets/snookerai-logo.png" alt="SnookerAI" width="146" height="34"><!--zh:<span>斯诺克智能研究</span>--></a>
+<nav aria-label="Main"><a href="../">Home</a><a href="../real2sim/">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="../cuemind/">CueMind</a><a href="./" aria-current="page">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></nav>
+<a class="lang" data-lang href="../zh/snookerbench/" hreflang="zh-CN" lang="zh-CN">中文</a>
+</div>
+</header>
+<div class="night">
 <div class="wrap">
-<nav class="nav" aria-label="SnookerBench">
-<a href="../" style="display:flex;align-items:center;gap:14px;text-decoration:none"><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;display:block"></a>
+<nav class="nav" aria-label="On this page" style="padding:14px 0;border-bottom:1px solid #dedad0;justify-content:center">
 <div class="links"><a href="#video">Video</a><a href="#results">Results</a><a href="#task">Task</a><a href="#pipeline">Data</a><a href="#models">Models</a><a href="#release">Release</a><a href="#cite">Cite</a><a href="https://github.com/snookerai/snookerbench">GitHub</a></div>
 </nav>
-<div style="padding:104px 0 72px;text-align:center;display:flex;flex-direction:column;align-items:center">
+<div style="padding:72px 0 72px;text-align:center;display:flex;flex-direction:column;align-items:center">
 <div class="eyebrow">Benchmark · December 2026</div>
 <h1 style="margin:28px 0 0;line-height:0"><img src="assets/snookerbench-logo.png" alt="SnookerBench" style="width:min(640px,80vw);height:auto;display:block"></h1>
 <p class="serif" style="margin:28px 0 0;font-size:34px;line-height:1.25;letter-spacing:-.012em;color:#1a1a18">From visual perception to physical prediction</p>
@@ -265,7 +276,7 @@ video{max-width:100%}
 <figcaption style="margin-top:18px;font-size:13px;line-height:1.55;color:#77736a;max-width:900px"><b style="color:#1a1a18;font-weight:500">Overview of SnookerBench.</b> Top: broadcast view changes and a replay around one stroke. Center: reference construction organizes aligned broadcast evidence into reference routes, while the model receives only a pre-strike image and task context. Right: evaluation separates start grounding and planning agreement from route prediction and physics checks.</figcaption>
 </figure>
 </div>
-</header>
+</div>
 
 <section class="col" style="padding-top:104px">
 <p class="lede">Broadcast sports footage links visual observations to action outcomes, but camera cuts and occlusions complicate stroke-level supervision.</p>
@@ -407,7 +418,7 @@ video{max-width:100%}
 <div class="stat"><div class="k">Evaluation</div><div class="n">256</div><div class="l">strokes from 17 games</div>
 <div class="split" title="142 direct, 90 one-cushion, 24 multi-cushion"><i style="flex:142;background:#1b5e2c"></i><i style="flex:90;background:#8c8778"></i><i style="flex:24;background:#cfcabd"></i></div>
 <div class="split-l"><span><b style="background:#1b5e2c"></b>142 direct</span><span><b style="background:#8c8778"></b>90 one-cushion</span><span><b style="background:#cfcabd"></b>24 multi</span></div></div>
-<div class="stat"><div class="k">Replay</div><div class="n">100%</div><div class="l">of reference routes replay deterministically in our simulator</div></div>
+<div class="stat"><div class="k">Replayable</div><div class="n">100%</div><div class="l">of reference routes replay deterministically in our simulator</div></div>
 <div class="stat"><div class="k"><a href="#camera" style="text-decoration:none">Camera study →</a></div><div class="n">1,073</div><div class="l">test segments, seven classes</div></div>
 </div>
 </section>
@@ -477,10 +488,10 @@ snookerbench-rebuild-images --manifest SnookerBench/test.jsonl SnookerBench/trai
 <div class="wrap" style="padding-top:56px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
 <div><img src="assets/snookerai-logo.png" alt="SnookerAI" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;max-width:260px;line-height:1.55">Research code, data and models for understanding snooker.</p></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Open</span><a href="./">SnookerBench</a><a href="https://github.com/snookerai/snooker-vlm">snooker-vlm</a><a href="https://modelscope.cn/organization/snookerai">ModelScope</a></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Contact</span><a href="https://github.com/snookerai">github.com/snookerai</a><a href="mailto:zongzedu@zju.edu.cn">zongzedu@zju.edu.cn</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Get in touch</span><a href="https://github.com/snookerai">github.com/snookerai</a><a href="mailto:zongzedu@zju.edu.cn">zongzedu@zju.edu.cn</a></div>
 </div>
 <div class="wrap" style="padding-bottom:32px"><div id="follow"><div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:#7a766c">Follow SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/x.svg" alt="QR code: SnookerAI on X" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/douyin.svg" alt="QR code: SnookerAI on Douyin" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音 Douyin</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/xiaohongshu.svg" alt="QR code: SnookerAI on Xiaohongshu (RedNote)" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书 RedNote</span></a></div></div></div>
-<div class="wrap" style="padding-bottom:36px"><div style="border-top:1px solid #dcd8cc;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px"><span>© 2026 SnookerAI</span><span>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</span></div></div>
+<div class="wrap" style="padding-bottom:36px"><div style="border-top:1px solid #dcd8cc;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px"><span>© 2026 SnookerAI<!--beian--></span><span>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.</span></div></div>
 </footer>
 
 </div>
