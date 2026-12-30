@@ -65,10 +65,10 @@ function finish(html, page, lang, site) {
     if (/^(?:[a-z]+:|#|\/\/)/i.test(u)) return u;
     const r = new URL(u, 'http://x' + dir);
     if (r.pathname.startsWith('/zh/') && PATHS.has(r.pathname.slice(3))) return u;          // the language switch, set below
-    return PATHS.has(r.pathname) ? prefix[lang] + r.pathname.slice(1) + r.hash : r.pathname + r.hash;
+    return PATHS.has(r.pathname) ? prefix[lang] + r.pathname.slice(1) + r.hash : r.pathname + r.search + r.hash;
   };
   const url = l => origin + prefix[l] + PAGES[page], other = lang === 'zh' ? 'en' : 'zh';
-  if (lang === 'zh') html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\.css">/, m => `<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2" as="font" type="font/woff2" crossorigin>\n${m}`);
+  if (lang === 'zh') html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\.css">/, m => `<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=2" as="font" type="font/woff2" crossorigin>\n${m}`);
   html = html.replace(/<!--beian-->/g, site === 'cn' ? BEIAN + ' · ' : '')
     .replace(/<!--zh:([\s\S]*?)-->/g, lang === 'zh' ? '$1' : '')
     .replace(/(<[^>]*?\s(?:href|src|poster)=")([^"]*)"/g, (m, a, u) => a + abs(u) + '"');
