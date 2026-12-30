@@ -3,7 +3,7 @@ export default {
   'SnookerBench turns snooker broadcasts into pre-strike observations and event-annotated cue-ball routes, and evaluates vision-language models on planning and physical prediction.': 'SnookerBench 把斯诺克转播整理成击球前的画面和带事件标注的白球路线，用来评测视觉语言模型的规划和物理预测能力。',
   'On this page': '本页目录',
   'Video': '视频', 'Results': '结果', 'Task': '任务', 'Data': '数据', 'Models': '模型', 'Release': '数据发布', 'Cite': '引用',
-  'Benchmark · December 2026': '评测基准 · 2026 年 12 月',
+  'Benchmark · 17 December 2026': '评测基准 · 2026 年 12 月 17 日',
   'From visual perception to physical prediction': '从视觉感知到物理预测',
   'Zhejiang University · The University of Hong Kong': '浙江大学 · 香港大学',
   'Overview of SnookerBench': 'SnookerBench 概览',
