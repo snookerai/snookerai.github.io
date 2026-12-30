@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {missing as missingGlyphs} from './fonts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = {home: '', real2sim: 'real2sim/', cuedynamic: 'cuedynamic/', cuemind: 'cuemind/', snookerbench: 'snookerbench/'};
@@ -67,6 +68,7 @@ function finish(html, page, lang, site) {
     return PATHS.has(r.pathname) ? prefix[lang] + r.pathname.slice(1) + r.hash : r.pathname + r.hash;
   };
   const url = l => origin + prefix[l] + PAGES[page], other = lang === 'zh' ? 'en' : 'zh';
+  if (lang === 'zh') html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\.css">/, m => `<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2" as="font" type="font/woff2" crossorigin>\n${m}`);
   html = html.replace(/<!--beian-->/g, site === 'cn' ? BEIAN + ' · ' : '')
     .replace(/<!--zh:([\s\S]*?)-->/g, lang === 'zh' ? '$1' : '')
     .replace(/(<[^>]*?\s(?:href|src|poster)=")([^"]*)"/g, (m, a, u) => a + abs(u) + '"');
@@ -102,6 +104,8 @@ for (const page of Object.keys(PAGES)) {
   out[page] = {src, zh};
 }
 if (todo) process.exit(0);
+const glyphs = await missingGlyphs();
+if (glyphs.length) { bad++; console.error(`## heading font lacks: ${glyphs.join('')}\n   run: node tools/fonts.mjs`); }
 if (bad) { console.error(`\nNot built: ${bad} text problem(s).`); process.exit(1); }
 
 for (const [page, {src, zh}] of Object.entries(out)) {
