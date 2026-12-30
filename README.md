@@ -24,6 +24,7 @@ node tools/serve.mjs dist-cn  # preview at http://localhost:4173
 - `dist-cn/` adds what only snookerai.cn needs: the site name 斯诺克智能研究, the ICP and public-security filing numbers, and its own canonical links. Pages mark the place with `<!--beian-->`; `<!--zh:...-->` appears in Chinese only.
 - `assets/site.css` holds the shared header, the language switch and the Chinese typography. Fonts are self-hosted in `assets/fonts/`.
 - Chinese headings use Noto Serif SC Bold (SIL Open Font License), cut down to the characters in use. When the build says the heading font lacks a character, run `node tools/fonts.mjs`.
+- The CueMind demos (`assets/cuemind-player.js`) play `cuemind/data/`, cut from the cuemind repo with `node tools/cuemind-data.mjs <cuemind repo>/docs/data`.
 - The interface strings of the Real2Sim viewer are in the `T` table inside `real2sim/index.html`.
 
 ## Brand assets

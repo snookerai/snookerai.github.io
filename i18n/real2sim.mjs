@@ -82,4 +82,9 @@ export default {
   'Trick shots and exhibitions': '花式球与表演赛',
   'Offline video of unusual, high-skill strokes that a match rarely shows: massé, swerve, long-range spin. They stretch the physics where broadcasts do not.': '比赛中少见的高难度击球视频：扎杆、弧线球、长距离旋转。它们能检验转播画面考验不到的物理。',
   'zongzedu@zju.edu.cn<br>Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.': 'zongzedu@zju.edu.cn<br>转播画面仅用于研究展示。本站与世界斯诺克巡回赛（WST）没有关联。',
+  'The same pipeline, a whole World Championship': '同一套流程，跑完整届世锦赛',
+  'visits to the table at the 2026 World Championship, qualifying included': '次上手，来自 2026 年世锦赛，含资格赛',
+  'strokes where the main camera saw the cue ball being struck': '杆，主机位拍到了出杆',
+  'of them explained by the physics, in full or from the strike up to a marked point': '杆能用物理解释：全程，或从出杆到标明的时刻',
+  'success rate when the strike was on camera; 11% when it was not, and we discard the rest instead of guessing': '的成功率，前提是拍到出杆；没拍到时只有 11%，其余直接放弃，不靠猜',
 };

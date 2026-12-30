@@ -178,6 +178,8 @@ a.media:hover .go{background:#1b5e2c}
 img,video,svg{max-width:100%}
 </style>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/cuemind-player.css">
+<script src="assets/cuemind-player.js" defer></script>
 </head>
 <body>
 <div class="pg">
@@ -337,9 +339,9 @@ img,video,svg{max-width:100%}
 </div>
 <a class="media" href="real2sim/"><img src="assets/real2sim-still.jpg" alt="Real2Sim reconstruction of one shot: broadcast frame with the cue ball's path drawn on it, and the same path on a top-down metric table"><span class="go">Step through a 110 break →</span></a>
 <div class="nums">
-<div><b>32</b><span>shots in one break</span></div>
-<div><b>59%</b><span>of the motion on camera</span></div>
-<div><b>31/32</b><span>explained by physics</span></div>
+<div><b>19,207</b><span>strokes rebuilt from the 2026 World Championship</span></div>
+<div><b>90%</b><span>of the strokes seen on camera now fit the physics</span></div>
+<div><b>5,742</b><span>visits to the table</span></div>
 </div>
 </article>
 
@@ -362,16 +364,11 @@ img,video,svg{max-width:100%}
 <article class="part rv" id="cuemind">
 <div class="ph">
 <div><span class="pnum">03 · Decision</span><h2 class="pmark"><img src="assets/brand/cuemind.svg" alt="CueMind" width="346" height="66"></h2><p class="pline">Every stroke played out. The good ones kept.</p></div>
-<a class="more" href="cuemind/">See one shot, explained →</a>
+<a class="more" href="cuemind/">See how it chooses →</a>
 </div>
-<figure class="media fig" style="margin-left:0;margin-right:0">
-<img src="assets/cuemind-routes-shot24.jpg" alt="The same position from above: the professional's real cue-ball route, a few simulated strokes that pot the brown and leave a red, and faint other strokes that also pot it">
-<span class="lb u" style="left:79.39%;top:49.39%">the pro's cue ball</span>
-</figure>
+<figure class="cm" data-cuemind="line" data-mini style="margin-top:36px"></figure>
 <div class="key">
-<span><i style="background:#7bdcff"></i>what the pro played</span>
-<span><i style="background:#b8acff"></i>routes that leave a red</span>
-<span><i style="background:rgba(184,172,255,.4)"></i>other strokes that pot the brown</span>
+<span>CueMind playing the line-up drill in our simulator: it picks every ball and every stroke.</span>
 </div>
 </article>
 
