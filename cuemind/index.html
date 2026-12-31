@@ -8,12 +8,12 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuemind/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuemind/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuemind/">
-<meta name="description" content="CueMind reads a snooker position, plays out thousands of strokes in the physics engine, and picks the one that should keep the visit going longest.">
+<meta name="description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CueMind: which shot, how to play it, and why">
-<meta property="og:description" content="CueMind reads a snooker position, plays out thousands of strokes in the physics engine, and picks the one that should keep the visit going longest.">
+<meta property="og:description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.">
 <meta property="og:url" content="https://snookerai.github.io/cuemind/">
-<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-visit.jpg">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-visit.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/cuemind-mark.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -55,7 +55,7 @@ body{margin:0;background:#f7f5ef}
 .flow .ar{animation:pulse 2.4s ease-in-out infinite}
 .flow .ar.d2{animation-delay:.6s}
 
-.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:40px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
 .uses p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3b3a35}
 
 .foot{background:#efece3;color:#6e6a61;font-size:13px;border-top:1px solid #dedad0;margin-top:120px}
@@ -77,8 +77,8 @@ img,video,svg{max-width:100%}
 .cm + .vcap{margin-top:16px}
 </style>
 <link rel="stylesheet" href="../assets/cuemind-player.css">
-<script src="../assets/cuemind-player.js" defer></script>
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<script src="../assets/cuemind-player.js?v=2" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=5">
 </head>
 <body>
 <div class="pg">
@@ -98,7 +98,7 @@ img,video,svg{max-width:100%}
 <p class="kick">The decision part of SnookerAI</p><span class="tag" style="color:#55534c">In-house</span>
 </div>
 <h1 class="h1" style="margin-top:16px;max-width:900px">Which shot, how to play it, and why.</h1>
-<p class="lede" style="margin-top:26px">CueMind reads a position, plays out thousands of strokes in the physics engine, and picks the one that should keep the visit going longest.</p>
+<p class="lede" style="margin-top:26px">CueMind reads a position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.</p>
 </div>
 </section>
 
@@ -106,7 +106,7 @@ img,video,svg{max-width:100%}
 <div class="wrap">
 
 <figure class="cm" data-cuemind="line tee cross colours"></figure>
-<p class="vcap">CueMind chooses every ball and every stroke itself. Small errors are added to each stroke, as a player would make them. Shown is the first of 16 tries at each layout, whether it cleared the table or not. Simulated, at double speed.</p>
+<p class="vcap">CueMind chooses every ball and every stroke itself. Small errors are added to each stroke, as a player would make them. Shown is the first of 48 tries at each layout, whether it cleared the table or not. Simulated, at double speed.</p>
 </div>
 </section>
 
@@ -123,32 +123,33 @@ img,video,svg{max-width:100%}
 <div class="wrap">
 <p class="kick">Why it is more than a guess</p>
 <h2 class="h2" style="margin-top:14px;max-width:880px">Physics says what is possible. Trying it out says what is good.</h2>
-<p class="body" style="margin-top:18px;max-width:740px">CueMind does not copy what a professional did. It tries the strokes the table allows, allows for the errors a player makes, and looks at what each one leaves.</p>
+<p class="body" style="margin-top:18px;max-width:740px">CueMind does not copy what a professional did. It learned by playing itself, and before every shot it still tries its ideas on the table.</p>
 <div class="steps">
-<div class="step rv"><span class="n">1</span><span class="h3">Try every stroke</span><p>CueMind takes the six likeliest pots and about a thousand strokes for each: speed, top or draw, and side. The CueDynamic engine plays every one of them out, collisions and cushions included.</p></div>
-<div class="step rv"><span class="n">2</span><span class="h3">Play them imperfectly</span><p>Nobody hits the ball perfectly. Each stroke is repeated with small errors in aim, speed and tip position, and the best ones up to a hundred times more. A plan that only works when struck perfectly drops out.</p></div>
-<div class="step rv"><span class="n">3</span><span class="h3">Look at what is left</span><p>A neural network, trained by letting CueMind play on from real match positions, estimates how many more points the table left behind is worth. The stroke with the highest average wins.</p></div>
+<div class="step rv"><span class="n">1</span><span class="h3">Name the strokes worth trying</span><p>CueMind takes the six likeliest pots. Each has about a thousand possible strokes: speed, top or draw, and side. A small neural network, taught only by CueMind's own play, names the 160 most promising, and a few random ones are added.</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">Play them imperfectly</span><p>The CueDynamic engine plays each of them out with small errors in aim, speed and tip position, because nobody hits the ball perfectly. The best ones are repeated up to about 200 times. A plan that only works when struck perfectly drops out.</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">Look at what is left</span><p>A second network estimates how many more points the table left behind is worth. It learned from the scores of whole visits CueMind played, from match positions and practice layouts. The stroke with the highest average wins.</p></div>
 </div>
 <div class="flow rv">
-<div class="b"><div class="v num">6,000</div><div class="l">strokes tried per position, roughly</div></div>
+<div class="b"><div class="v num">1,000</div><div class="l">strokes tried per position, roughly</div></div>
 <span class="ar" aria-hidden="true">→</span>
-<div class="b"><div class="v num">50.7</div><div class="l">points a visit on average, from 160 match positions</div></div>
+<div class="b"><div class="v num">58.9</div><div class="l">points a visit on average, from 160 match positions</div></div>
 <span class="ar d2" aria-hidden="true">→</span>
-<div class="b"><div class="v num">+12</div><div class="l">points a visit over our previous version, 38.5</div></div>
+<div class="b"><div class="v num">+19</div><div class="l">points a visit over our earlier program, 39.5</div></div>
 </div>
-<p class="body" style="margin-top:22px;max-width:760px">These scores come from our own simulator, with error sizes we assumed. They compare versions of CueMind and say nothing about how it would do against a person. It plans attacking shots only; safety play comes later.</p>
+<p class="body" style="margin-top:22px;max-width:760px">CueMind is still improving. The version before this one tried every stroke, about 6,000 a position, and scored 59.2, which is level; naming strokes first cuts a choice from 1.6 to 1.2 seconds. These scores come from our own simulator, with error sizes we assumed. They compare versions of CueMind and say nothing about how it would do against a person. It plans attacking shots only, no safety play yet.</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">Where it goes</p>
-<h2 class="h2" style="margin-top:14px">On the broadcast, and at the practice table.</h2>
+<p class="kick">Who it is for</p>
+<h2 class="h2" style="margin-top:14px">For players, learners and viewers.</h2>
 <div class="uses">
-<div class="rv"><span class="h3">Live broadcast</span><p>Before the player strikes, show viewers the likely shot, the route the cue ball will take and where it should finish. After the shot, compare it with what the player chose.</p></div>
-<div class="rv"><span class="h3">Coaching</span><p>Film a practice session and get each shot back with the stroke CueMind would play, the cue action it needs, and where it leaves the cue ball.</p></div>
+<div class="rv"><span class="h3">Players</span><p>Review a match or a practice session shot by shot: what was played, what CueMind would play from the same position, and where each leaves the cue ball.</p></div>
+<div class="rv"><span class="h3">Learners</span><p>See which ball to take, how hard to hit it and where to strike the cue ball, then watch the stroke played out before trying it.</p></div>
+<div class="rv"><span class="h3">Viewers</span><p>Before the player strikes, show the likely shot, the route of the cue ball and where it should finish. After the shot, compare it with what the player chose.</p></div>
 </div>
-<p class="body" style="margin-top:40px;max-width:760px">CueMind is the one part of SnookerAI we keep in-house. It stands on Real2Sim for data and CueDynamic for physics, which are being opened, and on SnookerBench, which is public.</p>
+<p class="body" style="margin-top:40px;max-width:760px">These are the uses we are building towards; none is a product you can buy yet. CueMind stands on Real2Sim for match data and on CueDynamic for physics.</p>
 </div>
 </section>
 

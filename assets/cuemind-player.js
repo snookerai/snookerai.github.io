@@ -6,12 +6,12 @@ const COL = {cue: '#fbfaf2', yellow: '#f4cf2b', green: '#12a150', brown: '#8a5a3
 const PK = {BL: [0, 0], BR: [0, W], ML: [L / 2, 0], MR: [L / 2, W], TL: [L, 0], TR: [L, W]};
 const T = zh ? {
   drill: {line: '蛇彩', tee: 'T 字球形', cross: 'X 形球堆', colours: '黑球叫黄球清彩'}, ball: {yellow: '黄球', green: '绿球', brown: '咖啡球', blue: '蓝球', pink: '粉球', black: '黑球', red: '红球'},
-  pot: (b, m) => `${b}进${m ? '中袋' : '底袋'}`, act: ['低杆', '定杆', '高杆'], side: ['左塞', '右塞'], sep: '，', shot: (a, b) => `第 ${a} / ${b} 杆`, end: {cleared: '清台', miss: '失误'},
+  pot: (b, m) => `${b}进${m ? '中袋' : '底袋'}`, act: ['低杆', '定杆', '高杆'], side: ['左塞', '右塞'], sep: '，', shot: (a, b) => `第 ${a} / ${b} 杆`, end: {cleared: '清台', miss: '失误', 'no pot': '没有可进的球'},
   play: '播放', pause: '暂停', prev: '上一杆', next: '下一杆', again: '再放一次', seek: '第几杆', table: '球台俯视图', score: '得分', wait: '正在载入…', fail: '没有载入成功，请刷新页面。', them: p => p, us: 'CueMind',
-  who: {'Zhao Xintong': '赵心童', 'Zhang Anda': '张安达', 'Elliot Slessor': '斯莱瑟', 'Mark Allen': '马克·艾伦', 'Wang Xinbo': '王欣博'}
+  who: {'Zhao Xintong': '赵心童', 'Zhang Anda': '张安达', 'Elliot Slessor': '斯莱瑟', 'Mark Allen': '马克·艾伦', 'Wu Yize': '吴宜泽', 'Jak Jones': '杰克·琼斯'}
 } : {
   drill: {line: 'Line-up', tee: 'T', cross: 'X', colours: 'Colours'}, ball: {},
-  pot: (b, m) => `${b[0].toUpperCase() + b.slice(1)} to the ${m ? 'middle' : 'corner'}`, act: ['draw', 'stun', 'follow'], side: ['left side', 'right side'], sep: ', ', shot: (a, b) => `Shot ${a} of ${b}`, end: {cleared: 'table cleared', miss: 'missed'},
+  pot: (b, m) => `${b[0].toUpperCase() + b.slice(1)} to the ${m ? 'middle' : 'corner'}`, act: ['draw', 'stun', 'follow'], side: ['left side', 'right side'], sep: ', ', shot: (a, b) => `Shot ${a} of ${b}`, end: {cleared: 'table cleared', miss: 'missed', 'no pot': 'no pot left on'},
   play: 'Play', pause: 'Pause', prev: 'Previous shot', next: 'Next shot', again: 'Play again', seek: 'Shot', table: 'The table from above', score: 'Points', wait: 'Loading…', fail: 'This did not load. Please refresh the page.', them: p => p, us: 'CueMind', who: {}
 };
 const kind = n => n === 'cue_ball' ? 'cue' : n.startsWith('red') ? 'red' : n;
@@ -19,7 +19,7 @@ const stroke = ([v, k, q]) => [`${v.toFixed(1)} m/s`, T.act[k < -.3 ? 0 : k < .3
 const potText = s => T.pot(T.ball[kind(s.ball)] || kind(s.ball), s.pocket[0] === 'M');
 const length = s => Math.max(...Object.values(s.track).map(p => p.length));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const load = f => fetch(new URL(f + '.json', BASE)).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+const load = f => fetch(new URL(f + '.json?v=2', BASE)).then(r => { if (!r.ok) throw Error(f); return r.json(); });
 
 function draw(c, s, k, route) {                        // k: position in the track, in steps; null: before the stroke
   const g = c.getContext('2d'), w = c.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2), M = w * .032, K = (w - 2 * M) / L, h = W * K + 2 * M;

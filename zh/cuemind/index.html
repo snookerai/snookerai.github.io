@@ -8,16 +8,16 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuemind/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuemind/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuemind/">
-<meta name="description" content="CueMind 读懂局面，在物理引擎里试打几千种杆法，选出最有机会一直打下去的那一杆。">
+<meta name="description" content="CueMind 读懂局面，在物理引擎里试打约一千种杆法，选出后面最能得分的那一杆。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CueMind：打哪颗，怎么打，为什么">
-<meta property="og:description" content="CueMind 读懂局面，在物理引擎里试打几千种杆法，选出最有机会一直打下去的那一杆。">
+<meta property="og:description" content="CueMind 读懂局面，在物理引擎里试打约一千种杆法，选出后面最能得分的那一杆。">
 <meta property="og:url" content="https://snookerai.github.io/zh/cuemind/">
-<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-visit.jpg">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-visit.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/cuemind-mark.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=5" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 body{margin:0;background:#f7f5ef}
@@ -56,7 +56,7 @@ body{margin:0;background:#f7f5ef}
 .flow .ar{animation:pulse 2.4s ease-in-out infinite}
 .flow .ar.d2{animation-delay:.6s}
 
-.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:40px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
 .uses p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3b3a35}
 
 .foot{background:#efece3;color:#6e6a61;font-size:13px;border-top:1px solid #dedad0;margin-top:120px}
@@ -78,8 +78,8 @@ img,video,svg{max-width:100%}
 .cm + .vcap{margin-top:16px}
 </style>
 <link rel="stylesheet" href="/assets/cuemind-player.css">
-<script src="/assets/cuemind-player.js" defer></script>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<script src="/assets/cuemind-player.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <div class="pg">
@@ -99,7 +99,7 @@ img,video,svg{max-width:100%}
 <p class="kick">SnookerAI 的决策部分</p><span class="tag" style="color:#55534c">自研，不开源</span>
 </div>
 <h1 class="h1" style="margin-top:16px;max-width:900px">打哪颗，怎么打，为什么</h1>
-<p class="lede" style="margin-top:26px">CueMind 读懂局面，在物理引擎里试打几千种杆法，选出最有机会一直打下去的那一杆。</p>
+<p class="lede" style="margin-top:26px">CueMind 读懂局面，在物理引擎里试打约一千种杆法，选出后面最能得分的那一杆。</p>
 </div>
 </section>
 
@@ -107,7 +107,7 @@ img,video,svg{max-width:100%}
 <div class="wrap">
 
 <figure class="cm" data-cuemind="line tee cross colours"></figure>
-<p class="vcap">每一颗球、每一杆都由 CueMind 自己选。每次出杆都加了小误差，就像真人打球一样。每种球形试打 16 次，这里放的都是第一次，不管有没有清台。画面是模拟，两倍速播放。</p>
+<p class="vcap">每一颗球、每一杆都由 CueMind 自己选。每次出杆都加了小误差，就像真人打球一样。每种球形试打 48 次，这里放的都是第一次，不管有没有清台。画面是模拟，两倍速播放。</p>
 </div>
 </section>
 
@@ -124,32 +124,33 @@ img,video,svg{max-width:100%}
 <div class="wrap">
 <p class="kick">为什么它不是在猜</p>
 <h2 class="h2" style="margin-top:14px;max-width:880px">物理决定能打什么，试打才知道哪杆更好</h2>
-<p class="body" style="margin-top:18px;max-width:740px">CueMind 不照搬职业选手的打法。它把球台允许的杆法都试一遍，算上人会有的误差，再看每一杆打完留下什么局面。</p>
+<p class="body" style="margin-top:18px;max-width:740px">CueMind 不照搬职业选手的打法。它靠自己和自己打学会选杆，每次出杆前，还会把想法先在球台上试一遍。</p>
 <div class="steps">
-<div class="step rv"><span class="n">1</span><span class="h3">每种杆法都试</span><p>先找出最有把握的 6 条进球线路，每条约一千种杆法，力量、高低杆和左右塞各不相同。CueDynamic 引擎把每一种都完整打一遍，碰球和吃库都算在内。</p></div>
-<div class="step rv"><span class="n">2</span><span class="h3">带着误差再打</span><p>没有人每一杆都打得完美。每种杆法都会加上瞄准、力量和击球点的小误差重复打，表现最好的再多打一百多次。只有完美出杆才成立的方案会被淘汰。</p></div>
-<div class="step rv"><span class="n">3</span><span class="h3">看打完剩什么</span><p>让 CueMind 从真实比赛局面开始自己连续打，训练出一个神经网络，用来估计打完后的局面还能得多少分。平均得分最高的那一杆胜出。</p></div>
+<div class="step rv"><span class="n">1</span><span class="h3">先挑出值得试的杆法</span><p>先找出最有把握的 6 条进球线路。每条有大约一千种杆法，力量、高低杆和左右塞各不相同。一个小神经网络挑出最有希望的 160 种，再随机加几种。这个网络只从 CueMind 自己打的球里学习。</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">带着误差试打</span><p>没有人每一杆都打得完美，所以 CueDynamic 引擎试打时，会加上瞄准、力量和击球点的小误差。表现最好的几种最多重复约 200 次。只有完美出杆才成立的方案会被淘汰。</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">看打完剩什么</span><p>另一个神经网络估计打完后的局面还能得多少分。它学的是 CueMind 从比赛局面和练习球形开始，一直打到底的模拟得分。平均得分最高的那一杆胜出。</p></div>
 </div>
 <div class="flow rv">
-<div class="b"><div class="v num">6,000</div><div class="l">种杆法，每个局面大约试这么多</div></div>
+<div class="b"><div class="v num">1,000</div><div class="l">种杆法，每个局面大约试这么多</div></div>
 <span class="ar" aria-hidden="true">→</span>
-<div class="b"><div class="v num">50.7</div><div class="l">分，从 160 个比赛局面开始，平均每次上手得分</div></div>
+<div class="b"><div class="v num">58.9</div><div class="l">分，从 160 个比赛局面开始，平均每次上手得分</div></div>
 <span class="ar d2" aria-hidden="true">→</span>
-<div class="b"><div class="v num">+12</div><div class="l">分，比上一版的 38.5 分多出这么多</div></div>
+<div class="b"><div class="v num">+19</div><div class="l">分，比早先程序的 39.5 分多出这么多</div></div>
 </div>
-<p class="body" style="margin-top:22px;max-width:760px">这些分数来自我们自己的模拟，误差大小是假设的，只能用来比较 CueMind 的不同版本，不代表它和真人对打的水平。目前只考虑进攻，防守以后再做。</p>
+<p class="body" style="margin-top:22px;max-width:760px">CueMind 还在持续改进。上一版把每个局面约 6,000 种杆法全部试一遍，得 59.2 分，和这一版持平；先挑再试，选一杆的时间从 1.6 秒降到 1.2 秒。这些分数来自我们自己的模拟，误差大小是假设的，只能用来比较 CueMind 的不同版本，不代表它和真人对打的水平。目前只考虑进攻，还没有防守。</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">用在哪里</p>
-<h2 class="h2" style="margin-top:14px">在直播画面里，也在训练台边</h2>
+<p class="kick">为谁而做</p>
+<h2 class="h2" style="margin-top:14px">给球员、爱好者和观众</h2>
 <div class="uses">
-<div class="rv"><span class="h3">赛事直播</span><p>球员出杆之前，告诉观众他可能怎么打、白球会怎么走、停在哪里。出杆之后，再和球员的实际选择对比。</p></div>
-<div class="rv"><span class="h3">训练指导</span><p>拍下一次训练，每一杆都会得到反馈：CueMind 会怎么打、需要什么杆法、白球会停在哪里。</p></div>
+<div class="rv"><span class="h3">球员</span><p>逐杆复盘比赛或训练：自己怎么打，同样的局面 CueMind 会怎么打，两种打法各把白球留在哪里。</p></div>
+<div class="rv"><span class="h3">爱好者</span><p>看清该打哪颗球、用多大力、击白球哪里，先看一遍演示，再自己上手。</p></div>
+<div class="rv"><span class="h3">观众</span><p>球员出杆之前，告诉观众他可能怎么打、白球会怎么走、停在哪里。出杆之后，再和球员的实际选择对比。</p></div>
 </div>
-<p class="body" style="margin-top:40px;max-width:760px">CueMind 是 SnookerAI 中唯一不开源的部分。它的数据来自 Real2Sim，物理来自 CueDynamic，这两项正在走向开源；它依托的 SnookerBench 已经公开。</p>
+<p class="body" style="margin-top:40px;max-width:760px">这些是我们正在努力的方向，目前还没有可以购买的产品。CueMind 的比赛数据来自 Real2Sim，物理来自 CueDynamic。</p>
 </div>
 </section>
 

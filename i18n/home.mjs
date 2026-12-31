@@ -38,7 +38,7 @@ export default {
   'Step through the winning break →': '逐杆回看夺冠单杆 →',
   'Our physics engine and match arena.': '我们的物理引擎和虚拟赛场。',
   '03 · Decision': '03 · 决策',
-  'Every stroke played out. The good ones kept.': '每种打法都算一遍，只留下好的。',
+  'The promising strokes tried. The best one kept.': '先试有希望的杆法，再留下最好的一杆',
   'Open benchmark': '开源评测基准',
   'Vision-language models still read a stroke worse than semi-professional players.': '在看懂一杆球这件事上，视觉语言模型仍不如半职业球员。',
   'World Championship broadcasts': '段世锦赛转播录像',
