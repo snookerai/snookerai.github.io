@@ -8,12 +8,12 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuemind/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuemind/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuemind/">
-<meta name="description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.">
+<meta name="description" content="CueMind reads a snooker position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CueMind: which shot, how to play it, and why">
-<meta property="og:description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.">
+<meta property="og:description" content="CueMind reads a snooker position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.">
 <meta property="og:url" content="https://snookerai.github.io/cuemind/">
-<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-visit.jpg?v=2">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-film-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/cuemind-mark.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -75,10 +75,11 @@ body{margin:0;background:#f7f5ef}
 
 img,video,svg{max-width:100%}
 .cm + .vcap{margin-top:16px}
+.film{margin:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#04090a}
 </style>
 <link rel="stylesheet" href="../assets/cuemind-player.css">
-<script src="../assets/cuemind-player.js?v=2" defer></script>
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<script src="../assets/cuemind-player.js?v=3" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=6">
 </head>
 <body>
 <div class="pg">
@@ -98,15 +99,17 @@ img,video,svg{max-width:100%}
 <p class="kick">The decision part of SnookerAI</p><span class="tag" style="color:#55534c">In-house</span>
 </div>
 <h1 class="h1" style="margin-top:16px;max-width:900px">Which shot, how to play it, and why.</h1>
-<p class="lede" style="margin-top:26px">CueMind reads a position, tries about a thousand strokes in the physics engine, and picks the one that should score most from there.</p>
+<p class="lede" style="margin-top:26px">CueMind reads a position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.</p>
 </div>
 </section>
 
 <section class="hero">
 <div class="wrap">
+<figure class="film"><video src="assets/cuemind-film-en.mp4" poster="assets/cuemind-film-en.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="CueMind film, 39 seconds, with music: 16,521 real strokes from professional matches, many tables where three kinds of AI try strokes, 1,034 ways to play one position, a simulated visit of 113 points, and a player's route beside CueMind's"></video></figure>
+<p class="vcap" style="margin:16px 0 56px">The film, 39 seconds, with sound. Every route on the tables is real data: strokes rebuilt from the 2026 World Championship, or strokes tried by CueMind in the physics engine.</p>
 
 <figure class="cm" data-cuemind="line tee cross colours"></figure>
-<p class="vcap">CueMind chooses every ball and every stroke itself. Small errors are added to each stroke, as a player would make them. Shown is the first of 48 tries at each layout, whether it cleared the table or not. Simulated, at double speed.</p>
+<p class="vcap">CueMind chooses every stroke itself. In the line-up it takes the reds in order, as the drill is practised; elsewhere it also chooses the balls. Small errors are added to each stroke, as a player would make them. Shown is the first try at each layout, not the best one. Simulated, at double speed.</p>
 </div>
 </section>
 
@@ -122,21 +125,21 @@ img,video,svg{max-width:100%}
 <section class="sec">
 <div class="wrap">
 <p class="kick">Why it is more than a guess</p>
-<h2 class="h2" style="margin-top:14px;max-width:880px">Physics says what is possible. Trying it out says what is good.</h2>
-<p class="body" style="margin-top:18px;max-width:740px">CueMind does not copy what a professional did. It learned by playing itself, and before every shot it still tries its ideas on the table.</p>
+<h2 class="h2" style="margin-top:14px;max-width:880px">One to pot, one to land on, one in mind.</h2>
+<p class="body" style="margin-top:18px;max-width:740px">CueMind learned by playing itself, starting from positions in professional matches. Before every shot it still tries its ideas on the table, and follows the good ones further.</p>
 <div class="steps">
 <div class="step rv"><span class="n">1</span><span class="h3">Name the strokes worth trying</span><p>CueMind takes the six likeliest pots. Each has about a thousand possible strokes: speed, top or draw, and side. A small neural network, taught only by CueMind's own play, names the 160 most promising, and a few random ones are added.</p></div>
-<div class="step rv"><span class="n">2</span><span class="h3">Play them imperfectly</span><p>The CueDynamic engine plays each of them out with small errors in aim, speed and tip position, because nobody hits the ball perfectly. The best ones are repeated up to about 200 times. A plan that only works when struck perfectly drops out.</p></div>
-<div class="step rv"><span class="n">3</span><span class="h3">Look at what is left</span><p>A second network estimates how many more points the table left behind is worth. It learned from the scores of whole visits CueMind played, from match positions and practice layouts. The stroke with the highest average wins.</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">Play them imperfectly</span><p>The CueDynamic engine plays each of them out with small errors in aim, speed and tip position, because nobody hits the ball perfectly. The best ones are repeated up to about 200 times, and a plan that only works when struck perfectly drops out.</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">Think two balls further</span><p>The ten best ideas are played on. From where the balls come to rest, CueMind looks for the next ball and tries strokes for that one too. A second network then estimates what the third ball and the rest of the table are worth. The stroke with the highest average wins.</p></div>
 </div>
 <div class="flow rv">
 <div class="b"><div class="v num">1,000</div><div class="l">strokes tried per position, roughly</div></div>
 <span class="ar" aria-hidden="true">→</span>
-<div class="b"><div class="v num">58.9</div><div class="l">points a visit on average, from 160 match positions</div></div>
+<div class="b"><div class="v num">3</div><div class="l">balls planned before every stroke</div></div>
 <span class="ar d2" aria-hidden="true">→</span>
-<div class="b"><div class="v num">+19</div><div class="l">points a visit over our earlier program, 39.5</div></div>
+<div class="b"><div class="v num">113</div><div class="l">points in the line-up shown above, in 30 strokes</div></div>
 </div>
-<p class="body" style="margin-top:22px;max-width:760px">CueMind is still improving. The version before this one tried every stroke, about 6,000 a position, and scored 59.2, which is level; naming strokes first cuts a choice from 1.6 to 1.2 seconds. These scores come from our own simulator, with error sizes we assumed. They compare versions of CueMind and say nothing about how it would do against a person. It plans attacking shots only, no safety play yet.</p>
+<p class="body" style="margin-top:22px;max-width:760px">CueMind is still improving. The line-up is a single simulated try, with error sizes we assumed; it says nothing about how CueMind would do against a person. Until now the simulator also made shots with the rest too easy. We have corrected that, and will compare the versions again before we publish averages. It plans attacking shots only, no safety play yet.</p>
 </div>
 </section>
 

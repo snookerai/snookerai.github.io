@@ -1,13 +1,13 @@
 // Demo data for the CueMind player, cut out of the comparison data of the cuemind repo.
 //   node tools/cuemind-data.mjs <cuemind repo>/docs/data
-// Drills: the first of 48 tries of CueMind choosing its own balls, whatever its result. Positions: from test matches.
+// Drills: the first try at each layout, whatever its result. Positions: from test matches.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../cuemind/data'), SRC = process.argv[2];
 const read = f => JSON.parse(fs.readFileSync(path.join(SRC, f), 'utf8'));
 const PICK = [['Zhao Xintong', 'pink', 'BR', 11], ['Wu Yize', 'pink', 'BL', 3], ['Zhang Anda', 'blue', 'ML', 20], ['Mark Allen', 'blue', 'ML', 16], ['Jak Jones', 'black', 'BL', 14]];
-const BY = 'taught';                                      // the self-taught version
+const BY = 'plan';                                        // three balls ahead
 const Q = read('drills.json'), G = read('compare.json'), mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 fs.mkdirSync(OUT, {recursive: true});
 for (const k of ['line', 'tee', 'cross', 'colours']) {

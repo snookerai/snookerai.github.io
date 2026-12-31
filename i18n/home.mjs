@@ -38,7 +38,7 @@ export default {
   'Step through the winning break →': '逐杆回看夺冠单杆 →',
   'Our physics engine and match arena.': '我们的物理引擎和虚拟赛场。',
   '03 · Decision': '03 · 决策',
-  'The promising strokes tried. The best one kept.': '先试有希望的杆法，再留下最好的一杆',
+  'One to pot, one to land on, one in mind.': '打一，叫二，想三',
   'Open benchmark': '开源评测基准',
   'Vision-language models still read a stroke worse than semi-professional players.': '在看懂一杆球这件事上，视觉语言模型仍不如半职业球员。',
   'World Championship broadcasts': '段世锦赛转播录像',
@@ -64,6 +64,6 @@ export default {
   'of the strokes seen on camera now fit the physics': '的可见出杆能用物理解释',
   'visits to the table': '次上手',
   'See how it chooses →': '看它怎么选 →',
-  'CueMind playing the line-up drill in our simulator: it picks every ball and every stroke.': 'CueMind 在我们的模拟器里打蛇彩：每一颗球、每一杆都由它自己选。',
+  'CueMind playing the line-up drill in our simulator: it picks every stroke itself.': 'CueMind 在我们的模拟器里打蛇彩：每一杆怎么打，都由它自己选。',
 };
 export const keep = [/^(Zongze Du|Jiuhe Shu|Mingyu Liu|Yubo)$/, /^(duzongze\.com|hello3x3\.github\.io|mingyulau\.github\.io)$/];

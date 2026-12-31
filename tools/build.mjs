@@ -68,9 +68,10 @@ function finish(html, page, lang, site) {
     return PATHS.has(r.pathname) ? prefix[lang] + r.pathname.slice(1) + r.hash : r.pathname + r.search + r.hash;
   };
   const url = l => origin + prefix[l] + PAGES[page], other = lang === 'zh' ? 'en' : 'zh';
-  if (lang === 'zh') html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\.css">/, m => `<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=5" as="font" type="font/woff2" crossorigin>\n${m}`);
+  if (lang === 'zh') html = html.replace(/<link rel="stylesheet" href="[^"]*fonts\.css">/, m => `<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=6" as="font" type="font/woff2" crossorigin>\n${m}`);
   html = html.replace(/<!--beian-->/g, site === 'cn' ? BEIAN + ' · ' : '')
     .replace(/<!--zh:([\s\S]*?)-->/g, lang === 'zh' ? '$1' : '')
+    .replace(/cuemind-film-en\./g, `cuemind-film-${lang}.`)          // the film has its words in the picture
     .replace(/(<[^>]*?\s(?:href|src|poster)=")([^"]*)"/g, (m, a, u) => a + abs(u) + '"');
   // two attributes of one tag (src + poster) need a second pass
   html = html.replace(/(\sposter=")([^"]*)"/g, (m, a, u) => a + abs(u) + '"').replace(/(<video[^>]*?\ssrc=")([^"]*)"/g, (m, a, u) => a + abs(u) + '"');
