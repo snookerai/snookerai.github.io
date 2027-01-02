@@ -8,17 +8,17 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuemind/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuemind/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuemind/">
-<meta name="description" content="CueMind 读懂局面，在物理引擎里反复试打，每一杆都多想两步：打一颗，叫一颗，再想一颗。">
+<meta name="description" content="CueMind 看一个局面，在物理引擎里试上千种杆法，留下一种既能打进、又叫得到下一颗的。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CueMind：打哪颗，怎么打，为什么">
-<meta property="og:description" content="CueMind 读懂局面，在物理引擎里反复试打，每一杆都多想两步：打一颗，叫一颗，再想一颗。">
+<meta property="og:description" content="CueMind 看一个局面，在物理引擎里试上千种杆法，留下一种既能打进、又叫得到下一颗的。">
 <meta property="og:url" content="https://snookerai.github.io/zh/cuemind/">
-<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-film-zh.jpg">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-plan-zh.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/cuemind-mark.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2">
 <style>
 body{margin:0;background:#f7f5ef}
 .pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -47,14 +47,11 @@ body{margin:0;background:#f7f5ef}
 .step{padding:26px 28px 0 0;display:flex;flex-direction:column;gap:12px}
 .step .n{font-family:Newsreader,Georgia,serif;font-size:56px;line-height:1;color:#1b5e2c}
 .step p{margin:0;font-size:15.5px;line-height:1.65;color:#3b3a35}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:48px;background:#0f2219;color:#f2efe6;border-radius:14px;padding:30px}
-.flow .b{text-align:center}
-.flow .b .v{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1;letter-spacing:-.02em}
-.flow .b .l{margin-top:8px;font-size:13.5px;line-height:1.45;color:#b5c3b8}
-.flow .ar{color:#8fdaa3;font-size:22px}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-.flow .ar{animation:pulse 2.4s ease-in-out infinite}
-.flow .ar.d2{animation-delay:.6s}
+.bars{margin-top:36px;max-width:860px}
+.bars .row{display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:18px;align-items:center;padding:9px 0;font-size:16px}
+.bars i{display:block;height:20px;border-radius:0 3px 3px 0;background:#b9b4a6}.bars i.on{background:#1b5e2c}
+.bars b{font-weight:500;font-size:18px}
+.pg .vcap.dark{color:#6e6a61;margin-top:10px}
 
 .uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
 .uses p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3b3a35}
@@ -68,20 +65,16 @@ body{margin:0;background:#f7f5ef}
   .wrap{padding:0 20px}
   .h2{font-size:34px}
   .steps,.uses{grid-template-columns:minmax(0,1fr)}
-  .flow{grid-template-columns:minmax(0,1fr);text-align:center}
-  .flow .ar{transform:rotate(90deg)}
+  .bars .row{grid-template-columns:118px minmax(0,1fr) 50px;gap:12px;font-size:14.5px}
   .nav .links{gap:16px}
 }
-@media (prefers-reduced-motion:reduce){.rv,.flow .ar{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{animation:none}}
 
 img,video,svg{max-width:100%}
-.cm + .vcap{margin-top:16px}
 .vcap,.lede,.body,.step p,.uses p{text-wrap:pretty}
 .film{margin:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#04090a}
 </style>
-<link rel="stylesheet" href="/assets/cuemind-player.css">
-<script src="/assets/cuemind-player.js?v=3" defer></script>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <div class="pg">
@@ -101,45 +94,72 @@ img,video,svg{max-width:100%}
 <p class="kick">SnookerAI 的决策部分</p><span class="tag" style="color:#55534c">自研，不开源</span>
 </div>
 <h1 class="h1" style="margin-top:16px;max-width:900px">打哪颗，怎么打，为什么</h1>
-<p class="lede" style="margin-top:26px">CueMind 读懂局面，在物理引擎里反复试打，<br>每一杆都多想两步：打一颗，叫一颗，再想一颗。</p>
+<p class="lede" style="margin-top:26px">给 CueMind 一个局面，它会在我们的物理引擎里试上千种杆法，<br>留下一种打偏一点也能进、又叫得到下一颗的。</p>
 </div>
 </section>
 
 <section class="hero">
 <div class="wrap">
-<figure class="film"><video src="/cuemind/assets/cuemind-film-zh.mp4" poster="/cuemind/assets/cuemind-film-zh.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="CueMind 介绍片，39 秒，有配乐：16,521 杆真实的职业比赛球，三种 AI 在许多球台上试打，一个局面的 1,034 种打法，一次 113 分的模拟试打，以及球员和 CueMind 的走位对比"></video></figure>
-<p class="vcap" style="margin:16px 0 56px">介绍片，39 秒，有声音。<br>球台上的每一条路线都来自真实数据：要么是从 2026 年世锦赛重建的击球，要么是 CueMind 在物理引擎里的试打。</p>
-
-<figure class="cm" data-cuemind="line tee cross colours"></figure>
-<p class="vcap">每一杆怎么打，都由 CueMind 自己选。蛇彩按练习的规矩，红球要按顺序打；其他球形连打哪颗也由它选。每次出杆都加了小误差，就像真人打球一样。这里放的都是第一次试打，没有挑最好的。画面是模拟，两倍速播放。</p>
+<figure class="film"><video src="/snookerbench/assets/why-p3-voiced-zh.mp4" poster="/snookerbench/assets/why-p3-voiced-zh.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="教练讲解一杆球，带配音：蓝球进中袋，白球要停在三颗红球都好打的地方，不能短，也不能过"></video></figure>
+<p class="vcap" style="margin:16px 0 64px">走位是怎么想的：打进蓝球，还要停在下一颗红球好打的地方。带配音。例子来自 <a href="/zh/snookerbench/">SnookerBench</a>.</p>
+<figure class="film"><video src="/cuemind/assets/cuemind-tee-zh.mp4" poster="/cuemind/assets/cuemind-tee-zh.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900" aria-label="CueMind 在模拟器里清掉 T 型球形：36 杆，140 分。台面上亮的地方是它想让白球停的区域，每条路线都留在台面上"></video></figure>
+<p class="vcap" style="margin:16px 0 0">T 型球形，36 杆清台，140 分。亮的地方是 CueMind 想让白球停的区域，线条是它实际打出来的路线。这是它在模拟器里第一次打这个球形，每一杆都加了小误差。</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">为什么它不是在猜</p>
-<h2 class="h2" style="margin-top:14px;max-width:880px">打一，叫二，想三</h2>
-<p class="body" style="margin-top:18px;max-width:740px">CueMind 从职业比赛的局面开始，自己和自己打，学会了选杆。每次出杆前，它还会把想法先在球台上试一遍，再顺着好的想法往下想。</p>
+<h2 class="h2">它怎么选这一杆</h2>
 <div class="steps">
-<div class="step rv"><span class="n">1</span><span class="h3">先挑出值得试的杆法</span><p>先找出最有把握的 6 条进球线路。每条有大约一千种杆法，力量、高低杆和左右塞各不相同。一个小神经网络挑出最有希望的 160 种，再随机加几种。这个网络只从 CueMind 自己打的球里学习。</p></div>
-<div class="step rv"><span class="n">2</span><span class="h3">带着误差试打</span><p>没有人每一杆都打得完美，所以 CueDynamic 引擎试打时，会加上瞄准、力量和击球点的小误差。表现最好的几种最多重复约 200 次，只有完美出杆才成立的方案会被淘汰。</p></div>
-<div class="step rv"><span class="n">3</span><span class="h3">再往后想两颗</span><p>最好的 10 种打法会继续往下打。球停下以后，CueMind 从新的局面里找下一颗球，同样试打一遍。第三颗球和剩下的局面能值多少分，由另一个神经网络来估计。平均得分最高的那一杆胜出。</p></div>
+<div class="step rv"><span class="n">1</span><span class="h3">先挑出值得试的杆法</span><p>同一颗球，力量、高低杆、左右塞一组合，就有上千种打法。一个小神经网络先挑出有希望的，再随机补几种。这个网络是 CueMind 自己打球练出来的。</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">故意打得不那么准</span><p>瞄准、力量、击球点都加一点误差，每种杆法在 CueDynamic 里打很多遍。非得打得分毫不差才行的，就不要了。</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">从停球的地方接着打</span><p>白球停下后，CueMind 接着找下一颗球，也试一遍。剩下的球还能拿多少分，由另一个网络来估。平均得分最高的那一杆胜出。</p></div>
 </div>
-<div class="flow rv">
-<div class="b"><div class="v num">1,000</div><div class="l">种杆法，每个局面大约试这么多</div></div>
-<span class="ar" aria-hidden="true">→</span>
-<div class="b"><div class="v num">3</div><div class="l">颗球，每次出杆前都想到这么远</div></div>
-<span class="ar d2" aria-hidden="true">→</span>
-<div class="b"><div class="v num">113</div><div class="l">分，上面这套蛇彩的得分，一共打了 30 杆</div></div>
-</div>
-<p class="body" style="margin-top:22px;max-width:760px">CueMind 还在持续改进。这套蛇彩只是一次模拟试打，误差大小是假设的，不代表它和真人对打的水平。之前的模拟还把架杆的球算得太容易，这一点已经改正，等各个版本重新比过，我们再公布平均成绩。目前只考虑进攻，还没有防守。</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">为谁而做</p>
-<h2 class="h2" style="margin-top:14px">给球员、爱好者和观众</h2>
+<h2 class="h2">先想好白球停在哪</h2>
+<p class="body" style="margin-top:18px;max-width:740px">打练习球形时，CueMind 会先给台面画一张图：停在哪里，下一颗球好打？再去找能停进亮处的杆法。两种办法各在模拟器里打了 192 次蛇彩，先画图的，白球误碰其他球的情况少了很多。</p>
+<div class="bars rv">
+<div class="row"><span>不画图</span><i style="width:100%"></i><b class="num">22%</b></div>
+<div class="row"><span>先画图</span><i class="on" style="width:10%"></i><b class="num">2%</b></div>
+</div>
+<p class="vcap dark">白球碰动了不该碰的球，这种情况所占的比例。</p>
+
+<h2 class="h2" style="margin-top:88px">只试五分之一，速度是原来的 2.7 倍</h2>
+<p class="body" style="margin-top:18px;max-width:740px">画这张图，要从很多位置试打，每个位置都把 1,034 种杆法试一遍，太慢。所以先由小网络挑出约 200 种，只把这些交给物理引擎。这样画一张图只要一分钟左右。</p>
+<div class="bars rv">
+<div class="row"><span>1,034 种全试</span><i style="width:100%"></i><b class="num">166 秒</b></div>
+<div class="row"><span>只试约 200 种</span><i class="on" style="width:36.7%"></i><b class="num">61 秒</b></div>
+</div>
+<p class="vcap dark">画一张图的用时：单块 GPU，各跑三次取中间值，台面上有 14 颗球。两张图很接近，但不完全相同。</p>
+<p class="body" style="margin-top:48px;max-width:740px">同样各打 192 次蛇彩，成绩没有下降。</p>
+<div class="bars rv">
+<div class="row"><span>1,034 种全试</span><i style="width:99.4%"></i><b class="num">53.0</b></div>
+<div class="row"><span>只试约 200 种</span><i class="on" style="width:100%"></i><b class="num">53.3</b></div>
+</div>
+<p class="vcap dark">平均单杆得分。误差范围约 ±6 分，两者的差距远小于它。</p>
+
+<h2 class="h2" style="margin-top:88px">自己上台练出来的</h2>
+<p class="body" style="margin-top:18px;max-width:740px">我们有一个小网络，选球、选袋、选杆法都是自己上台练出来的，四轮一共上手 7.8 万多次。每练完一轮，就和最初的自己打 400 局：从 200 个真实比赛局面开始，双方各先打一次。</p>
+<div class="bars rv">
+<div class="row"><span>第 1 轮之后</span><i style="width:63.8%"></i><b class="num">255</b></div>
+<div class="row"><span>第 2 轮之后</span><i style="width:67.5%"></i><b class="num">270</b></div>
+<div class="row"><span>第 3 轮之后</span><i style="width:68.5%"></i><b class="num">274</b></div>
+<div class="row"><span>第 4 轮之后</span><i class="on" style="width:69.5%"></i><b class="num">278</b></div>
+</div>
+<p class="vcap dark">400 局里赢的局数。进步主要在第一轮，后面几轮的差距很小，也可能只是运气。</p>
+<p class="body" style="margin-top:48px;max-width:740px">这个小网络想到什么就打什么。完整的 CueMind 出杆前会先试打，还会往后多想两颗，和第 4 轮的小网络打 48 局，赢了 43 局。它用的是另外训练的网络，所以这个差距不全是“多想两颗”带来的。</p>
+<p class="vcap dark">双方都只进攻。没有球可打时，就把白球轻轻推向最近的合法球。</p>
+<p class="body" style="margin-top:56px;max-width:740px">以上都是模拟器里的成绩，误差大小是我们设定的。CueMind 目前只考虑进攻，还不会防守，也没有和真人比过。</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2 class="h2">给球员、爱好者和观众</h2>
 <div class="uses">
 <div class="rv"><span class="h3">球员</span><p>逐杆复盘比赛或训练：自己怎么打，同样的局面 CueMind 会怎么打，两种打法各把白球留在哪里。</p></div>
 <div class="rv"><span class="h3">爱好者</span><p>看清该打哪颗球、用多大力、击白球哪里，先看一遍演示，再自己上手。</p></div>
@@ -151,7 +171,7 @@ img,video,svg{max-width:100%}
 
 <footer class="foot">
 <div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px">
-<div style="display:flex;flex-direction:column;gap:10px"><img src="/assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;align-self:flex-start"><span>会看球、会算球、会教球。</span><span>zongzedu@zju.edu.cn</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="/assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;align-self:flex-start"><span>浙江大学四个人做的斯诺克项目。</span><span>zongzedu@zju.edu.cn</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start"><a href="/zh/">首页</a><a href="/zh/real2sim/">Real2Sim</a><a href="/zh/cuedynamic/">CueDynamic</a><a href="/zh/snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></div>
 </div>
 <div class="wrap" style="padding-bottom:40px"><div id="follow"><div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px">关注 SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/x.svg" alt="二维码：SnookerAI 的 X 账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/douyin.svg" alt="二维码：SnookerAI 的抖音账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="/assets/follow/xiaohongshu.svg" alt="二维码：SnookerAI 的小红书账号" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书</span></a></div></div></div>

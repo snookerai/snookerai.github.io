@@ -1,9 +1,6 @@
 export default {
   'iGauravRajput, Sketchfab': 'iGauravRajput（Sketchfab）',
   'CC BY 4.0': 'CC BY 4.0',
-  "Wu Yize's pink in the deciding frame of the 2026 World Championship final, rebuilt by Real2Sim and rendered in the CueDynamic game's scene": '吴宜泽在 2026 年世锦赛决赛决胜局打进的粉球，由 Real2Sim 重建，在 CueDynamic 游戏场景中渲染',
-  "A real shot: Wu Yize's pink to the middle pocket in the deciding frame of the 2026 World Championship final, rebuilt by Real2Sim and rendered in the game's scene, first from the player's side, then from above.": '一杆真实的击球：2026 年世锦赛决赛决胜局，吴宜泽把粉球打进中袋。由 Real2Sim 重建，在游戏场景中渲染，先看球员视角，再看台面上方。',
-  "See it next to the broadcast": '对照转播画面',
   "Hand model adapted from": '手部模型改编自',
   "The CueDynamic game: a first-person view down the cue with the player's bridge hand on the cloth, a red potted in the middle pocket, other bridge hands, then a break-off seen from the stands and from above": 'CueDynamic 游戏画面：第一人称顺着球杆看出去，手架在台面上，红球打进中袋；接着是另外两种手架，最后是开球，先从看台看，再从上方看',
   "The CueDynamic game, recorded as it runs in a web browser. The physics is computed on the player's own computer. Its menus are in Chinese for now.": 'CueDynamic 游戏的实录画面，直接在浏览器里运行，物理计算就在玩家自己的电脑上完成。',

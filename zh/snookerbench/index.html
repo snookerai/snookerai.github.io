@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/snookerbench/assets/favicon.png">
 <link rel="apple-touch-icon" href="/snookerbench/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2">
 <style>
 body{margin:0;background:#f7f5ef}
 .pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans','Noto Sans SC','PingFang SC',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -195,7 +195,7 @@ video{max-width:100%}
   .tscroll table{min-width:680px}
 }
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <!--
   External links. Each carries data-link="<name>"; search for it to change one.
@@ -289,7 +289,7 @@ video{max-width:100%}
 <h2 class="h2" style="margin-top:14px">两分钟了解 SnookerBench</h2>
 <p class="body" style="margin-top:18px;max-width:720px">先由教练讲解一杆评测击球，再介绍数据怎么构建、模型要回答什么，以及我们的发现。视频为英文配音，带字幕。</p>
 <figure style="margin:36px 0 0">
-<video src="/snookerbench/assets/snookerbench-intro.mp4" poster="/snookerbench/assets/snookerbench-intro-poster.jpg" controls playsinline preload="metadata" aria-label="SnookerBench 概览视频，带配音" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f7f5ef;border:1px solid #e4e0d6"></video>
+<video src="/snookerbench/assets/snookerbench-intro-zh.mp4" poster="/snookerbench/assets/snookerbench-intro-zh.jpg" controls playsinline preload="metadata" aria-label="SnookerBench 概览视频，带配音" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f7f5ef;border:1px solid #e4e0d6"></video>
 </figure>
 </section>
 
@@ -389,7 +389,7 @@ video{max-width:100%}
 <h2 class="h2" style="margin-top:14px">教练讲解为什么这样选</h2>
 <p class="body" style="margin-top:18px;max-width:720px">有 3,283 杆训练击球在给出路线之前，先附上一段教练式讲解：打哪颗球、白球该停在哪里、为什么。讲解由 Gemini 4 Argon 在专家指导下生成，并经三位专家审核。视频用同样的方式讲解一杆评测击球：白球可以停在三个地方，每个地方给下一颗红球留下什么。</p>
 <figure style="margin:36px 0 0">
-<video src="/snookerbench/assets/why-p3-voiced.mp4" poster="/snookerbench/assets/why-p3-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="教练讲解视频，带配音：白球为什么要走到 P3 区域" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f7f5ef;border:1px solid #e4e0d6"></video>
+<video src="/snookerbench/assets/why-p3-voiced-zh.mp4" poster="/snookerbench/assets/why-p3-voiced-zh.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="教练讲解视频，带配音：白球为什么要走到 P3 区域" style="width:100%;height:auto;display:block;aspect-ratio:16/9;background:#f7f5ef;border:1px solid #e4e0d6"></video>
 <figcaption style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:#77736a"><span>蓝球打进中袋，白球有三个候选停点。停短了到 A，或走长了到 C，都没有好打的红球；停在 P3 区域，1、2、5 号红球的角度都很舒服。</span><span>仅为示意：按直线几何绘制，不含力量和旋转。打开声音可以听到学员和教练的对话。</span></figcaption>
 </figure>
 </div>

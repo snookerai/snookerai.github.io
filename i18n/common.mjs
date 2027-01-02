@@ -11,7 +11,7 @@ export default {
   'QR code: SnookerAI on Xiaohongshu (RedNote)': '二维码：SnookerAI 的小红书账号',
   '抖音 Douyin': '抖音',
   '小红书 RedNote': '小红书',
-  'Seeing, simulating and coaching snooker.': '会看球、会算球、会教球。',
+  'Made by four people at Zhejiang University.': '浙江大学四个人做的斯诺克项目。',
   'Broadcast frames are used for research illustration. Not affiliated with World Snooker Tour.': '转播画面仅用于研究展示。本站与世界斯诺克巡回赛（WST）没有关联。',
   'Paper': '论文',
   'Code': '代码',

@@ -13,12 +13,12 @@
 <meta property="og:title" content="CueDynamic：即将发布">
 <meta property="og:description" content="CueDynamic 是 SnookerAI 的物理引擎，用真实击球拟合而成，即将发布。">
 <meta property="og:url" content="https://snookerai.github.io/zh/cuedynamic/">
-<meta property="og:image" content="https://snookerai.github.io/assets/real2sim-break118.jpg">
+<meta property="og:image" content="https://snookerai.github.io/assets/cuedynamic-game-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2">
 <style>
 body{margin:0;background:#091510}
 .pg{background:#091510;color:#f2efe6;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
@@ -54,7 +54,7 @@ body{margin:0;background:#091510}
 
 img,video,svg{max-width:100%}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <div class="pg">
@@ -81,6 +81,7 @@ img,video,svg{max-width:100%}
 <figure class="arena">
 <video src="/assets/cuedynamic-game.mp4?v=3" poster="/assets/cuedynamic-game-poster.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="CueDynamic 游戏画面：第一人称顺着球杆看出去，手架在台面上，红球打进中袋；接着是另外两种手架，最后是开球，先从看台看，再从上方看"></video>
 <figcaption>CueDynamic 游戏的实录画面，直接在浏览器里运行，物理计算就在玩家自己的电脑上完成。</figcaption>
+<figcaption><span>手部模型改编自</span> <a href="https://sketchfab.com/3d-models/human-left-hand-3d-model-free-429c60007456450c82df9b3481a79b93">iGauravRajput（Sketchfab）</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 
 <div class="facts">
@@ -88,12 +89,6 @@ img,video,svg{max-width:100%}
 <div><b>用真实击球校准</b><p>用 Real2Sim 得到的真实击球收窄每个参数的范围，同时不违背物理规律。</p></div>
 <div><b>给出所有路线，不止一条</b><p>真实球台允许多少种打法，就给出多少种，不只给一个最优拟合。</p></div>
 </div>
-
-<figure class="arena" style="margin-top:56px">
-<video src="/assets/cuedynamic-final-shot.mp4" poster="/assets/cuedynamic-final-shot-poster.jpg" controls muted loop playsinline preload="none" aria-label="吴宜泽在 2026 年世锦赛决赛决胜局打进的粉球，由 Real2Sim 重建，在 CueDynamic 游戏场景中渲染"></video>
-<figcaption>一杆真实的击球：2026 年世锦赛决赛决胜局，吴宜泽把粉球打进中袋。由 Real2Sim 重建，在游戏场景中渲染，先看球员视角，再看台面上方。 <a href="/zh/real2sim/#final-20">对照转播画面</a></figcaption>
-<figcaption><span>手部模型改编自</span> <a href="https://sketchfab.com/3d-models/human-left-hand-3d-model-free-429c60007456450c82df9b3481a79b93">iGauravRajput（Sketchfab）</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
-</figure>
 
 <div class="back" style="margin-top:48px">
 <a class="btn p" href="/zh/">返回首页</a>

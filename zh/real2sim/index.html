@@ -8,11 +8,13 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/real2sim/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/real2sim/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/real2sim/">
-<meta name="claude:search" content="SnookerAI 的 Real2Sim 演示页：逐杆回放 2026 年世锦赛的两次单杆，吴宜泽在决赛决胜局的 85 分和张安达在资格赛的 118 分。左边是转播画面和重建路线，右边是按真实尺寸绘制的俯视球台。页面也介绍了从视频到几何的流程。">
+<meta property="og:image" content="https://snookerai.github.io/assets/final-break.jpg">
+
+<meta name="claude:search" content="SnookerAI 的 Real2Sim 演示页：从第一杆红球开始，逐杆回放吴宜泽在 2026 年世锦赛决赛决胜局的单杆 85 分。转播和重建在同一个画面里，用一条可以拖动的线分开。页面还讲了从检测到还原击球的五个步骤。">
 <meta name="description" content="Real2Sim 把斯诺克转播还原成真实尺寸的球台几何。逐杆回看 2026 年世锦赛的夺冠单杆：镜头拍到了什么，又是怎样的击球能解释它。">
 <link rel="icon" type="image/png" href="/real2sim/assets/favicon.png">
-<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-headings.woff2?v=7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=2">
 <style>
 :root{color-scheme:dark;--bg:#0a1511;--bg2:#0e1d17;--panel:#11241c;--line:#22382d;--ink:#f2efe6;--soft:#d2d9d3;--mute:#93a69b;--acc:#8fdaa3;--hit:#ffd166;--cush:#7bdcff;--pot:#ff8a7a;--phys:#b8acff}
 *{box-sizing:border-box;min-width:0}
@@ -55,17 +57,20 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .score b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;color:var(--ink);margin-left:6px}
 
 .stagewrap{position:relative;margin-top:12px}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.pane{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050a08;border:1px solid var(--line)}
-.pane video,.pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pane .lab{position:absolute;left:12px;top:10px;font-size:12px;color:#dfe6e0;background:rgba(5,12,9,.62);padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#050a08;touch-action:pan-y;cursor:ew-resize}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .lab{position:absolute;top:14px;font-size:14px;color:#f2efe6;background:rgba(5,12,9,.66);padding:4px 11px;border-radius:5px;pointer-events:none}
+.stage .lab.l{left:14px}.stage .lab.r{right:14px}
+.cut{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:none}
+.cut::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fffdf2}
+.cut::after{content:'';position:absolute;left:5px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#fffdf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23122' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat}
+.cut:focus-visible{outline:2px solid var(--acc);outline-offset:-8px}
 .off{position:absolute;left:12px;bottom:17%;padding:5px 12px;border-radius:6px;background:rgba(5,10,8,.82);font-size:14px;color:#ffe2b8;opacity:0;transition:opacity .25s;pointer-events:none}
 .off.show{opacity:1}
-.stage.swap-n .pane{animation:inR .45s cubic-bezier(.2,.7,.2,1)}
-.stage.swap-p .pane{animation:inL .45s cubic-bezier(.2,.7,.2,1)}
-.stage.swap-n .pane+.pane,.stage.swap-p .pane+.pane{animation-delay:.05s;animation-fill-mode:backwards}
-@keyframes inR{from{opacity:0;transform:translateX(40px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes inL{from{opacity:0;transform:translateX(-40px) scale(.985)}to{opacity:1;transform:none}}
+.stage.swap-n canvas{animation:inR .4s cubic-bezier(.2,.7,.2,1)}
+.stage.swap-p canvas{animation:inL .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid #3a5547;background:rgba(10,21,17,.85);color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:2;transition:background .2s,border-color .2s}
 .arrow:hover{background:#1b3226;border-color:var(--acc)}
 .arrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -82,9 +87,6 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .seg button{height:44px;min-width:46px;border:0;background:#132a20;color:var(--soft);font:inherit;font-size:13px;cursor:pointer}
 .seg button+button{border-left:1px solid #33503f}
 .seg button.on{background:#1f4230;color:var(--ink)}
-.brk{margin-left:auto;margin-right:12px}.brk button{padding:0 16px;font-size:14px}
-.figs[hidden]{display:none}
-@media (max-width:560px){.brk{margin:0;width:100%}.brk button{flex:1;padding:6px 8px;line-height:1.35}}
 .scrub{flex:1 1 320px;position:relative;height:44px;display:flex;align-items:center}
 .track{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#22382d}
 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc)}
@@ -98,13 +100,10 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .layers input{width:18px;height:18px;accent-color:#8fdaa3}
 .keys{font-size:13px;color:var(--mute);margin-top:6px}
 
-.info{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1.4fr;gap:28px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.info{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:40px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
 .info h3{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .info .big{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:-.01em}
 .info p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}
-.bar{height:10px;border-radius:5px;background:#263d31;overflow:hidden;margin:8px 0 8px}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.two{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 .ok{color:var(--acc)}.bad{color:var(--pot)}
 .ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:184px;overflow:auto}
 .ev button{width:100%;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:6px 6px;border-radius:6px;cursor:pointer;min-height:36px}
@@ -125,17 +124,14 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .flow{margin-top:56px}
 .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
 .rail::before{content:'';position:absolute;left:10%;right:10%;top:27px;height:2px;background:linear-gradient(90deg,#2c5a41,#8fdaa3 62%,#a596ff)}
-.rail::after{content:'';position:absolute;top:24px;left:10%;width:8px;height:8px;border-radius:50%;background:#effff3;box-shadow:0 0 14px 3px rgba(143,218,163,.7);animation:travel 6s cubic-bezier(.5,0,.5,1) infinite}
-@keyframes travel{0%{left:10%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(90% - 8px);opacity:0}}
 .stp{position:relative;padding:0 12px;text-align:center}
 .node{position:relative;z-index:1;width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#0f2219;border:1.5px solid #3d6b52;color:#8fdaa3;box-shadow:0 0 0 7px var(--bg);transition:transform .25s,border-color .25s}
 .node svg{width:26px;height:26px}
 .stp:hover .node{transform:translateY(-3px);border-color:#8fdaa3}
-.stp.ph .node{border-color:#a596ff;color:#d6cfff;background:#191a36;box-shadow:0 0 0 7px var(--bg),0 0 28px rgba(165,150,255,.5)}
+.stp.ph .node{border-color:#a596ff;color:#d6cfff;background:#191a36;box-shadow:0 0 0 7px var(--bg)}
 .stp .n{display:block;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute)}
 .stp b{display:block;margin-top:2px;font-size:16.5px;font-weight:500;color:var(--ink)}
-.stp p{margin:8px auto 0;max-width:210px;font-size:13.5px;line-height:1.5;color:var(--mute)}
-.branch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.branch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:24px}
 .read{grid-column:1/4;align-self:end;padding:0 40px 34px 12px}
 .read h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px}
 .read p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:520px}
@@ -162,11 +158,22 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
 .cols h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;margin:0}
 .cols p{margin:10px 0 0;color:var(--soft);font-size:15.5px;line-height:1.6}
-.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .src > div{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg2)}
 .src h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:8px 0 0}
 .src p{margin:10px 0 0;color:var(--soft);font-size:15px}
 .st-now{font-size:12.5px;color:var(--acc)}.st-next{font-size:12.5px;color:var(--mute)}
+
+.club{position:relative;margin-top:36px}
+.club canvas{display:block;width:100%;aspect-ratio:32/9;border-radius:10px;background:#050a08;cursor:pointer}
+.club video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.clubbar{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:var(--soft)}
+.clubbar .btn{flex:none}
+.clubbar .who{color:var(--ink)}
+.clubbar .n{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.clubcap{margin:14px 0 0;max-width:760px;font-size:14px;line-height:1.6;color:var(--mute)}
+.clubcap a{color:inherit}
+@media (orientation:portrait){.club canvas{aspect-ratio:16/18}.clubbar{flex-wrap:wrap}.clubbar .who{order:5;flex-basis:100%}}
 
 footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 46px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -179,7 +186,6 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:1400px){.arrow.prev{left:-12px}.arrow.next{right:-12px}.arrow{width:46px;height:46px}}
 @media (max-width:980px){
   .wrap{padding:0 18px}
-  .stage{grid-template-columns:minmax(0,1fr)}
   .arrow{top:auto;bottom:12px;transform:none}
   .arrow.prev{left:0}.arrow.next{left:56px;right:auto}
   .stagewrap{padding-bottom:74px}
@@ -187,12 +193,10 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
   .info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rail{grid-template-columns:minmax(0,1fr);gap:26px}
   .rail::before{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,#2c5a41,#8fdaa3 62%,#a596ff)}
-  .rail::after{display:none}
   .stp{text-align:left;padding:0 0 0 80px;min-height:56px}
   .node{position:absolute;left:0;top:0;margin:0}
   .stp .n{margin-top:0}
-  .stp p{margin-left:0}
-  .branch{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}
+    .branch{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}
   .read,.rhs{grid-column:auto;padding:0}
   .read{order:2}
   .wire,.wire2{display:none}
@@ -204,9 +208,9 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
   .layers{margin-left:0}
 }
 @media (max-width:560px){.info{grid-template-columns:minmax(0,1fr)}.figs b{font-size:38px}.tm{width:auto}}
-@media (prefers-reduced-motion:reduce){.rail::after{animation:none;display:none}.node{transition:none}.stage.swap-n .pane,.stage.swap-p .pane{animation:none}.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.node{transition:none}.stage.swap-n canvas,.stage.swap-p canvas{animation:none}}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <header class="sitehead">
@@ -218,15 +222,14 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 </header>
 
 <section class="hero"><div class="wrap">
-<p class="kick">Real2Sim · 数据流程 <span class="tag">即将开源</span></p>
+<p class="kick">Real2Sim · 数据流程 <span class="tag">自研，不开源</span></p>
 <h1>2026 世锦赛夺冠单杆，从转播中重建</h1>
-<p class="lede">Real2Sim 把比赛视频还原到真实尺寸的球台上：每颗球走到哪里，什么时候碰到什么，落进哪个袋。对每一杆，它会寻找能解释镜头所见的那次击球。路线就是这次击球算出来的结果，圆圈是原始检测，量到哪里就画在哪里，两者吻合得如何一眼可见。镜头拍到的太少时，就只放视频。你可以在下面逐杆回看，也可以让它自动播放。</p>
+<p class="lede">吴宜泽的单杆 85 分，从上手第一杆红球开始，一杆不落。左边是转播，右边是模拟器里的同一杆，镜头拍到球的地方做了小幅校正。拖动中间的线，可以对着看。</p>
 </div></section>
 
 <section class="band" id="viewer" aria-label="单杆回放"><div class="wrap">
 <div class="ribhead">
 <h2>逐杆回看</h2>
-<div class="seg brk" role="group" aria-label="选择单杆"><button data-b="final" class="on" aria-pressed="true">吴宜泽 85 分 · 决赛</button><button data-b="b118" aria-pressed="false">张安达 118 分 · 资格赛</button></div>
 <div class="score">单杆得分 <b class="num" id="score">0</b></div>
 </div>
 <div class="rib" id="rib" role="tablist" aria-label="这次单杆的每一杆"></div>
@@ -234,8 +237,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="stagewrap">
 <button class="arrow prev" id="prev" aria-label="上一杆"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="stage" id="stage">
-<div class="pane" id="pb"><video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab">转播画面 + 重建路线</span><div class="off" id="off">此时主机位不在球台上。</div><div class="load" id="load">正在加载单杆数据…</div></div>
-<div class="pane" id="pt"><canvas id="ct"></canvas><span class="lab">真实尺寸球台，俯视</span></div>
+<video id="vid" muted playsinline preload="auto"></video><canvas id="cb"></canvas><span class="lab l">转播</span><span class="lab r">重建</span><button class="cut" id="cut" role="slider" aria-label="转播和重建的分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><div class="off" id="off">此时主机位不在球台上。</div><div class="load" id="load">正在加载单杆数据…</div>
 </div>
 <button class="arrow next" id="next" aria-label="下一杆"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
@@ -250,7 +252,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="ctl" style="margin-top:4px">
 <div class="layers" style="margin-left:0">
 <label><input type="checkbox" id="o-path" checked>路线</label>
-<label><input type="checkbox" id="o-det" checked>检测</label>
+<label><input type="checkbox" id="o-det">检测</label>
 <label><input type="checkbox" id="o-ev" checked>事件</label>
 </div>
 <span class="keys">快捷键：← → 换杆 · 空格 播放 · , . 逐帧</span>
@@ -258,8 +260,7 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <div class="info">
 <div><h3>击球</h3><div class="big" id="i-title">第 1 杆</div><p id="i-sub"></p></div>
-<div><h3>镜头覆盖</h3><div class="bar"><i id="i-bar" style="width:0"></i></div><div class="two"><span id="i-seen"></span><span id="i-fill"></span></div><p id="i-seennote"></p></div>
-<div><h3>物理拟合</h3><div id="i-phys" style="font-size:15px;font-weight:500"></div><p id="i-physx"></p></div>
+<div><h3>怎么打的</h3><div id="i-phys" style="font-size:15px;font-weight:500"></div><p id="i-physx"></p><p id="i-seen"></p></div>
 <div><h3>事件</h3><ul class="ev" id="i-ev"></ul></div>
 </div>
 <div class="legend">
@@ -274,17 +275,11 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="sec" style="padding-top:64px"><div class="wrap">
 <h2>这次单杆的数字</h2>
-<div class="figs" data-break="final">
-<div><b class="num">27</b><span>杆，吴宜泽在决赛 17 比 17 时对墨菲打出单杆 85 分：26 次进球，加上最后一次失误</span></div>
-<div><b>11</b><span>杆找到了能解释的击球，而转播只有 7 杆拍到了出杆</span></div>
-<div><b>5</b><span>杆没找到吻合的击球，只按拍到的位置画出几何路线</span></div>
-<div><b>11</b><span>杆只有视频：转播在拍球员，或切回球台太晚；最后一次失误没有处理</span></div>
-</div>
-<div class="figs" data-break="b118" hidden>
-<div><b class="num">36</b><span>杆，张安达对雷韦斯，世锦赛资格赛第三轮，单杆 118 分</span></div>
-<div><b>92<em>%</em></b><span>的路线有镜头检测可对照，其余为补全</span></div>
-<div><b>3.7<em>毫米</em></b><span>是检测位置到路线的典型距离，十个里有一个超过 14 毫米</span></div>
-<div><b>2</b><span>杆被标记：没有击球能解释，因此只按拍到的位置画出几何路线</span></div>
+<div class="figs">
+<div><b class="num">27</b><span>杆，吴宜泽在决赛 17 比 17 时对墨菲的这一次上手：26 次进球，加上最后一次失误</span></div>
+<div><b>0.08<em>秒</em></b><span>是 26 次进球与视频相差最多的一次，通常只差 0.01 秒</span></div>
+<div><b>17</b><span>杆在出杆那一刻主机位不在：出杆时间从侧面机位读出，怎么打的由之后的画面推断</span></div>
+<div><b>3.5<em>毫米</em></b><span>是检测到的球和模拟结果的典型距离，没有经过任何校正。只看偏离路线多少，是 1.8 毫米</span></div>
 </div>
 <h2 style="margin-top:72px">同一套流程，跑完整届世锦赛</h2>
 <div class="figs">
@@ -297,14 +292,13 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section class="sec"><div class="wrap">
 <h2>从视频到球台，一共五步</h2>
-<p class="sub">每一步交给下一步的结果都可以检查。检测和标定把球放到以米为单位的球台上，跟踪和分杆说明哪颗球在什么时候到了哪里。最后，物理必须用一次击球把这些全部解释清楚。</p>
 <div class="flow">
 <div class="rail">
-<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" stroke-dasharray="2 1.6"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="n">01</span><b>检测</b><p>在每一帧转播画面里找出球、球台关键点和记分牌。</p></div>
-<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l4 14H3z"/><path d="M12 5v14M5 12h14"/></svg></span><span class="n">02</span><b>标定</b><p>不管哪个机位，都把像素换算成台面上的米。</p></div>
-<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r=".6"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="9.5" r=".6"/><circle cx="19" cy="7" r="2.4"/></svg></span><span class="n">03</span><b>跟踪</b><p>把逐帧的检测连成每颗球的一条路线。</p></div>
-<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 6l7 14 7-14"/><path d="M12 17.5l1.2 1.2-1.2 1.2-1.2-1.2z" fill="currentColor"/></svg></span><span class="n">04</span><b>分段</b><p>标出击球、每次碰球和碰库、落袋，以及所有球的停点。</p></div>
-<div class="stp ph"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M19.5 8.5A8.5 8.5 0 0 0 5 6.4"/><path d="M5 3.5v3h3"/><path d="M4.5 15.5A8.5 8.5 0 0 0 19 17.6"/><path d="M19 20.5v-3h-3"/></svg></span><span class="n">05</span><b>物理拟合</b><p>用 GPU 搜索角度、力量、左右塞、高低杆，以及起始球位的细小误差，直到有一次击球吻合。</p></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" stroke-dasharray="2 1.6"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="n">01</span><b>检测</b></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l4 14H3z"/><path d="M12 5v14M5 12h14"/></svg></span><span class="n">02</span><b>标定</b></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r=".6"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="9.5" r=".6"/><circle cx="19" cy="7" r="2.4"/></svg></span><span class="n">03</span><b>跟踪</b></div>
+<div class="stp"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 6l7 14 7-14"/><path d="M12 17.5l1.2 1.2-1.2 1.2-1.2-1.2z" fill="currentColor"/></svg></span><span class="n">04</span><b>分段</b></div>
+<div class="stp ph"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M19.5 8.5A8.5 8.5 0 0 0 5 6.4"/><path d="M5 3.5v3h3"/><path d="M4.5 15.5A8.5 8.5 0 0 0 19 17.6"/><path d="M19 20.5v-3h-3"/></svg></span><span class="n">05</span><b>物理拟合</b></div>
 </div>
 <div class="branch">
 <div class="read">
@@ -327,8 +321,8 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 <svg class="wire" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M75 0V30M25 30H75M25 30V64M75 30V64" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 <span class="q">有没有一次击球能解释镜头拍到的一切？</span>
 <div class="oc">
-<div class="o"><span class="k">能 · 整杆</span><strong>30<small>/ 36 杆，118 分单杆</small></strong><b>路线全部由击球算出</b><p>这一杆的每条路线，不管有没有拍到，都来自同一次击球，碰球和碰库也一样。</p></div>
-<div class="o no"><span class="k">只能解释一段，或不能</span><strong>6<small>/ 36 杆，118 分单杆</small></strong><b>对不上就停在那里</b><p>4 杆能解释到标明的时刻，2 杆完全不能。之后的路线只按检测位置画。</p></div>
+<div class="o"><span class="k">能 · 整杆</span><strong>26<small>/ 27 杆，这次单杆</small></strong><b>路线全部由击球算出</b><p>这一杆的每条路线，不管有没有拍到，都来自同一次模拟击球，碰球和碰库也一样。之后只按画面做小幅校正。</p></div>
+<div class="o no"><span class="k">只能解释一段，或不能</span><strong>1<small>/ 27 杆，这次单杆</small></strong><b>对不上就停在那里</b><p>打到 26 分的那颗蓝球，直到白球快停下时都吻合。之后的路线只按检测位置画。</p></div>
 </div>
 <svg class="wire2" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V34M75 0V34" stroke="#4f7a62" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
 </div>
@@ -337,19 +331,35 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink)}
 </div>
 </div></section>
 
+<section class="sec" id="club"><div class="wrap">
+<h2>普通球馆的录像，也能重建</h2>
+<p class="sub">两张球台，都由球馆自己的固定摄像头拍下。一边是录像，一边是我们的重建，用球手的第一视角看。</p>
+<div class="club">
+<canvas id="club-c" role="img" aria-label="球馆录像，和我们用第一视角重建的同样几杆"></canvas><video id="club-v" muted playsinline loop preload="none"></video>
+</div>
+<div class="clubbar">
+<button class="btn" id="club-prev" aria-label="上一张台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="btn" id="club-play" aria-label="播放"><svg id="club-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+<button class="btn" id="club-next" aria-label="下一张台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<span class="who num" id="club-who"></span><span class="n num" id="club-n"></span>
+</div>
+<p class="clubcap">这里放的都是一次模拟击球能从头解释到尾的杆，中间走位剪掉了。完整录像里，这样的杆一张台是 30 杆中的 25 杆，另一张是 20 杆中的 19 杆。每张台的台呢快慢，都从它自己的录像里量出来。 <span>手部模型改编自</span> <a href="https://sketchfab.com/3d-models/human-left-hand-3d-model-free-429c60007456450c82df9b3481a79b93">iGauravRajput（Sketchfab）</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div></section>
+
 <section class="sec"><div class="wrap">
 <h2>我们对数据的承诺</h2>
 <div class="cols">
 <div><h3>检测结果保持原样</h3><p>回放中的圆圈就是原始测量，从不调整。路线与它们会有几毫米的差别，每一杆都标明差多少。</p></div>
-<div><h3>一次击球解释全部</h3><p>路线不是一颗球一颗球拼出来的。起始球位可以在检测误差内微调几毫米，出杆之后，球怎么走全由物理决定。</p></div>
+<div><h3>一次击球解释全部</h3><p>我们找的是一次击球，不是给每颗球各画一条路线。起始球位可以在检测误差内微调几毫米。镜头跟住了球的地方，画出的路线会再按画面校正，最多 5.5 厘米、0.3 秒。每一杆都写明模拟差多少、校正了多少。</p></div>
 <div><h3>对不上就标出来</h3><p>如果没有任何击球能解释检测结果，Real2Sim 会如实说明：标记这一杆，退回到按拍到位置画的几何路线，或者只放视频。</p></div>
 </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-<h2>两类真实球局</h2>
+<h2>录像从哪里来</h2>
 <div class="src">
-<div><span class="st-now">正在进行</span><h3>比赛转播</h3><p>来自多项赛事的职业比赛，包含电视转播中的各种机位、切换和回放。本页展示的是其中两次单杆。</p></div>
+<div><span class="st-now">正在进行</span><h3>比赛转播</h3><p>来自多项赛事的职业比赛，包含电视转播中的各种机位、切换和回放。本页展示的是其中一次单杆。</p></div>
+<div><span class="st-now">正在进行</span><h3>球馆摄像头</h3><p>一台固定摄像头对着普通球台，球馆录成什么画质就用什么画质。上面两段就是这样重建的。</p></div>
 <div><span class="st-next">下一步</span><h3>花式球与表演赛</h3><p>比赛中少见的高难度击球视频：扎杆、弧线球、长距离旋转。它们能检验转播画面考验不到的物理。</p></div>
 </div>
 </div></section>
@@ -373,10 +383,9 @@ const T = ZH ? {
   pocket: p => `（${p.split('_').reverse().map(w => POCKET[w] || w).join('')}袋）`,
   title: (i, n) => `第 ${i} 杆，共 ${n} 杆`,
   sub: (b, p, s) => !p ? `没有进球，单杆停在 ${s} 分。` : `打进${b}，得 ${p} 分。单杆 ${s - p} → ${s}。`,
-  seen: v => `${v}% 被拍到`, fill: v => `${v}% 为补全`,
-  few: '大部分运动没被检测到。', part2: '有一段运动没被检测到。', most: '几乎全程都有检测结果。',
-  ok: '整杆吻合', part: v => `吻合到第 ${v} 秒`, bad: '未找到吻合的击球，已标记', nofit: '没有可对照的路线。', geom: '没找到击球，只有几何路线', video: '只有视频', novideo: '转播没有拍到可用的运动，或这一杆没有处理。', nonear: '只有停球位置可以对照。',
-  fit: (v, a, b, d) => `白球初速 ${v} m/s，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。${d == null ? T.nonear : `检测到的球距路线一般 ${d} 毫米。`}`,
+  seen: v => `镜头拍到了 ${v}% 的运动，其余按这一杆推算。`,
+  ok: '整杆吻合', part: v => `吻合到第 ${v} 秒`, bad: '未找到吻合的击球，已标记', nofit: '没有可对照的路线。', geom: '没找到击球，只有几何路线', video: '只有视频', novideo: '转播没有拍到可用的运动，或这一杆没有处理。', nonear: '主机位没拍到球的运动，我们用侧面机位核对了进袋时刻，再核对停球位置。',
+  fit: (v, a, b, d, m, g) => `${g ? `主机位没拍到出杆，下面是推断值。白球初速约 ${v} m/s（${g[0].toFixed(1)} 到 ${g[1].toFixed(1)} 都说得通）` : `白球初速 ${v} m/s`}，${a >= 0 ? '右' : '左'}塞 ${Math.abs(a).toFixed(2)} R，${b >= 0 ? '高杆' : '低杆'} ${Math.abs(b).toFixed(2)} R。${d == null ? T.nonear : `模拟结果与检测到的球一般差 ${d} 毫米。`}${m >= 1 ? `画出的路线按画面校正，最多移动 ${m < 10 ? m.toFixed(0) + ' 毫米' : (m / 10).toFixed(1) + ' 厘米'}。` : ''}`,
   miss: '没有一次击球能很好地解释这些检测结果，路线只按拍到的位置画。',
   play: '播放', pause: '暂停', chip: (i, b, s) => `第 ${i} 杆：${b || '未进球'}，单杆 ${s} 分`, fail: '单杆数据没有加载成功，请刷新重试。', sec: ' 秒'
 } : {
@@ -384,10 +393,9 @@ const T = ZH ? {
   pocket: p => ` (${p.replace('_', ' ')})`,
   title: (i, n) => `Shot ${i} of ${n}`,
   sub: (b, p, s) => !p ? `Nothing potted. The break ends on ${s}.` : `${b[0].toUpperCase() + b.slice(1)} potted, ${p} point${p > 1 ? 's' : ''}. Break ${s - p} → ${s}.`,
-  seen: v => `${v}% detected`, fill: v => `${v}% filled in`,
-  few: 'Most of the motion was not detected.', part2: 'Part of the motion was not detected.', most: 'Almost everything was detected.',
-  ok: 'Explains the whole shot', part: v => `Explains it up to ${v} s`, bad: 'No stroke found, shot flagged', nofit: 'There is no path to compare with here.', geom: 'No stroke found, geometry only', video: 'Video only', novideo: 'The broadcast did not show enough of the motion, or the shot was not processed.', nonear: 'Only the resting places can be compared.',
-  fit: (v, a, b, d) => `Ball speed ${v} m/s, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. ${d == null ? T.nonear : `Detected balls are typically ${d} mm from the path.`}`,
+  seen: v => `The camera saw ${v}% of the motion. The rest follows from the stroke.`,
+  ok: 'Explains the whole shot', part: v => `Explains it up to ${v} s`, bad: 'No stroke found, shot flagged', nofit: 'There is no path to compare with here.', geom: 'No stroke found, geometry only', video: 'Video only', novideo: 'The broadcast did not show enough of the motion, or the shot was not processed.', nonear: 'The main camera missed the motion, so we checked the time of the pot on the side camera and where the balls stopped.',
+  fit: (v, a, b, d, m, g) => `${g ? `The main camera missed the strike, so these are inferred. Ball speed about ${v} m/s (${g[0].toFixed(1)} to ${g[1].toFixed(1)} would also fit)` : `Ball speed ${v} m/s`}, ${a >= 0 ? 'right' : 'left'} side ${Math.abs(a).toFixed(2)} R, ${b >= 0 ? 'top' : 'draw'} ${Math.abs(b).toFixed(2)} R. ${d == null ? T.nonear : `The simulation is typically ${d} mm from the detected balls.`}${m >= 1 ? ` The drawn path was adjusted to the picture by up to ${m < 10 ? m.toFixed(0) + ' mm' : (m / 10).toFixed(1) + ' cm'}.` : ''}`,
   miss: 'No stroke explains these detections well enough, so the path is drawn from what was seen.',
   play: 'Play', pause: 'Pause', chip: (i, b, s) => `Shot ${i}: ${b || 'no pot'}, break ${s}`, fail: 'Could not load the break data.', sec: ' s'
 };
@@ -395,9 +403,9 @@ const col = c => COL[c] || COL[String(c).split('_')[0]] || '#e0283c';
 const trail = c => String(c).startsWith('black') ? '#d8d8d8' : col(c);
 const nice = b => { const k = String(b).split('_')[0]; return BALL[k] || k; };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const FILE = {final: '/real2sim/final.json', b118: '/real2sim/data.json'}, TAG = {final: '#final-', b118: '#shot-'}, loaded = {};
-let D = null, which = 'final', cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
-const vid = $('vid'), cb = $('cb'), ct = $('ct'), bx = cb.getContext('2d'), tx = ct.getContext('2d');
+let nudge = true, moved = false, D = null, cut = .5, cur = 0, t = 0, playing = false, speed = 1, auto = false, holdUntil = 0, lastNow = 0;
+const vid = $('vid'), cb = $('cb'), bx = cb.getContext('2d', {alpha: false});
+const fu = u => ((u * 2 - 960) * 1080 / 936 + 960) / 1920, fv = v => ((v * 2 - 468) * 1080 / 936 + 540) / 1080;   // 960 x 540 frame -> the cropped stage, 0..1
 const S = () => D.shots[cur];
 const tEnd = s => s.t0 + (s.n - 1) * s.dt;
 const opt = id => $(id).checked;
@@ -448,59 +456,23 @@ function paths(c, s, tt, P, lw, dash) {
   }
 }
 
-function drawBroadcast() {
-  const s = S(), [w, h, d] = size(cb); bx.clearRect(0, 0, w, h);
-  const k = Math.max(0, Math.min(s.n - 1, Math.round((t - s.t0) / s.dt)));
-  const main = s.main[k];
+function drawStage() {
+  const s = S(), [w, h, d] = size(cb), x = w * cut;
+  const k = Math.max(0, Math.min(s.n - 1, Math.round((t - s.t0) / s.dt))), main = s.main[k];
   $('off').classList.toggle('show', !main);
-  if (!main) return;
-  const q = w / D.img[0];
-  const P = (tr, i) => { const uv = tr.uv[i]; return uv ? [uv[0] * q, uv[1] * q] : null; };
-  if (opt('o-path')) paths(bx, s, t, P, 2.6 * d, [7 * d, 6 * d]);
-  if (opt('o-det') && Math.abs(t - (s.t0 + k * s.dt)) < s.dt * 0.6) {
-    for (const b of s.det[k]) { bx.beginPath(); bx.arc(b[1] * q, b[2] * q, Math.max(b[3] * q, 4 * d), 0, 7); bx.strokeStyle = b[0] === 'black' ? '#cfcfcf' : col(b[0]); bx.lineWidth = 1.4 * d; bx.globalAlpha = .85; bx.stroke(); bx.globalAlpha = 1; }
-  }
-  for (const tr of s.tracks) {
-    if (t < tr.t[0] || t > tr.t[tr.t.length - 1] + 0.05) continue;
-    const uv = interp(tr, 'uv', t); if (!uv) continue;
-    bx.beginPath(); bx.arc(uv[0] * q, uv[1] * q, Math.max(uv[2] * q, 5 * d) + 2.5 * d, 0, 7);
-    bx.strokeStyle = trail(tr.id); bx.lineWidth = 2.2 * d; bx.stroke();
-  }
-  if (opt('o-ev')) for (const e of s.events) if (e.t <= t && e.uv && EVC[e.k]) diamond(bx, e.uv[0] * q, e.uv[1] * q, 5.5 * d, EVC[e.k]);
+  if (vid.readyState >= 2) {                                  // one file: broadcast above, reconstruction below, so the two never drift apart
+    const vw = vid.videoWidth, vh = vid.videoHeight / 2;
+    if (x > 0) bx.drawImage(vid, 0, 0, vw * cut, vh, 0, 0, x, h);
+    if (x < w) bx.drawImage(vid, vw * cut, vh, vw * (1 - cut), vh, x, 0, w - x, h);
+  } else return;
+  bx.save(); if (!main) { bx.beginPath(); bx.rect(x, 0, w - x, h); bx.clip(); }
+  const P = (tr, i) => { const uv = tr.uv[i]; return uv ? [fu(uv[0]) * w, fv(uv[1]) * h] : null; }, q = w / 832;
+  if (opt('o-path')) paths(bx, s, t, P, Math.max(2 * d, w / 420), [7 * d, 6 * d]);
+  if (opt('o-det') && Math.abs(t - (s.t0 + k * s.dt)) < s.dt * 0.6) for (const b of s.det[k]) { bx.beginPath(); bx.arc(fu(b[1]) * w, fv(b[2]) * h, Math.max(b[3] * q, 4 * d) + 2 * d, 0, 7); bx.strokeStyle = b[0] === 'black' ? '#cfcfcf' : col(b[0]); bx.lineWidth = 1.4 * d; bx.stroke(); }
+  if (opt('o-ev')) for (const e of s.events) if (e.t <= t && e.uv && EVC[e.k]) diamond(bx, fu(e.uv[0]) * w, fv(e.uv[1]) * h, 5.5 * d, EVC[e.k]);
+  bx.restore();
 }
-
-function drawTable() {
-  const s = S(), [w, h, d] = size(ct), c = tx;
-  const pad = 0.16, sc = Math.min(w / (D.L + 2 * pad), h / (D.W + 2 * pad));
-  const ox = w / 2, oy = h / 2, X = x => ox + x * sc, Y = y => oy - y * sc;
-  c.clearRect(0, 0, w, h);
-  const g = c.createRadialGradient(ox, oy, 0, ox, oy, w * .6); g.addColorStop(0, '#0f2219'); g.addColorStop(1, '#060d0a');
-  c.fillStyle = g; c.fillRect(0, 0, w, h);
-  const rim = 0.075 * sc, x0 = X(-D.L / 2), y0 = Y(D.W / 2), tw = D.L * sc, th = D.W * sc;
-  c.fillStyle = '#3d2817'; c.beginPath(); c.roundRect(x0 - rim, y0 - rim, tw + 2 * rim, th + 2 * rim, 10 * d); c.fill();
-  const cg = c.createRadialGradient(ox, oy, 0, ox, oy, tw * .62); cg.addColorStop(0, '#1d7a45'); cg.addColorStop(1, '#125a32');
-  c.fillStyle = cg; c.fillRect(x0, y0, tw, th);
-  c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 1 * d;
-  const bxl = -D.L / 2 + 0.737; c.beginPath(); c.moveTo(X(bxl), y0); c.lineTo(X(bxl), y0 + th); c.stroke();
-  c.beginPath(); c.arc(X(bxl), Y(0), 0.292 * sc, Math.PI / 2, 1.5 * Math.PI); c.stroke();
-  c.fillStyle = '#020403'; for (const p of D.pockets) { c.beginPath(); c.arc(X(p[0]), Y(p[1]), 0.047 * sc, 0, 7); c.fill(); }
-  const R = D.R * sc;
-  const firsts = s.tracks.map(tr => tr.xy.find(Boolean)).filter(Boolean);
-  const ball = (x, y, cc, a = 1) => {
-    c.globalAlpha = a; c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = cc; c.fill();
-    c.lineWidth = Math.max(1, .7 * d); c.strokeStyle = cc === COL.black ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.6)'; c.stroke();
-    c.beginPath(); c.arc(x - R * .35, y - R * .35, R * .32, 0, 7); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(); c.globalAlpha = 1;
-  };
-  for (const b of s.post && t >= s.back ? s.post : s.pre) { if (firsts.some(m => Math.hypot(b[1] - m[0], b[2] - m[1]) < 0.06)) continue; ball(X(b[1]), Y(b[2]), col(b[0])); }
-  if (opt('o-path')) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 4 * d; paths(c, s, t, (tr, i) => tr.xy[i] ? [X(tr.xy[i][0]), Y(tr.xy[i][1])] : null, 2.2 * d, [6 * d, 5 * d]); c.shadowBlur = 0; }
-  if (opt('o-ev')) for (const e of s.events) if (e.t <= t && EVC[e.k]) diamond(c, X(e.pos[0]), Y(e.pos[1]), 4.5 * d, EVC[e.k]);
-  for (const tr of s.tracks) {
-    const end = tr.t[tr.t.length - 1]; let a = 1;
-    if (tr.potted && t > end) { a = Math.max(0, 1 - (t - end) / 0.35); if (!a) continue; }
-    const p = interp(tr, 'xy', t); if (!p) continue;
-    ball(X(p[0]), Y(p[1]), col(tr.id), a);
-  }
-}
+function setCut(v) { cut = Math.max(0, Math.min(1, v)); $('cut').style.left = cut * 100 + '%'; $('cut').setAttribute('aria-valuenow', Math.round(cut * 100)); if (D && !playing) drawStage(); }
 
 function draw() {
   if (!D) return;
@@ -509,7 +481,7 @@ function draw() {
   $('fill').style.width = (f * 100) + '%'; $('knob').style.left = (f * 100) + '%';
   $('tl').value = Math.round(f * 1000);
   $('tm').textContent = (t - startT(s) >= 0 ? '+' : '−') + Math.abs(t - startT(s)).toFixed(2) + T.sec;
-  drawBroadcast(); drawTable();
+  drawStage();
   for (const [i, li] of [...$('i-ev').children].entries()) li.firstChild.classList.toggle('past', s.events[i].t <= t);
 }
 
@@ -524,13 +496,10 @@ function info() {
   $('i-title').textContent = T.title(i + 1, n);
   $('i-sub').textContent = T.sub(nice(s.ball), s.pts, s.score);
   const sf = s.seen;
-  $('i-bar').style.width = ((sf || 0) * 100).toFixed(0) + '%';
   $('i-seen').textContent = sf == null ? '' : T.seen((sf * 100).toFixed(0));
-  $('i-fill').textContent = sf == null ? '' : T.fill((100 - sf * 100).toFixed(0));
-  $('i-seennote').textContent = sf == null ? T.nofit : sf < 0.35 ? T.few : sf < 0.8 ? T.part2 : T.most;
   const F = s.fit;
   $('i-phys').innerHTML = `<span class="${s.level === 'full' ? 'ok' : 'bad'}">${s.level === 'full' ? T.ok : F ? T.part((s.until - startT(s)).toFixed(1)) : s.level === 'unseen' ? T.video : T.geom}</span>`;
-  $('i-physx').textContent = F ? T.fit(F[0].toFixed(2), F[1], F[2], s.near) : s.level === 'unseen' ? T.novideo : T.miss;
+  $('i-physx').textContent = F ? T.fit(F[0].toFixed(s.guess ? 1 : 2), F[1], F[2], s.sim, s.move, s.guess) : s.level === 'unseen' ? T.novideo : T.miss;
   const ul = $('i-ev'); ul.replaceChildren();
   s.events.forEach(e => {
     const li = document.createElement('li'), bt = document.createElement('button');
@@ -545,7 +514,7 @@ function info() {
   const b = tEnd(s);
   for (const e of s.events) { if (!EVC[e.k]) continue; const m = document.createElement('i'); m.className = 'mk'; m.style.left = ((e.t - s.t0) / (b - s.t0) * 100) + '%'; m.style.background = EVC[e.k]; tr.append(m); }
   [...$('rib').children].forEach((c, j) => { c.classList.toggle('on', j === i); c.setAttribute('aria-selected', j === i); });
-  const on = $('rib').children[i]; on && on.scrollIntoView({block: 'nearest', inline: 'center', behavior: reduce.matches ? 'auto' : 'smooth'});
+  const rib = $('rib'), on = rib.children[i]; on && rib.scrollTo({left: on.offsetLeft - rib.offsetLeft - (rib.clientWidth - on.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth'});   // the strip only, never the page
   countTo(s.score);
 }
 let shown = 0, raf2 = 0;
@@ -563,12 +532,12 @@ function select(i, dir = 0, keepPlaying = false) {
   const st = $('stage'); st.classList.remove('swap-n', 'swap-p'); void st.offsetWidth;
   if (dir) st.classList.add(dir > 0 ? 'swap-n' : 'swap-p');
   const s = S();
-  vid.src = `/real2sim/${D.dir}/${s.id}.mp4?v=118`; vid.playbackRate = speed;
+  vid.src = `/real2sim/${D.dir}/${s.id}.mp4?v=120`; vid.playbackRate = speed;
   t = startT(s);
   vid.onloadedmetadata = () => { vid.currentTime = Math.max(0, t - s.t0); if (keepPlaying || playing) play(); draw(); };
   info(); draw();
-  if (location.hash !== TAG[which] + (i + 1)) history.replaceState(null, '', TAG[which] + (i + 1));
-  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/${D.dir}/${nx.id}.mp4?v=118`; document.head.append(pre);
+  if (moved || location.hash) history.replaceState(null, '', '#final-' + (i + 1)); moved = true;
+  const nx = D.shots[(i + 1) % D.shots.length]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = `/real2sim/${D.dir}/${nx.id}.mp4?v=120`; document.head.append(pre);
 }
 
 function setIcon(p) { $('ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('play').setAttribute('aria-label', p ? T.pause : T.play); }
@@ -610,29 +579,63 @@ document.addEventListener('keydown', e => {
 });
 vid.onseeked = () => draw();
 const ro = new ResizeObserver(() => draw()); ro.observe($('stage'));
-const fromHash = () => { const m = /^#(final|shot)-(\d+)$/.exec(location.hash); return m ? [m[1] === 'shot' ? 'b118' : 'final', +m[2] - 1] : ['final', 9]; };
-window.addEventListener('hashchange', () => { const [b, i] = fromHash(); if (D && (b !== which || i !== cur)) open(b, i); });
+const fromHash = () => { const m = /^#final-(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+window.addEventListener('hashchange', () => { if (D && fromHash() !== cur) select(fromHash()); });
 
-function open(b, i) {
-  pause(); which = b;
-  document.querySelectorAll('[data-b]').forEach(x => { x.classList.toggle('on', x.dataset.b === b); x.setAttribute('aria-pressed', x.dataset.b === b); });
-  document.querySelectorAll('[data-break]').forEach(x => x.hidden = x.dataset.break !== b);
-  (loaded[b] ??= fetch(FILE[b]).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })).then(d => {
-    if (which !== b) return;
-    D = d; $('load').hidden = true;
-    const rib = $('rib'); rib.replaceChildren();
-    D.shots.forEach((s, i) => {
-      const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', T.chip(i + 1, s.ball && nice(s.ball), s.score));
-      const dot = document.createElement('i'); dot.style.background = s.ball ? col(s.ball) : 'transparent';
-      const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
-      b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); rib.append(b);
-    });
-    select(Math.min(D.shots.length - 1, i));
-  }).catch(() => { delete loaded[b]; $('load').hidden = false; $('load').textContent = T.fail; });
+// the line between the two pictures
+let drag = false;
+const pull = e => { const b = $('stage').getBoundingClientRect(); setCut((e.clientX - b.left) / b.width); };
+$('stage').addEventListener('pointerdown', e => { drag = true; nudge = false; $('stage').setPointerCapture(e.pointerId); pull(e); });
+$('stage').addEventListener('pointermove', e => { if (drag) pull(e); });
+['pointerup', 'pointercancel'].forEach(k => $('stage').addEventListener(k, () => { drag = false; }));
+$('cut').addEventListener('keydown', e => { const v = {ArrowLeft: -.05, ArrowRight: .05}[e.key]; if (v) { e.preventDefault(); e.stopPropagation(); setCut(cut + v); } });
+
+fetch('/real2sim/final.json?v=3').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
+  D = d; $('load').hidden = true;
+  D.shots.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', T.chip(i + 1, s.ball && nice(s.ball), s.score));
+    const dot = document.createElement('i'); dot.style.background = s.ball ? col(s.ball) : 'transparent';
+    const sm = document.createElement('small'); sm.className = 'num'; sm.textContent = s.score;
+    b.append(dot, sm); b.onclick = () => select(i, i > cur ? 1 : -1, playing); $('rib').append(b);
+  });
+  select(Math.min(D.shots.length - 1, fromHash()));
+  // out of sight it waits, so that the page below never moves; back in sight it goes on
+  let waiting = false;
+  new IntersectionObserver(e => { const seen = e[0].isIntersecting; if (!seen && playing) { waiting = true; pause(); } else if (seen && waiting) { waiting = false; if (!playing) play(); } }).observe($('stage'));
+  // in view for the first time: start the break, and move the line once so that it is seen to move
+  if (!reduce.matches) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); if (playing) return; $('auto').click(); const a = performance.now(); (function sway(now) { if (!nudge) return; const u = (now - a) / 3600; if (u >= 1) return setCut(.5); setCut(.5 + .2 * Math.sin(u * 2 * Math.PI) * Math.min(1, 4 * (1 - u))); requestAnimationFrame(sway); })(a); }, {threshold: .6}).observe($('stage'));
+}).catch(() => { $('load').hidden = false; $('load').textContent = T.fail; });
+// ---- club tables: one file per table, the recording above and our first-person picture below; side by side on a wide screen, one above the other on an upright one
+{
+  const TAB = ['real2', 'real3'], cv = $('club-c'), g = cv.getContext('2d', {alpha: false}), v = $('club-v'), tall = matchMedia('(orientation: portrait)'), poster = new Image(), info = [];
+  const L = ZH ? {rec: '球馆录像', sim: '我们的重建，第一视角', hit: (b, s, h) => `打进${b}，白球初速 ${s} 米/秒，${h}`, top: '高杆', draw: '低杆', mid: '中杆', left: '左塞', right: '右塞', n: i => `第 ${i + 1} 张台，共 ${TAB.length} 张`, and: '加'}
+    : {rec: 'Club recording', sim: 'Our reconstruction, first person', hit: (b, s, h) => `${b[0].toUpperCase() + b.slice(1)} potted, ball speed ${s} m/s, ${h}`, top: 'top spin', draw: 'draw', mid: 'centre ball', left: 'left side', right: 'right side', n: i => `Table ${i + 1} of ${TAB.length}`, and: ' and '};
+  let k = 0, want = false, seen = false, last = '', raf = 0;
+  const how = ([x, y]) => [Math.abs(y) < .08 ? (Math.abs(x) < .08 ? L.mid : '') : y > 0 ? L.top : L.draw, Math.abs(x) < .08 ? '' : x > 0 ? L.right : L.left].filter(Boolean).join(L.and);
+  function paint() {
+    const live = v.readyState >= 2, src = live ? v : poster, w0 = live ? v.videoWidth : poster.naturalWidth, h0 = (live ? v.videoHeight : poster.naturalHeight) / 2; if (!w0) return;
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const up = tall.matches, gap = Math.round(6 * d), W = up ? w : (w - gap) / 2, H = up ? (h - gap) / 2 : h; g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, w, h);
+    const put = (sy, x, y, t) => { const a = W / H, sw = Math.min(w0, h0 * a), sh = sw / a; g.drawImage(src, (w0 - sw) / 2, sy + (h0 - sh) / 2, sw, sh, x, y, W, H); g.font = `${13 * d}px "IBM Plex Sans","Noto Sans SC",sans-serif`; const tw = g.measureText(t).width; g.fillStyle = 'rgba(5,10,8,.72)'; g.fillRect(x + 10 * d, y + H - 34 * d, tw + 18 * d, 24 * d); g.fillStyle = '#f2efe6'; g.textBaseline = 'middle'; g.fillText(t, x + 19 * d, y + H - 21.5 * d); };
+    put(0, 0, 0, L.rec); put(h0, up ? 0 : W + gap, up ? H + gap : 0, L.sim);
+    const q = (info[k] || []).filter(x => x.at <= v.currentTime + .02).at(-1), s = q ? L.hit(nice(q.ball), q.v.toFixed(1), how(q.tip)) : ''; if (s !== last) $('club-who').textContent = last = s;
+  }
+  const loop = () => { paint(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
+  const icon = () => { const p = !v.paused; $('club-ico').innerHTML = p ? '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; $('club-play').setAttribute('aria-label', p ? T.pause : T.play); };
+  const go = () => { const p = v.play(); if (p) p.catch(() => {}); };
+  function table(i) {
+    k = (i + TAB.length) % TAB.length; $('club-n').textContent = L.n(k); poster.src = `/real2sim/home/${TAB[k]}.jpg`; v.src = `/real2sim/home/${TAB[k]}.mp4`; v.load();
+    if (!info[k]) { const j = k; fetch(`/real2sim/home/${TAB[j]}.json`).then(r => r.json()).then(d => { info[j] = d; paint(); }).catch(() => {}); }
+    if (want && seen) go(); icon();
+  }
+  poster.onload = paint; v.onloadeddata = v.onseeked = paint; v.onplay = () => { icon(); if (!raf) loop(); }; v.onpause = icon; new ResizeObserver(paint).observe(cv); tall.addEventListener('change', paint);
+  const flip = () => { want = v.paused; want ? go() : v.pause(); };
+  $('club-play').onclick = flip; $('club-prev').onclick = () => table(k - 1); $('club-next').onclick = () => table(k + 1);
+  let x0 = null; cv.addEventListener('pointerdown', e => { x0 = e.clientX; }); cv.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; Math.abs(dx) > 40 ? table(k + (dx < 0 ? 1 : -1)) : flip(); }); cv.addEventListener('pointercancel', () => { x0 = null; }); cv.style.touchAction = 'pan-y';
+  want = !reduce.matches; let begun = false;
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && !begun) { begun = true; table(0); } else if (seen && want) go(); else if (!seen && !v.paused) v.pause(); }, {rootMargin: '120px'}).observe(cv);
 }
-document.querySelectorAll('[data-b]').forEach(x => x.onclick = () => open(x.dataset.b, 9));
-open(...fromHash());
 }
 </script>
 </body>

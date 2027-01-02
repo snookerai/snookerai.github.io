@@ -8,16 +8,16 @@
 <link rel="alternate" hreflang="en" href="https://snookerai.github.io/cuemind/">
 <link rel="alternate" hreflang="zh-CN" href="https://snookerai.github.io/zh/cuemind/">
 <link rel="alternate" hreflang="x-default" href="https://snookerai.github.io/cuemind/">
-<meta name="description" content="CueMind reads a snooker position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.">
+<meta name="description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and keeps one that also leaves the next ball.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CueMind: which shot, how to play it, and why">
-<meta property="og:description" content="CueMind reads a snooker position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.">
+<meta property="og:description" content="CueMind reads a snooker position, tries about a thousand strokes in the physics engine, and keeps one that also leaves the next ball.">
 <meta property="og:url" content="https://snookerai.github.io/cuemind/">
-<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-film-en.jpg">
+<meta property="og:image" content="https://snookerai.github.io/cuemind/assets/cuemind-plan-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/cuemind-mark.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=2">
 <style>
 body{margin:0;background:#f7f5ef}
 .pg{background:#f7f5ef;color:#1a1a18;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -46,14 +46,11 @@ body{margin:0;background:#f7f5ef}
 .step{padding:26px 28px 0 0;display:flex;flex-direction:column;gap:12px}
 .step .n{font-family:Newsreader,Georgia,serif;font-size:56px;line-height:1;color:#1b5e2c}
 .step p{margin:0;font-size:15.5px;line-height:1.65;color:#3b3a35}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:48px;background:#0f2219;color:#f2efe6;border-radius:14px;padding:30px}
-.flow .b{text-align:center}
-.flow .b .v{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1;letter-spacing:-.02em}
-.flow .b .l{margin-top:8px;font-size:13.5px;line-height:1.45;color:#b5c3b8}
-.flow .ar{color:#8fdaa3;font-size:22px}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-.flow .ar{animation:pulse 2.4s ease-in-out infinite}
-.flow .ar.d2{animation-delay:.6s}
+.bars{margin-top:36px;max-width:860px}
+.bars .row{display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:18px;align-items:center;padding:9px 0;font-size:16px}
+.bars i{display:block;height:20px;border-radius:0 3px 3px 0;background:#b9b4a6}.bars i.on{background:#1b5e2c}
+.bars b{font-weight:500;font-size:18px}
+.pg .vcap.dark{color:#6e6a61;margin-top:10px}
 
 .uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
 .uses p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3b3a35}
@@ -67,20 +64,16 @@ body{margin:0;background:#f7f5ef}
   .wrap{padding:0 20px}
   .h2{font-size:34px}
   .steps,.uses{grid-template-columns:minmax(0,1fr)}
-  .flow{grid-template-columns:minmax(0,1fr);text-align:center}
-  .flow .ar{transform:rotate(90deg)}
+  .bars .row{grid-template-columns:118px minmax(0,1fr) 50px;gap:12px;font-size:14.5px}
   .nav .links{gap:16px}
 }
-@media (prefers-reduced-motion:reduce){.rv,.flow .ar{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{animation:none}}
 
 img,video,svg{max-width:100%}
-.cm + .vcap{margin-top:16px}
 .vcap,.lede,.body,.step p,.uses p{text-wrap:pretty}
 .film{margin:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#04090a}
 </style>
-<link rel="stylesheet" href="../assets/cuemind-player.css">
-<script src="../assets/cuemind-player.js?v=3" defer></script>
-<link rel="stylesheet" href="../assets/site.css?v=6">
+<link rel="stylesheet" href="../assets/site.css?v=7">
 </head>
 <body>
 <div class="pg">
@@ -100,45 +93,72 @@ img,video,svg{max-width:100%}
 <p class="kick">The decision part of SnookerAI</p><span class="tag" style="color:#55534c">In-house</span>
 </div>
 <h1 class="h1" style="margin-top:16px;max-width:900px">Which shot, how to play it, and why.</h1>
-<p class="lede" style="margin-top:26px">CueMind reads a position, tries its ideas in the physics engine, and plans three balls ahead: the one to pot, the one to land on, and the one after that.</p>
+<p class="lede" style="margin-top:26px">Give CueMind a position. It tries about a thousand strokes in our physics engine and keeps one that holds up when struck imperfectly and leaves the next ball.</p>
 </div>
 </section>
 
 <section class="hero">
 <div class="wrap">
-<figure class="film"><video src="assets/cuemind-film-en.mp4" poster="assets/cuemind-film-en.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="CueMind film, 39 seconds, with music: 16,521 real strokes from professional matches, many tables where three kinds of AI try strokes, 1,034 ways to play one position, a simulated visit of 113 points, and a player's route beside CueMind's"></video></figure>
-<p class="vcap" style="margin:16px 0 56px">The film, 39 seconds, with sound.<br>Every route on the tables is real data: strokes rebuilt from the 2026 World Championship, or strokes tried by CueMind in the physics engine.</p>
-
-<figure class="cm" data-cuemind="line tee cross colours"></figure>
-<p class="vcap">CueMind chooses every stroke itself. In the line-up it takes the reds in order, as the drill is practised; elsewhere it also chooses the balls. Small errors are added to each stroke, as a player would make them. Shown is the first try at each layout, not the best one. Simulated, at double speed.</p>
+<figure class="film"><video src="../snookerbench/assets/why-p3-voiced-en.mp4" poster="../snookerbench/assets/why-p3-voiced-en.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="A coach explains one stroke, with voice-over: the blue goes into the middle pocket, and the cue ball should stop where three reds are easy, not short of it and not past it"></video></figure>
+<p class="vcap" style="margin:16px 0 64px">What planning a stroke means: pot the blue, and stop where the next red is easy. With voice-over. The example comes from <a href="../snookerbench/">SnookerBench</a>.</p>
+<figure class="film"><video src="assets/cuemind-tee-en.mp4" poster="assets/cuemind-tee-en.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900" aria-label="CueMind clears the T drill in the simulator: 36 strokes, 140 points. Bright areas on the cloth show where it wants the cue ball to stop, and every route stays on the cloth as a line"></video></figure>
+<p class="vcap" style="margin:16px 0 0">The T drill, cleared in 36 strokes for 140 points. The bright areas show where CueMind wants the cue ball to stop; the lines are the routes it then played. This is its first try at the layout, in the simulator, with small errors added to every stroke.</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">Why it is more than a guess</p>
-<h2 class="h2" style="margin-top:14px;max-width:880px">One to pot, one to land on, one in mind.</h2>
-<p class="body" style="margin-top:18px;max-width:740px">CueMind learned by playing itself, starting from positions in professional matches. Before every shot it still tries its ideas on the table, and follows the good ones further.</p>
+<h2 class="h2">How it decides</h2>
 <div class="steps">
-<div class="step rv"><span class="n">1</span><span class="h3">Name the strokes worth trying</span><p>CueMind takes the six likeliest pots. Each has about a thousand possible strokes: speed, top or draw, and side. A small neural network, taught only by CueMind's own play, names the 160 most promising, and a few random ones are added.</p></div>
-<div class="step rv"><span class="n">2</span><span class="h3">Play them imperfectly</span><p>The CueDynamic engine plays each of them out with small errors in aim, speed and tip position, because nobody hits the ball perfectly. The best ones are repeated up to about 200 times, and a plan that only works when struck perfectly drops out.</p></div>
-<div class="step rv"><span class="n">3</span><span class="h3">Think two balls further</span><p>The ten best ideas are played on. From where the balls come to rest, CueMind looks for the next ball and tries strokes for that one too. A second network then estimates what the third ball and the rest of the table are worth. The stroke with the highest average wins.</p></div>
+<div class="step rv"><span class="n">1</span><span class="h3">Name the strokes worth trying</span><p>One pot can be played about a thousand ways: pace, top or draw, side. A small neural network, taught by CueMind's own play, names the promising ones, and a few random ones are added.</p></div>
+<div class="step rv"><span class="n">2</span><span class="h3">Strike them imperfectly</span><p>CueDynamic plays each stroke many times with small errors in aim, pace and tip position. A plan that only works when struck perfectly drops out.</p></div>
+<div class="step rv"><span class="n">3</span><span class="h3">Play on from there</span><p>From where the cue ball stops, CueMind looks for the next ball and tries that one too. A second network estimates what the rest of the table is worth. The best average wins.</p></div>
 </div>
-<div class="flow rv">
-<div class="b"><div class="v num">1,000</div><div class="l">strokes tried per position, roughly</div></div>
-<span class="ar" aria-hidden="true">→</span>
-<div class="b"><div class="v num">3</div><div class="l">balls planned before every stroke</div></div>
-<span class="ar d2" aria-hidden="true">→</span>
-<div class="b"><div class="v num">113</div><div class="l">points in the line-up shown above, in 30 strokes</div></div>
-</div>
-<p class="body" style="margin-top:22px;max-width:760px">CueMind is still improving. The line-up is a single simulated try, with error sizes we assumed; it says nothing about how CueMind would do against a person. Until now the simulator also made shots with the rest too easy. We have corrected that, and will compare the versions again before we publish averages. It plans attacking shots only, no safety play yet.</p>
 </div>
 </section>
 
 <section class="sec">
 <div class="wrap">
-<p class="kick">Who it is for</p>
-<h2 class="h2" style="margin-top:14px">For players, learners and viewers.</h2>
+<h2 class="h2">Knowing where to stop</h2>
+<p class="body" style="margin-top:18px;max-width:740px">In the drills CueMind first draws a map of the cloth: from which places is the next ball easy? Then it looks for a stroke that stops in a bright area. We ran the line-up drill 192 times each way in the simulator. With the map, the cue ball ran into other balls far less often.</p>
+<div class="bars rv">
+<div class="row"><span>Without the map</span><i style="width:100%"></i><b class="num">22%</b></div>
+<div class="row"><span>With the map</span><i class="on" style="width:10%"></i><b class="num">2%</b></div>
+</div>
+<p class="vcap dark">How often the cue ball moved a ball it should have left alone.</p>
+
+<h2 class="h2" style="margin-top:88px">A fifth of the tries, 2.7 times the speed</h2>
+<p class="body" style="margin-top:18px;max-width:740px">Drawing that map means trying strokes from many places, and trying all 1,034 at each one is slow. So the small network picks about 200, and only those go to the physics engine. One map then takes about a minute.</p>
+<div class="bars rv">
+<div class="row"><span>All 1,034 strokes</span><i style="width:100%"></i><b class="num">166 s</b></div>
+<div class="row"><span>About 200 strokes</span><i class="on" style="width:36.7%"></i><b class="num">61 s</b></div>
+</div>
+<p class="vcap dark">Time to draw one map, on one GPU: the middle of three runs, with 14 balls on the table. The two maps are close but not identical.</p>
+<p class="body" style="margin-top:48px;max-width:740px">The line-up drill, again 192 runs each way, shows no loss.</p>
+<div class="bars rv">
+<div class="row"><span>All 1,034 strokes</span><i style="width:99.4%"></i><b class="num">53.0</b></div>
+<div class="row"><span>About 200 strokes</span><i class="on" style="width:100%"></i><b class="num">53.3</b></div>
+</div>
+<p class="vcap dark">Average points per visit. The difference is far smaller than the uncertainty, about 6 points either way.</p>
+
+<h2 class="h2" style="margin-top:88px">Learning by playing</h2>
+<p class="body" style="margin-top:18px;max-width:740px">One of our small networks learned to choose ball, pocket and stroke by going to the table alone, more than 78,000 visits in four rounds. After each round it played 400 frames against its first self, from 200 real match positions, with each side going first once.</p>
+<div class="bars rv">
+<div class="row"><span>After round 1</span><i style="width:63.8%"></i><b class="num">255</b></div>
+<div class="row"><span>After round 2</span><i style="width:67.5%"></i><b class="num">270</b></div>
+<div class="row"><span>After round 3</span><i style="width:68.5%"></i><b class="num">274</b></div>
+<div class="row"><span>After round 4</span><i class="on" style="width:69.5%"></i><b class="num">278</b></div>
+</div>
+<p class="vcap dark">Frames won out of 400. Most of the gain comes in the first round; the steps after it are small enough to be chance.</p>
+<p class="body" style="margin-top:48px;max-width:740px">That network plays its first idea. CueMind itself tries strokes before it plays and thinks two balls further. Against the round 4 network it won 43 of 48 frames. It uses networks trained separately, so not all of that comes from thinking ahead.</p>
+<p class="vcap dark">Both sides only attack. When nothing can be potted, the cue ball is rolled towards the nearest ball it may hit.</p>
+<p class="body" style="margin-top:56px;max-width:740px">All of this is measured in the simulator, with error sizes we assumed. CueMind plans attacking shots only and has no safety play yet. We have not tested it against people.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2 class="h2">For players, learners and viewers</h2>
 <div class="uses">
 <div class="rv"><span class="h3">Players</span><p>Review a match or a practice session shot by shot: what was played, what CueMind would play from the same position, and where each leaves the cue ball.</p></div>
 <div class="rv"><span class="h3">Learners</span><p>See which ball to take, how hard to hit it and where to strike the cue ball, then watch the stroke played out before trying it.</p></div>
@@ -150,7 +170,7 @@ img,video,svg{max-width:100%}
 
 <footer class="foot">
 <div class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px">
-<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;align-self:flex-start"><span>Seeing, simulating and coaching snooker.</span><span><!--beian-->zongzedu@zju.edu.cn</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/snookerai-logo.png" alt="SnookerAI" style="height:28px;width:auto;align-self:flex-start"><span>Made by four people at Zhejiang University.</span><span><!--beian-->zongzedu@zju.edu.cn</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start"><a href="../">Home</a><a href="../real2sim/">Real2Sim</a><a href="../cuedynamic/">CueDynamic</a><a href="../snookerbench/">SnookerBench</a><a href="https://github.com/snookerai">GitHub</a></div>
 </div>
 <div class="wrap" style="padding-bottom:40px"><div id="follow"><div style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px">Follow SnookerAI</div><div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start"><a href="https://x.com/Snooker_ai" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/x.svg" alt="QR code: SnookerAI on X" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">X · @Snooker_ai</span></a><a href="https://www.douyin.com/user/MS4wLjABAAAA6wLKhsntrhFnq6LN9bfRcNTUvM_ob5AWyCAsxUeyJ57MOsBwuxfNM4ELmxe6LDDT" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/douyin.svg" alt="QR code: SnookerAI on Douyin" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">抖音 Douyin</span></a><a href="https://www.xiaohongshu.com/user/profile/63f72bda000000000f012b29" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none"><img src="../assets/follow/xiaohongshu.svg" alt="QR code: SnookerAI on Xiaohongshu (RedNote)" width="104" height="104" loading="lazy" style="display:block;width:104px;height:104px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><span style="font-size:13px">小红书 RedNote</span></a></div></div></div>
